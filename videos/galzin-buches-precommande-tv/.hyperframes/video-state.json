@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "historyId": "ac112ebd-cd53-4aa0-8f70-4b527b2967bf",
+  "currentRevision": "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "CLAUDE.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "assets/fonts/bebas-neue-latin-400-normal.woff2": {
+      "hash": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/a7/a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"
+    },
+    "assets/fonts/crimson-pro-latin-600-italic.woff2": {
+      "hash": "cc652c646593506722b059d8151ef80586f235606e37ef4c1863df3e3183ed78",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/cc/cc652c646593506722b059d8151ef80586f235606e37ef4c1863df3e3183ed78"
+    },
+    "assets/fonts/crimson-pro-latin-700-normal.woff2": {
+      "hash": "e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/e3/e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68"
+    },
+    "assets/fonts/dancing-script-latin-700-normal.woff2": {
+      "hash": "06b326d772e3a68977c10711110f5f38255a007f3775795efbcd3862313b2d22",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/06/06b326d772e3a68977c10711110f5f38255a007f3775795efbcd3862313b2d22"
+    },
+    "assets/img/casse-noisette.png": {
+      "hash": "28e80ec34766589af2a46eb7156b1f68c3e0ea465c52a147da527f224f4cb89d",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/28/28e80ec34766589af2a46eb7156b1f68c3e0ea465c52a147da527f224f4cb89d"
+    },
+    "assets/img/citron-pistache.png": {
+      "hash": "469413e5c7e799074dca5ae2422bbc992aa4f8fe99901b2fea6db569efdeefad",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/46/469413e5c7e799074dca5ae2422bbc992aa4f8fe99901b2fea6db569efdeefad"
+    },
+    "assets/img/coeur-hiver.png": {
+      "hash": "09bf95010e7e2b7f7d24a15f06302491d0f92b1d72469f1501a86219ea04a725",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/09/09bf95010e7e2b7f7d24a15f06302491d0f92b1d72469f1501a86219ea04a725"
+    },
+    "assets/img/creme-des-bois.png": {
+      "hash": "cbba3010d46befa4f6f2755a0f127a9a8f51e30e8292b7cc6aa0b52e397bf140",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/cb/cbba3010d46befa4f6f2755a0f127a9a8f51e30e8292b7cc6aa0b52e397bf140"
+    },
+    "assets/img/galzin-logo.png": {
+      "hash": "fab8f30dd05cab1ae699f0ba8387f87c56d07418693578e3506afa16a618e32f",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/fa/fab8f30dd05cab1ae699f0ba8387f87c56d07418693578e3506afa16a618e32f"
+    },
+    "assets/img/qr-galzin.png": {
+      "hash": "0dfbea30f94a663656f5e8ad8698cd215d04785480fe91501d286b1bad6a7024",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/0d/0dfbea30f94a663656f5e8ad8698cd215d04785480fe91501d286b1bad6a7024"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "hyperframes.json": {
+      "hash": "e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
+    },
+    "index.html": {
+      "hash": "b03b582466ebccd0a9ff0a9df5814222abb0233f9162cad9873543d6236b8243",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/b0/b03b582466ebccd0a9ff0a9df5814222abb0233f9162cad9873543d6236b8243"
+    },
+    "meta.json": {
+      "hash": "b6b3483ae8f5839f4947d98d4fcd91e2fd206781fb809ec7c0f448ddfdf7f072",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/b6/b6b3483ae8f5839f4947d98d4fcd91e2fd206781fb809ec7c0f448ddfdf7f072"
+    },
+    "package.json": {
+      "hash": "7e285c9398d972b9a7eba588592058b4d5be20137293b1634faf84b02e592e31",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/7e/7e285c9398d972b9a7eba588592058b4d5be20137293b1634faf84b02e592e31"
+    }
+  },
+  "revisions": {
+    "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796046763542,
+      "endedAt": 1796046763543,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/9f/9fd602bb4b092d911c5aba5b6f12ec9aa5266aeed78416400a185d4476665e1a",
+          "after": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/b0/b03b582466ebccd0a9ff0a9df5814222abb0233f9162cad9873543d6236b8243"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6",
+      "id": "0b840a1f-a17e-463b-8d37-3f23095a1232-0"
+    },
+    "revisions": {
+      "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6": [
+        {
+          "scope": "full",
+          "id": "b4fcbfdf-0528-4ee3-b81f-6f46674a572c-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv4/galzin-buches-precommande-tv-6.5/frame-00-at-6.5s.png",
+          "time": 6.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796046765816,
+          "contentHash": "46c4bf60d5ed2e423561cba37b97e838022f20301bd94d581266806cca88b480",
+          "revision": "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6",
+          "inputFingerprint": "ebca3715824b228124e3931405d2ba437e5af9ebb44b3976b0890f064848a5ab",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0b840a1f-a17e-463b-8d37-3f23095a1232-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv4/galzin-buches-precommande-tv-21.0/frame-00-at-21s.png",
+          "time": 21,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796046768818,
+          "contentHash": "dc9243a4a4780421f4cc3ff2810e0670005cb936b18c32fefe391a4e561d7f2e",
+          "revision": "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6",
+          "inputFingerprint": "ebca3715824b228124e3931405d2ba437e5af9ebb44b3976b0890f064848a5ab",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "dedf9584-2659-4d17-b687-7acf4be38981-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-buches-precommande-tv-2.8/frame-00-at-2.8s.png",
+        "time": 2.8,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046722532,
+        "contentHash": "2481fa3b6461e8f468f49b2a8e5303899df49771d423fb4d74c29d83297341a6",
+        "revision": null,
+        "inputFingerprint": "933cc2ebe63ca05487e50de41280b6d778c3e892e89b00fbadd026b36f3e7b7a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "13491abb-cad8-4a77-81d3-35d7b1a172d2-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-buches-precommande-tv-6.5/frame-00-at-6.5s.png",
+        "time": 6.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046725558,
+        "contentHash": "8ada6438cc150fe6a270433d21111dd6429fe048fdfed7c0434702bedf99a534",
+        "revision": null,
+        "inputFingerprint": "933cc2ebe63ca05487e50de41280b6d778c3e892e89b00fbadd026b36f3e7b7a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "2346c1f2-60f2-4ee3-acf0-467441ca4839-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-buches-precommande-tv-11.8/frame-00-at-11.8s.png",
+        "time": 11.8,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046728499,
+        "contentHash": "ffbbe1d0bd13e7fe9f70f4b49d8945e0c7584ed3c8454545cd89e4b0e169e5fa",
+        "revision": null,
+        "inputFingerprint": "933cc2ebe63ca05487e50de41280b6d778c3e892e89b00fbadd026b36f3e7b7a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d38892f3-0b64-4fea-bce9-e4bae5ef8112-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-buches-precommande-tv-16.0/frame-00-at-16s.png",
+        "time": 16,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046731474,
+        "contentHash": "a87813521673cb089b13a8c9a433087004f9bd55e3ef7bee65b9bd1edcdec2c2",
+        "revision": null,
+        "inputFingerprint": "933cc2ebe63ca05487e50de41280b6d778c3e892e89b00fbadd026b36f3e7b7a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "0754da46-b576-41fe-98c7-22f3f29e17f1-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-buches-precommande-tv-21.0/frame-00-at-21s.png",
+        "time": 21,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046734875,
+        "contentHash": "b4738e1640bebaa50698ceb4bebf8389b601cc786a6cdf197f6da158183337eb",
+        "revision": null,
+        "inputFingerprint": "933cc2ebe63ca05487e50de41280b6d778c3e892e89b00fbadd026b36f3e7b7a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "b1eb1014-eede-4d4f-bb54-b670d4bc9e7b",
+      "completedAt": 1796047098137,
+      "output": "/home/user/MOTION-/videos/galzin-buches-precommande-tv/renders/galzin-buches-precommande-tv.mp4",
+      "status": "completed",
+      "revision": "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6"
+    },
+    "retainedRevisions": [
+      "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

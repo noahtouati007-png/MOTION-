@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "historyId": "472ba57d-1510-448b-8fcc-69e6c82da319",
+  "currentRevision": "65b13641-718c-4b79-b00f-ab1c5fabb9f6",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "CLAUDE.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "assets/fonts/bebas-neue-latin-400-normal.woff2": {
+      "hash": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/a7/a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"
+    },
+    "assets/fonts/crimson-pro-latin-600-italic.woff2": {
+      "hash": "cc652c646593506722b059d8151ef80586f235606e37ef4c1863df3e3183ed78",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/cc/cc652c646593506722b059d8151ef80586f235606e37ef4c1863df3e3183ed78"
+    },
+    "assets/fonts/crimson-pro-latin-700-normal.woff2": {
+      "hash": "e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e3/e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68"
+    },
+    "assets/fonts/dancing-script-latin-700-normal.woff2": {
+      "hash": "06b326d772e3a68977c10711110f5f38255a007f3775795efbcd3862313b2d22",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/06/06b326d772e3a68977c10711110f5f38255a007f3775795efbcd3862313b2d22"
+    },
+    "assets/img/app-form.png": {
+      "hash": "554eae5076e36823688c9e0b9792e59d5026bc94d541f70ac46ffe08a037795b",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/55/554eae5076e36823688c9e0b9792e59d5026bc94d541f70ac46ffe08a037795b"
+    },
+    "assets/img/app-ticket.png": {
+      "hash": "35e2cbc7c7b5c98f5fad0118f79558719ceef3033df0aeed9a5b446d47527f83",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/35/35e2cbc7c7b5c98f5fad0118f79558719ceef3033df0aeed9a5b446d47527f83"
+    },
+    "assets/img/chocolatine.png": {
+      "hash": "b146eac40e12a1a7da7e077bca1922b1b68c00acbb59bfe9fbc39cc8bcd0337f",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/b1/b146eac40e12a1a7da7e077bca1922b1b68c00acbb59bfe9fbc39cc8bcd0337f"
+    },
+    "assets/img/croissant.png": {
+      "hash": "457511a3e3e5b8bbb8977c6de4916e19e004955cb43ade41a9974467acf35cc3",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/45/457511a3e3e5b8bbb8977c6de4916e19e004955cb43ade41a9974467acf35cc3"
+    },
+    "assets/img/donut.png": {
+      "hash": "14ba0d8f7773edb3d7892c3c5f93eff5f6d666feb1c4a07b60672f6f5889aaca",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/14/14ba0d8f7773edb3d7892c3c5f93eff5f6d666feb1c4a07b60672f6f5889aaca"
+    },
+    "assets/img/galzin-logo.png": {
+      "hash": "fab8f30dd05cab1ae699f0ba8387f87c56d07418693578e3506afa16a618e32f",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/fa/fab8f30dd05cab1ae699f0ba8387f87c56d07418693578e3506afa16a618e32f"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "hyperframes.json": {
+      "hash": "e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
+    },
+    "index.html": {
+      "hash": "e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e0/e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3"
+    },
+    "meta.json": {
+      "hash": "21eb120b5f833808b618b55419ee59d6cd114084419511c79f9b54ae5479b659",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/21/21eb120b5f833808b618b55419ee59d6cd114084419511c79f9b54ae5479b659"
+    },
+    "package.json": {
+      "hash": "d22be0700a0b913f63156412b36bc1cecc00cf89aaa0d98b709371b04dd2e8a6",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/d2/d22be0700a0b913f63156412b36bc1cecc00cf89aaa0d98b709371b04dd2e8a6"
+    },
+    "assets/img/app-accueil.png": {
+      "hash": "5dc2c89613938f3784c88d2544cb2da61b78588077a50a6ad827f0e37ba547a1",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/5d/5dc2c89613938f3784c88d2544cb2da61b78588077a50a6ad827f0e37ba547a1"
+    }
+  },
+  "revisions": {
+    "65b13641-718c-4b79-b00f-ab1c5fabb9f6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796046899186,
+      "endedAt": 1796046899187,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/c5/c5570e793e64fb4c49f6d66cc1fab6172af4b793af1b93f8c90aac4c8cf4f96f",
+          "after": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e0/e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "bab07fff-9f20-4eb9-81e9-91aabcc800ad-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "82bf7e24-765a-4131-96a2-dd2091ddad86-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-roue-noel-v2-2.6/frame-00-at-2.6s.png",
+        "time": 2.6,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046712072,
+        "contentHash": "9abe479aceeb4761076c4695bb0ac19d92100c752ad0c6f196ad7ecde2d93b8f",
+        "revision": null,
+        "inputFingerprint": "b99c38eff560241d288fb1c2a85bb6502c40eb2aea7c5e1c97a7e8f9ef9a1cdb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "772588d4-31b7-4ed7-b058-016eb1eff595-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-roue-noel-v2-20.5/frame-00-at-20.5s.png",
+        "time": 20.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046715358,
+        "contentHash": "a0e523a236150d14b0824f302579352161921cea61bbdd10f82a78db9b2ac1e5",
+        "revision": null,
+        "inputFingerprint": "b99c38eff560241d288fb1c2a85bb6502c40eb2aea7c5e1c97a7e8f9ef9a1cdb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "bab07fff-9f20-4eb9-81e9-91aabcc800ad-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv3/galzin-roue-noel-v2-24.5/frame-00-at-24.5s.png",
+        "time": 24.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796046719173,
+        "contentHash": "4edf9015f3b964b1bdb2cc2ccd6a924296722b075f930af9a4d76e830dd59e00",
+        "revision": null,
+        "inputFingerprint": "b99c38eff560241d288fb1c2a85bb6502c40eb2aea7c5e1c97a7e8f9ef9a1cdb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "c2f26980-5b94-4876-9b3d-23221ed41892",
+      "completedAt": 1796047003560,
+      "output": "/home/user/MOTION-/videos/galzin-roue-noel-v2/renders/galzin-roue-noel-v2.mp4",
+      "status": "completed",
+      "revision": "65b13641-718c-4b79-b00f-ab1c5fabb9f6"
+    },
+    "retainedRevisions": [
+      "65b13641-718c-4b79-b00f-ab1c5fabb9f6"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
