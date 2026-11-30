@@ -5,7 +5,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-D = 47.5
+D = 67.0
 N = int(SR * D)
 VO_OFF = 0.40
 rng = np.random.default_rng(1224)
@@ -89,11 +89,7 @@ def glock_note(m, dur=0.9):
 def level(t):  # energy per section
     if t < 0.3:
         return 0
-    if t < 9.2:
-        return 2
-    if t < 42.0:
-        return 2
-    return 1
+    return 2
 
 
 nbars = int(D / BAR) + 1
@@ -128,11 +124,11 @@ for b in range(nbars):
 music = pad + glock + bells + bass + drm
 # final ritardando-ish: last chord ring + fade
 end_chord = sum(glock_note(m, 2.5) for m in (72, 76, 79, 84))
-add(music, end_chord, 45.6, 0.09)
+add(music, end_chord, 65.0, 0.09)
 fade = np.ones(N)
 fi = int(0.4 * SR)
 fade[:fi] = np.linspace(0, 1, fi)
-f0, f1 = int(45.4 * SR), N
+f0, f1 = int(64.9 * SR), N
 fade[f0:f1] = np.linspace(1, 0, f1 - f0) ** 1.5
 music *= fade
 
@@ -194,19 +190,19 @@ def impact():
     return body + 0.3 * lp(rng.standard_normal(n), 0.1) * np.exp(-tt * 10)
 
 
-for t in (0.25, 2.6, 6.1, 9.15, 10.45, 12.7, 17.75, 19.9, 26.4, 31.6, 37.55, 42.0):
+for t in (0.25, 3.85, 7.2, 10.85, 12.2, 13.62, 17.5, 23.22, 25.68, 32.8, 37.75, 43.4, 52.9, 56.45, 60.38):
     add(sfx, whoosh(), t - 0.15, 0.35)
-for t in (0.95, 9.4, 10.45, 12.75, 17.8, 20.15, 25.75, 26.6, 28.8, 30.6, 32.85, 37.7, 40.4, 42.05, 43.4):
+for t in (0.9, 4.0, 11.15, 12.2, 13.78, 16.0, 17.55, 23.27, 26.0, 31.85, 33.3, 35.25, 36.8, 38.6, 44.75, 56.5, 59.0, 60.4, 61.9, 62.5, 62.75):
     add(sfx, pop(), t + 0.05, 0.35)
-add(sfx, impact(), 7.38, 0.55)
-for t in (20.97, 21.73, 22.56):
-    add(sfx, impact(), t + 0.08, 0.3)
-add(sfx, bip(), 11.47, 0.5)
-add(sfx, bip(), 35.2, 0.5)
-for t in (13.38, 14.31, 15.05, 15.86):
+add(sfx, impact(), 8.58, 0.55)
+for t in (27.2, 28.0, 28.8):
+    add(sfx, impact(), t + 0.28, 0.3)
+add(sfx, impact(), 49.23, 0.35)
+add(sfx, bip(), 13.2, 0.5)
+add(sfx, bip(), 41.25, 0.5)
+for t in (18.75, 19.66, 20.34, 21.26):
     add(sfx, click(), t, 0.5)
-# wheel 2 spin ticks: angle(t) follows power3.out over 1.3 s, 4 turns; one tick per segment (36°)
-T0, DUR, TOT = 18.15, 1.3, 360 * 4 - 7
+T0, DUR, TOT = 23.9, 1.35, 360 * 4 - 7
 last = 0
 for i in range(int(DUR * SR / 48)):
     tt = i * 48 / SR
@@ -216,12 +212,13 @@ for i in range(int(DUR * SR / 48)):
     if seg != last:
         add(sfx, tick(), T0 + tt, 0.35)
         last = seg
-add(sfx, chime(), 19.45, 0.45)
-add(sfx, chime((79, 84, 88, 91)), 35.35, 0.3)
-add(sfx, chime((72, 76, 79, 84, 88)), 44.45, 0.4)
+add(sfx, chime(), 25.2, 0.45)
+add(sfx, chime((79, 84, 88, 91)), 41.4, 0.3)
+add(sfx, chime((79, 84, 88, 91)), 54.6, 0.3)
+add(sfx, chime((72, 76, 79, 84, 88)), 63.85, 0.4)
 
 # ───────── VOICE ─────────
-v, vsr = sf.read(os.path.join(A, "elevenlabs", "prise-A.wav"))
+v, vsr = sf.read(os.path.join(A, "elevenlabs", "v4", "prise-v4-A.wav"))
 if v.ndim > 1:
     v = v.mean(axis=1)
 assert vsr == SR
@@ -269,7 +266,7 @@ def norm(x, db):
     return x * (10 ** (db / 20) / (np.max(np.abs(x)) + 1e-9))
 
 
-music = norm(music, -9)
+music = norm(music, -11.5)
 music_d = music * (1 - 0.5 * duck)
 sfx = norm(sfx, -8)
 

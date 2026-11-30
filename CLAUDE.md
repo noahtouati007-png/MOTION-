@@ -106,7 +106,7 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
   ordinateur portable), `galzin-commande` (comment commander, 23 s).
 - **Galette des rois** : `galzin-minions-tiktok` (22 s), `galzin-minions-tv` (15 s) — Galzin × Les Minions.
 - **Noël** : `galzin-roue-noel` (21 s, TV 16:9, muette) — pub de l’app « La Roue de Noël » (galzin-roue-noel.vercel.app, repo `app-noel`), fin : « Le QR code se trouve en caisse ».
-  TikTok : `galzin-roue-noel-tiktok` (47,5 s, voix off Chloé, explique les règles ; récap dans `RECAP-TIMECODE.md`).
+  TikTok : `galzin-roue-noel-tiktok` (67 s, voix off Chloé eleven_v4, règles + jeu en ligne via lien en description + limite des stocks ; récap et description dans `RECAP-TIMECODE.md`).
 - **Divers** : `galzin-outro` (end card), `galzin-beignet-pop` (overlay Halloween).
 - **PLV / print** (`affichettes/`) : petit-déj A5, formule matin A3, pizza de la semaine A3, menus
   boissons chaudes/fraîches, stop-trottoir, stickers (Wi-Fi, allergènes, table), flyer recrutement,
