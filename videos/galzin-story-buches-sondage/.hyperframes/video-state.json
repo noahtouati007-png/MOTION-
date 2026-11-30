@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "historyId": "8006aa63-d22a-4cc6-9e3e-7d11b7bfba68",
+  "currentRevision": "c7ff0a1a-d70d-451e-9c72-59fe3ef11160",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "CLAUDE.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "assets/fonts/bebas-neue-latin-400-normal.woff2": {
+      "hash": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/a7/a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"
+    },
+    "assets/fonts/crimson-pro-latin-600-italic.woff2": {
+      "hash": "cc652c646593506722b059d8151ef80586f235606e37ef4c1863df3e3183ed78",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/cc/cc652c646593506722b059d8151ef80586f235606e37ef4c1863df3e3183ed78"
+    },
+    "assets/fonts/crimson-pro-latin-700-normal.woff2": {
+      "hash": "e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/e3/e34581dd821e87e007f5525f03b45f90207539a6c79132851217b5c1a0616c68"
+    },
+    "assets/fonts/dancing-script-latin-700-normal.woff2": {
+      "hash": "06b326d772e3a68977c10711110f5f38255a007f3775795efbcd3862313b2d22",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/06/06b326d772e3a68977c10711110f5f38255a007f3775795efbcd3862313b2d22"
+    },
+    "assets/img/card.png": {
+      "hash": "d79b61e18e07317719106e1081aca3f2545d5fba8da57f472ac2b35980646fc6",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/d7/d79b61e18e07317719106e1081aca3f2545d5fba8da57f472ac2b35980646fc6"
+    },
+    "assets/img/casse-noisette.png": {
+      "hash": "28e80ec34766589af2a46eb7156b1f68c3e0ea465c52a147da527f224f4cb89d",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/28/28e80ec34766589af2a46eb7156b1f68c3e0ea465c52a147da527f224f4cb89d"
+    },
+    "assets/img/citron-pistache.png": {
+      "hash": "469413e5c7e799074dca5ae2422bbc992aa4f8fe99901b2fea6db569efdeefad",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/46/469413e5c7e799074dca5ae2422bbc992aa4f8fe99901b2fea6db569efdeefad"
+    },
+    "assets/img/coeur-hiver.png": {
+      "hash": "09bf95010e7e2b7f7d24a15f06302491d0f92b1d72469f1501a86219ea04a725",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/09/09bf95010e7e2b7f7d24a15f06302491d0f92b1d72469f1501a86219ea04a725"
+    },
+    "assets/img/creme-des-bois.png": {
+      "hash": "cbba3010d46befa4f6f2755a0f127a9a8f51e30e8292b7cc6aa0b52e397bf140",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/cb/cbba3010d46befa4f6f2755a0f127a9a8f51e30e8292b7cc6aa0b52e397bf140"
+    },
+    "assets/img/galzin-logo.png": {
+      "hash": "fab8f30dd05cab1ae699f0ba8387f87c56d07418693578e3506afa16a618e32f",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/fa/fab8f30dd05cab1ae699f0ba8387f87c56d07418693578e3506afa16a618e32f"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "hyperframes.json": {
+      "hash": "e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
+    },
+    "index.html": {
+      "hash": "30555c4a7a5157c1b828d9bb950ef696ad7b16a22dfc26b1c6f33a57eaea0704",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/30/30555c4a7a5157c1b828d9bb950ef696ad7b16a22dfc26b1c6f33a57eaea0704"
+    },
+    "meta.json": {
+      "hash": "1102af6513f9eb76c49f1f5ab4a17f5e700131092c680c30f372d0eba0b73dad",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/11/1102af6513f9eb76c49f1f5ab4a17f5e700131092c680c30f372d0eba0b73dad"
+    },
+    "package.json": {
+      "hash": "3b360b2c25fa8eadd4dd215e04cc6a598355617c14f2b512b24b3f9f9e6b8c5c",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/3b/3b360b2c25fa8eadd4dd215e04cc6a598355617c14f2b512b24b3f9f9e6b8c5c"
+    },
+    "audio/musique.wav": {
+      "hash": "387e3084d40e8c567c5d559db46407a2bc33131f155f56c906b78f2c30f8e75f",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/38/387e3084d40e8c567c5d559db46407a2bc33131f155f56c906b78f2c30f8e75f"
+    },
+    "audio/sfx.wav": {
+      "hash": "2006b0fd44f2a4c5cac170dd631ad10fac383ecda680058c06b5ffa6e0b5fc0b",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/20/2006b0fd44f2a4c5cac170dd631ad10fac383ecda680058c06b5ffa6e0b5fc0b"
+    },
+    "audio/mix.wav": {
+      "hash": "4c11cede58ded6e64c8204a674cef5ca6d258a88ca61410f73b1c01a4cc0d559",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/4c/4c11cede58ded6e64c8204a674cef5ca6d258a88ca61410f73b1c01a4cc0d559"
+    },
+    "audio/mix-sans-voix.wav": {
+      "hash": "b0fdc6d003ea2afdfe3696c01b776ca7e9be9b3e8bed8564c1ebdd5ae43fee16",
+      "content": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/b0/b0fdc6d003ea2afdfe3696c01b776ca7e9be9b3e8bed8564c1ebdd5ae43fee16"
+    }
+  },
+  "revisions": {
+    "fc849072-4e75-4b89-8ce8-bc713e4ab99a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796045583762,
+      "endedAt": 1796045583763,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/c0/c08bb6d56442cdc51faff4c0b643575fd9c83b748a1bb6fe58df8bd4cac9d6f8",
+          "after": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/d6/d60cf70eb55945eaf09cb88091bf29b981937fe0e9dc5406b32422df62433b46"
+        }
+      }
+    },
+    "c7ff0a1a-d70d-451e-9c72-59fe3ef11160": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796045909412,
+      "endedAt": 1796045909441,
+      "files": {
+        "audio/mix-sans-voix.wav": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/b0/b0fdc6d003ea2afdfe3696c01b776ca7e9be9b3e8bed8564c1ebdd5ae43fee16"
+        },
+        "audio/mix.wav": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/4c/4c11cede58ded6e64c8204a674cef5ca6d258a88ca61410f73b1c01a4cc0d559"
+        },
+        "audio/musique.wav": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/38/387e3084d40e8c567c5d559db46407a2bc33131f155f56c906b78f2c30f8e75f"
+        },
+        "audio/sfx.wav": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/20/2006b0fd44f2a4c5cac170dd631ad10fac383ecda680058c06b5ffa6e0b5fc0b"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/d6/d60cf70eb55945eaf09cb88091bf29b981937fe0e9dc5406b32422df62433b46",
+          "after": "/root/.cache/hyperframes/history/8006aa63-d22a-4cc6-9e3e-7d11b7bfba68/blobs/30/30555c4a7a5157c1b828d9bb950ef696ad7b16a22dfc26b1c6f33a57eaea0704"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "fc849072-4e75-4b89-8ce8-bc713e4ab99a",
+      "id": "9b7f2ad4-c824-4f6c-a7d6-fa8ea0e90078-0"
+    },
+    "revisions": {
+      "fc849072-4e75-4b89-8ce8-bc713e4ab99a": [
+        {
+          "scope": "full",
+          "id": "9b7f2ad4-c824-4f6c-a7d6-fa8ea0e90078-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/w3/galzin-story-buches-sondage-4.5/frame-00-at-4.5s.png",
+          "time": 4.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796045585490,
+          "contentHash": "63957b85527100b3054c4b4af5f19e1db1cc5346f5f29e9bd84b334ee054e837",
+          "revision": "fc849072-4e75-4b89-8ce8-bc713e4ab99a",
+          "inputFingerprint": "403098a66b407aeed38dc05459caf5a4e839f3b385bedc7a73315285e7185ecc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "2f036eb0-6f11-45fb-84b1-6d6bbf6f97c8-0",
+        "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/w2/galzin-story-buches-sondage-4.5/frame-00-at-4.5s.png",
+        "time": 4.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796045522663,
+        "contentHash": "555757c502b888dcb8d620c0ca3b73170bc94ef5ba8da1973c3c791d805afec8",
+        "revision": null,
+        "inputFingerprint": "3678b17228b5efa2f48df820e5c4621f973c5fc2f056f97efd937145573413bf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "59702054-8d05-43f6-8acb-7eb15a8cf204",
+      "completedAt": 1796045934348,
+      "output": "/home/user/MOTION-/videos/galzin-story-buches-sondage/renders/galzin-story-buches-sondage-sans-audio.mp4",
+      "status": "completed",
+      "revision": "c7ff0a1a-d70d-451e-9c72-59fe3ef11160"
+    },
+    "retainedRevisions": [
+      "c7ff0a1a-d70d-451e-9c72-59fe3ef11160"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
