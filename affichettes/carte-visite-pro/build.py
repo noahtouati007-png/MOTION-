@@ -1,4 +1,4 @@
-"""Carte de visite « Commandes professionnelles » Galzin, 85 x 55 mm, recto + verso dans un seul SVG.
+"""Carte de visite « Commandes professionnelles » Galzin, 85 x 55 mm, un SVG pour le recto, un SVG pour le verso.
 
 Usage : python3 build.py  ->  galzin-carte-visite-pro.svg (+ PDF 2 pages via le script d'aperçu).
 1 unité = 0,1 mm. Fond perdu 2 mm. QR code = mail pré-rempli à gestion@galzin.fr.
@@ -59,6 +59,8 @@ def verso():
 
 
 if __name__ == "__main__":
-    body = f'<g id="RECTO">{recto()}</g><g id="VERSO" transform="translate({W + GAP} 0)">{verso()}</g>'
-    (HERE / "galzin-carte-visite-pro.svg").write_text(svg(W * 2 + GAP, H, body, "Galzin - Carte de visite pro"),
-                                                       encoding="utf-8")
+    # un fichier par face (un SVG = un plan de travail dans Illustrator)
+    (HERE / "galzin-carte-visite-pro-recto.svg").write_text(
+        svg(W, H, f'<g id="RECTO">{recto()}</g>', "Galzin - Carte de visite pro recto"), encoding="utf-8")
+    (HERE / "galzin-carte-visite-pro-verso.svg").write_text(
+        svg(W, H, f'<g id="VERSO">{verso()}</g>', "Galzin - Carte de visite pro verso"), encoding="utf-8")
