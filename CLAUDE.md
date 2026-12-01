@@ -18,6 +18,8 @@ Langue : l'utilisateur parle **français** — réponds en français, textes à 
 - **`galzin-da`** (`.claude/skills/galzin-da/`, copie zippée `galzin-da-skill.zip`) : la direction
   artistique officielle Galzin. **À charger pour tout visuel Galzin** (affiche, PLV, menu, vidéo…).
   C'est la référence pour la charte — elle prime sur la section « Charte visuelle » ci-dessous.
+- **`galzin-noel`** (`.claude/skills/galzin-noel/`, copie `galzin-noel-skill.zip` et `DA-NOEL-GALZIN.md`) :
+  DA et contexte complet de Noël 2026 (app La Roue de Noël, bûches, jeu concours, vidéos). À charger pour tout ce qui touche à Noël.
 - `illustrator` : Illustrator via MCP (nécessite Illustrator ouvert sur l'ordinateur de l'utilisateur).
 - `replica-*` : pack de skills pour cloner / reconstruire une app (sans rapport avec Galzin).
 - Voix off : connecteur **ElevenLabs** (à reconnecter sur le compte, avec le même compte ElevenLabs).
