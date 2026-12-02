@@ -304,7 +304,7 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="28.5"
+      data-duration="29"
       data-fps="30"
       data-width="1080"
       data-height="1920"
@@ -315,6 +315,7 @@
 
       <!-- S1+S2 · Intro + dates -->
       <div class="scene" id="s1" style="visibility: visible">
+        <div id="s1-new" style="position: absolute; left: 820px; top: 680px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff3c4 0%, var(--yellow) 45%, var(--gold-2) 100%); border: 8px solid var(--noel-4); box-shadow: 0 14px 28px rgba(0,0,0,.45); text-align: center; font-family: 'Bebas Neue'; font-size: 52px; line-height: 1; color: var(--noel-2); padding-top: 78px; z-index: 3; white-space: nowrap">NOUVEAU !</div>
         <div class="center h" id="s1-t1" style="top: 230px; font-size: 180px; letter-spacing: 6px">LA ROUE</div>
         <div class="center" style="top: 390px"><span class="h gold" id="s1-t2" style="display: inline-block; font-size: 300px; letter-spacing: 4px">DE NOËL</span></div>
         <div id="wheel1" style="position: absolute; left: 140px; top: 760px; width: 800px; height: 800px"></div>
@@ -494,7 +495,7 @@
     </div>
 
     <script>
-      const D = 28.5;
+      const D = 29;
       let seed = 2512;
       const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
       const SVGNS = "http://www.w3.org/2000/svg";
@@ -609,6 +610,11 @@
 
       // ════════ TIMELINE (voice-over starts at 0.40 s) ════════
       const tl = gsap.timeline({ paused: true });
+      // New 2.72 s opening line (« Nouveau chez Galzin : la Roue de Noël ! ») : every cue from 2.3 s on is pushed back 0.51 s.
+      ["to", "from", "fromTo", "set", "add"].forEach((m) => {
+        const f = tl[m].bind(tl), n = { to: 3, from: 3, fromTo: 4, set: 3, add: 2 }[m];
+        tl[m] = (...a) => { const p = a[a.length - 1]; if (a.length === n && typeof p === "number" && p >= 2.3 && p < 27.8) a[a.length - 1] = p + 0.51; return f(...a); };
+      });
       const show = (id, t0, t1) => {
         tl.set(id, { visibility: "visible" }, t0);
         tl.set(id, { visibility: "hidden" }, t1);
@@ -631,14 +637,16 @@
       // Voice-over (version 30 s, prise B) placed at +0.30 s — all times below are video times.
       // S1 0 → 6.85  « La Roue de Noël Galzin est de retour ! Jusqu'au 24 décembre… jusqu'à -30 % ! »
       tl.set("#s1", { visibility: "hidden" }, 6.85);
-      rise("#s1-t1", 0.15); pop("#s1-t2", 0.6);
+      tl.fromTo("#s1-new", { autoAlpha: 0, scale: 2.4, rotation: -40 }, { autoAlpha: 1, scale: 1, rotation: 12, duration: 0.35, ease: "power4.in" }, 0.3);
+      tl.to("#s1-new", { scale: 1.1, duration: 0.15, yoyo: true, repeat: 3 }, 0.8);
+      rise("#s1-t1", 1.6); pop("#s1-t2", 2.0);
       tl.fromTo("#wheel1", { autoAlpha: 0, scale: 0.4, rotation: -120 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 0.2);
       tl.fromTo("#rot1", { rotation: 0 }, { rotation: 360 * 2.6, svgOrigin: "0 0", duration: 6.6, ease: "none" }, 0.2);
       tl.to(["#s1-t1", "#s1-t2"], { y: -60, scale: 0.8, duration: 0.4, ease: "power2.inOut" }, 2.5);
       tl.to("#wheel1", { y: 260, scale: 0.85, duration: 0.5, ease: "power2.inOut" }, 2.5);
       tl.fromTo("#s2-date", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.65);
       tl.to("#wheel1", { scale: 0.92, duration: 0.15, yoyo: true, repeat: 1 }, 4.14);
-      tl.to(["#s1-t1", "#s1-t2", "#s2-date"], { autoAlpha: 0, y: -160, duration: 0.3, ease: "power2.in" }, 4.7);
+      tl.to(["#s1-t1", "#s1-t2", "#s2-date", "#s1-new"], { autoAlpha: 0, y: -160, duration: 0.3, ease: "power2.in" }, 4.7);
       tl.to("#wheel1", { autoAlpha: 0, y: 700, duration: 0.4, ease: "power2.in" }, 4.7);
       tl.fromTo("#s2-jq", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 5.0);
       tl.fromTo("#s2-30", { autoAlpha: 0, scale: 2.4, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: -4, duration: 0.35, ease: "power4.in" }, 5.45);
