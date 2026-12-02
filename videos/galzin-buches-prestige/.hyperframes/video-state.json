@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "8f54316c-a380-4fdb-8947-b3e8fb1a3d2f",
-  "currentRevision": "304cb912-ec0a-4510-ab3d-34a378a98110",
+  "currentRevision": "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -57,8 +57,8 @@
       "content": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "f314007af7906220cd4bbf68dd4a868913793288a7dd9d0e292d58eb8c530998",
-      "content": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/f3/f314007af7906220cd4bbf68dd4a868913793288a7dd9d0e292d58eb8c530998"
+      "hash": "d62424d42313bdeb4720f430cce9df799a0c0fb464ee0f820dea39faa7b6bbd6",
+      "content": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/d6/d62424d42313bdeb4720f430cce9df799a0c0fb464ee0f820dea39faa7b6bbd6"
     },
     "meta.json": {
       "hash": "9c5aff91fc2a3e328b785638c29acd028ceda91a16ebaa398f5058227d463312",
@@ -81,8 +81,8 @@
       "content": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/54/547f6e21e4a2a974193e784a3be9804681a6c0c2c1481838abfbdd607224c351"
     },
     "tools/gen.py": {
-      "hash": "47d7d29a10c64d474f4baae7657fd47fd25a4ff5312ffe05fbd4160b0a4dc5b1",
-      "content": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/47/47d7d29a10c64d474f4baae7657fd47fd25a4ff5312ffe05fbd4160b0a4dc5b1"
+      "hash": "7accd432cbafb5f189cc7636e443511114a3a7a17b7dd7458f1b24dad9ae7920",
+      "content": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/7a/7accd432cbafb5f189cc7636e443511114a3a7a17b7dd7458f1b24dad9ae7920"
     }
   },
   "revisions": {
@@ -240,6 +240,25 @@
           "after": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/47/47d7d29a10c64d474f4baae7657fd47fd25a4ff5312ffe05fbd4160b0a4dc5b1"
         }
       }
+    },
+    "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796208517624,
+      "endedAt": 1796208517638,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/f3/f314007af7906220cd4bbf68dd4a868913793288a7dd9d0e292d58eb8c530998",
+          "after": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/d6/d62424d42313bdeb4720f430cce9df799a0c0fb464ee0f820dea39faa7b6bbd6"
+        },
+        "tools/gen.py": {
+          "before": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/47/47d7d29a10c64d474f4baae7657fd47fd25a4ff5312ffe05fbd4160b0a4dc5b1",
+          "after": "/root/.cache/hyperframes/history/8f54316c-a380-4fdb-8947-b3e8fb1a3d2f/blobs/7a/7accd432cbafb5f189cc7636e443511114a3a7a17b7dd7458f1b24dad9ae7920"
+        }
+      }
     }
   },
   "checks": {
@@ -249,8 +268,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "0c59074f-82f6-4ca3-9264-1f4e19775e6d",
-      "id": "f117467c-4818-40f8-928b-308927afc873-0"
+      "revision": "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3",
+      "id": "96cc009d-74c9-4e68-987d-6e8467edf9e4-1"
     },
     "revisions": {
       "f5b5ec62-f637-4e7d-8d03-30f9680ef426": [
@@ -684,6 +703,48 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3": [
+        {
+          "scope": "full",
+          "id": "96cc009d-74c9-4e68-987d-6e8467edf9e4-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv10/frame-00-at-12s.png",
+          "time": 12,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796208521517,
+          "contentHash": "8674bcd41f2f232cde04e7fe06d2067bf9bd1434d8f7f81e1661437163f3c8e0",
+          "revision": "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3",
+          "inputFingerprint": "895bbcb3b78ebcc39c4a5a8bbbd7d64e4ada8dd2e53d76d4ed067e872f02fd9b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "96cc009d-74c9-4e68-987d-6e8467edf9e4-1",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv10/frame-01-at-28s.png",
+          "time": 28,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796208521517,
+          "contentHash": "e8f631547da9f28eee639a289ad3f3d3c6ba2b5bd85da7b08a162f91f8987402",
+          "revision": "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3",
+          "inputFingerprint": "895bbcb3b78ebcc39c4a5a8bbbd7d64e4ada8dd2e53d76d4ed067e872f02fd9b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -831,15 +892,15 @@
   },
   "renders": {
     "latest": {
-      "id": "c01403c4-606c-40da-b839-c69e8cc19205",
-      "completedAt": 1796208384931,
+      "id": "f521b0c5-4ce1-4f84-8186-4408109c79ba",
+      "completedAt": 1796208789862,
       "output": "/home/user/MOTION-/videos/galzin-buches-prestige/renders/galzin-buches-prestige.mp4",
       "status": "completed",
-      "revision": "304cb912-ec0a-4510-ab3d-34a378a98110"
+      "revision": "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3"
     },
     "retainedRevisions": [
-      "304cb912-ec0a-4510-ab3d-34a378a98110",
-      "4e3617dc-af3c-483f-8658-f11b85c7303b"
+      "033fa6c1-f3f9-443d-9cb0-58a1d30ceec3",
+      "304cb912-ec0a-4510-ab3d-34a378a98110"
     ]
   },
   "pendingArtifactCleanup": []

@@ -8,8 +8,8 @@ head = src[:src.index("      <!-- Intro -->")]
 head = re.sub(r'data-duration="[\d.]+"', f'data-duration="{D}"', head)
 # layout with descriptions back
 head = re.sub(r"(\.name \{\s*position: absolute;\s*left: 1080px;\s*)top: \d+px;", r"\1top: 312px;", head)
-head = re.sub(r"(\.prod \.oval \{\s*)left: \d+px;\s*top: \d+px;", r"\1left: 1560px;\n        top: 770px;", head)
-head = re.sub(r"(\.tagline \{\s*position: absolute;\s*left: 1084px;\s*)top: \d+px;", r"\1top: 810px;", head)
+head = re.sub(r"(\.prod \.oval \{\s*)left: \d+px;\s*top: \d+px;", r"\1left: 1400px;\n        top: 770px;", head)
+head = re.sub(r"(\.tagline \{\s*position: absolute;\s*left: 1084px;\s*)top: \d+px;", r"\1top: 700px;", head)
 head = head.replace("        font-size: 48px;\n        letter-spacing: 2px;\n        box-shadow: 0 10px 20px", "        font-size: 42px;\n        letter-spacing: 2px;\n        box-shadow: 0 10px 20px")
 s = src.index("    <script>")
 js_top = src[s:src.index("      // ════════ TIMELINE")]
