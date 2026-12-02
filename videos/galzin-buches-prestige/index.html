@@ -185,7 +185,7 @@
       .name {
         position: absolute;
         left: 1080px;
-        top: 312px;
+        top: 330px;
         width: 800px;
         font-family: "Crimson Pro", serif;
         font-weight: 700;
@@ -210,7 +210,7 @@
       .tagline {
         position: absolute;
         left: 1084px;
-        top: 660px;
+        top: 790px;
         padding: 12px 34px 6px;
         border-radius: 999px;
         background: linear-gradient(180deg, var(--green) 0%, var(--green-2) 100%);
@@ -220,8 +220,8 @@
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
       }
       .prod .oval {
-        left: 1490px;
-        top: 760px;
+        left: 1120px;
+        top: 540px;
       }
       #logo-corner {
         position: absolute;
@@ -278,7 +278,7 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="25.4"
+      data-duration="45"
       data-fps="30"
       data-width="1920"
       data-height="1080"
@@ -300,7 +300,6 @@
         <img class="prod-img" src="assets/img/citron-pistache.png" alt="Bûche Citron-Pistache" />
         <div class="kick">BÛCHE PRESTIGE</div>
         <div class="name">Citron-Pistache</div>
-        <div class="desc">Biscuit joconde pistache, crémeux pistache, mousse citron, chantilly pistache.</div>
         <div class="oval">27,50<small>&nbsp;€</small></div>
       </div>
       <div class="scene prod" id="p2">
@@ -308,7 +307,6 @@
         <img class="prod-img" src="assets/img/coeur-hiver.png" alt="Bûche Cœur d'Hiver" />
         <div class="kick">BÛCHE PRESTIGE</div>
         <div class="name">Cœur d'Hiver</div>
-        <div class="desc">Biscuit chou, croustillant popcorn, mousse fruits rouges, roulé aux fruits rouges, ganache montée chocolat blanc vanille.</div>
         <div class="tagline">EXISTE AUSSI EN BÛCHETTE !</div>
         <div class="oval">27,50<small>&nbsp;€</small></div>
       </div>
@@ -317,7 +315,6 @@
         <img class="prod-img" src="assets/img/creme-des-bois.png" alt="Bûche Crème des bois" />
         <div class="kick">BÛCHE PRESTIGE · SANS GLUTEN</div>
         <div class="name">Crème des bois</div>
-        <div class="desc">Pâte de marron, streusel, cœur de crème brûlée vanille, mousse légère au marron, compotée de myrtille.</div>
         <div class="oval">27,50<small>&nbsp;€</small></div>
       </div>
       <div class="scene prod" id="p4">
@@ -325,8 +322,15 @@
         <img class="prod-img" src="assets/img/casse-noisette.png" alt="Bûche Casse-Noisette" />
         <div class="kick">BÛCHE PRESTIGE</div>
         <div class="name">Casse-Noisette</div>
-        <div class="desc">Biscuit succès éclat de noisette, croustillant praliné, insert praliné, mousse vanille, glaçage chocolat lait.</div>
         <div class="oval">27,50<small>&nbsp;€</small></div>
+      </div>
+
+      <div class="scene prod" id="p5">
+        <div class="shadow"></div>
+        <img class="prod-img" src="assets/img/pavlova.png" alt="Bûche glacée Pavlova" />
+        <div class="kick">BÛCHE GLACÉE</div>
+        <div class="name">Pavlova</div>
+        <div class="oval">28,90<small>&nbsp;€</small></div>
       </div>
 
       <!-- Line-up -->
@@ -381,7 +385,7 @@
     </div>
 
     <script>
-      const D = 25.4;
+      const D = 45;
       let seed = 2412;
       const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
       const SVGNS = "http://www.w3.org/2000/svg";
@@ -423,6 +427,12 @@
 
       // ════════ TIMELINE ════════
       const tl = gsap.timeline({ paused: true });
+      // Slower TV cut: every cue position is stretched ×1.582 (28.45 s → 45 s); animation durations stay the same, so moves keep their pace and holds get longer.
+      const D0 = 28.45, K = D / D0;
+      ["to", "from", "fromTo", "set", "add"].forEach((m) => {
+        const f = tl[m].bind(tl), n = { to: 3, from: 3, fromTo: 4, set: 3, add: 2 }[m];
+        tl[m] = (...a) => { const p = a[a.length - 1]; if (a.length === n && typeof p === "number" && p < D0 - 0.6) a[a.length - 1] = p * K; return f(...a); };
+      });
       const show = (id, t0, t1) => {
         tl.set(id, { visibility: "visible" }, t0);
         tl.set(id, { visibility: "hidden" }, t1);
@@ -446,10 +456,10 @@
       tl.to("#s0", { autoAlpha: 0, scale: 1.08, duration: 0.35, ease: "power2.in" }, 2.75);
       tl.set("#s0", { visibility: "hidden" }, 3.1);
       tl.fromTo("#logo-corner", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 3.0);
-      tl.to("#logo-corner", { autoAlpha: 0, duration: 0.3 }, 22.1);
+      tl.to("#logo-corner", { autoAlpha: 0, duration: 0.3 }, 25.15);
 
       // Products 3.0 → 15.2 (3 s each)
-      ["#p1", "#p2", "#p3", "#p4"].forEach((p, i) => {
+      ["#p1", "#p2", "#p3", "#p4", "#p5"].forEach((p, i) => {
         const t0 = 3.0 + i * 3.05;
         show(p, t0, t0 + 3.1);
         tl.fromTo(p + " .prod-img", { autoAlpha: 0, x: -900, rotation: -8 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.6, ease: "power3.out" }, t0);
@@ -465,30 +475,30 @@
       });
 
       // Line-up 15.2 → 18.0
-      show("#s5", 15.2, 18.05);
-      tl.fromTo("#s5-t", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 15.25);
+      show("#s5", 18.25, 21.10);
+      tl.fromTo("#s5-t", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 18.30);
       ["#l1", "#l2", "#l3", "#l4"].forEach((s, i) => {
-        tl.fromTo(s + " img", { autoAlpha: 0, y: -380, rotation: -10 + i * 7 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: "bounce.out" }, 15.5 + i * 0.15);
-        tl.fromTo(s + " div", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 16.0 + i * 0.15);
+        tl.fromTo(s + " img", { autoAlpha: 0, y: -380, rotation: -10 + i * 7 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: "bounce.out" }, 18.55 + i * 0.15);
+        tl.fromTo(s + " div", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 19.05 + i * 0.15);
       });
-      tl.fromTo("#s5-oval", { autoAlpha: 0, scale: 0.2, rotation: -60 }, { autoAlpha: 1, scale: 1, rotation: -5, duration: 0.55, ease: "back.out(1.7)" }, 16.5);
-      tl.to("#s5", { autoAlpha: 0, duration: 0.3 }, 17.7);
+      tl.fromTo("#s5-oval", { autoAlpha: 0, scale: 0.2, rotation: -60 }, { autoAlpha: 1, scale: 1, rotation: -5, duration: 0.55, ease: "back.out(1.7)" }, 19.55);
+      tl.to("#s5", { autoAlpha: 0, duration: 0.3 }, 20.75);
 
       // Retrouvez aussi 18.0 → 22.4
-      show("#s5b", 18.0, 22.45);
-      tl.fromTo("#rt", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 18.05);
-      ["#ra1", "#ra2", "#ra3"].forEach((s, i) => tl.fromTo(s, { autoAlpha: 0, y: 300 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(1.3)" }, 18.4 + i * 0.3));
-      tl.fromTo("#rs", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 19.8);
-      tl.to("#s5b", { autoAlpha: 0, duration: 0.3 }, 22.1);
+      show("#s5b", 21.05, 25.50);
+      tl.fromTo("#rt", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 21.10);
+      ["#ra1", "#ra2", "#ra3"].forEach((s, i) => tl.fromTo(s, { autoAlpha: 0, y: 300 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(1.3)" }, 21.45 + i * 0.3));
+      tl.fromTo("#rs", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 22.85);
+      tl.to("#s5b", { autoAlpha: 0, duration: 0.3 }, 25.15);
 
       // End card 22.4 → 25.4
-      show("#s6", 22.40, D + 1);
-      tl.fromTo("#s6-logo", { autoAlpha: 0, scale: 0.5, rotation: -20 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 22.40);
-      tl.fromTo("#s6-t", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 22.55);
-      tl.fromTo("#s6-s", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 22.85);
-      tl.fromTo("#s6-url", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 23.05);
-      tl.to("#s6-url", { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1 }, 23.70);
-      tl.fromTo("#s6-fid", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 23.40);
+      show("#s6", 25.45, D + 1);
+      tl.fromTo("#s6-logo", { autoAlpha: 0, scale: 0.5, rotation: -20 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 25.45);
+      tl.fromTo("#s6-t", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 25.60);
+      tl.fromTo("#s6-s", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 25.90);
+      tl.fromTo("#s6-url", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 26.10);
+      tl.to("#s6-url", { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1 }, 26.75);
+      tl.fromTo("#s6-fid", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 26.45);
       tl.to("#fade", { autoAlpha: 1, duration: 0.55, ease: "power1.in" }, D - 0.55);
 
       window.__timelines = window.__timelines || {};
