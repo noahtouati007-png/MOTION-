@@ -113,6 +113,7 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
   Jeu concours (Google Form, 3 bûches à gagner chaque semaine, tirages 3/10/17 déc., inscriptions jusqu'au 16/12) : `galzin-jeu-buches-tiktok` (25,5 s, voix Chloé v4, `tools/gen3.py`, description dans son `RECAP.md`).
   Story 1er décembre « Bienvenue dans la période de Noël » : `galzin-story-1er-decembre` (18,8 s, voix Chloé v4, `tools/gen4.py`).
 - **Divers** : `galzin-outro` (end card), `galzin-beignet-pop` (overlay Halloween).
+- **Overlays « pop » CapCut** (1080×1920, MP4 fond vert + MOV transparent non versionné, générés par `videos/galzin-pop-overlays/tools/gen.py`) : `galzin-pop-site` (galzin.fr, 5 s), `galzin-pop-code` (code GALZIN-BUCHE-2026, 5,5 s), `galzin-pop-buches` (les 7 bûches en arc, 6 s), `galzin-pop-moins10` (« -10 % sur votre commande », 4,5 s).
 - **PLV / print** (`affichettes/`) : petit-déj A5, formule matin A3, pizza de la semaine A3, menus
   boissons chaudes/fraîches, stop-trottoir, stickers (Wi-Fi, allergènes, table), flyer recrutement,
   panneaux (paiement, WC, toilettes hors service, vidéosurveillance, poubelle Balaruc), étiquettes

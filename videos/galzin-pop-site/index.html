@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Zilla"; font-weight: 700; src: url("assets/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Zilla"; font-weight: 700; font-style: italic; src: url("assets/fonts/zilla-slab-latin-700-italic.woff2") format("woff2"); }
+      :root { --choco: #5c2e15; --choco-2: #3b1f0e; --creme: #fdf0e2; --sable: #eeddc5; --caramel: #c58243;
+              --orange: #e8721d; --rouge: #e30f20; --cuivre-1: #8a4a1c; --cuivre-2: #d89d58; --cuivre-3: #f1c680; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      .ring { position: absolute; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; }
+      .sp { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+      .an { font-family: "Anton", sans-serif; font-weight: 400; }
+      .zs { font-family: "Zilla", serif; font-weight: 700; }
+
+      #site { position: absolute; left: 60px; top: 840px; width: 960px; height: 260px; transform-origin: 50% 100%; }
+      #pill { position: absolute; left: 110px; top: 20px; width: 840px; height: 220px; border-radius: 110px; background: var(--creme);
+              border: 12px solid var(--choco-2); box-shadow: 0 16px 0 var(--choco-2); }
+      #url { position: absolute; left: 150px; right: 0; top: 0; line-height: 196px; text-align: center; font-size: 150px; color: var(--choco); white-space: nowrap; letter-spacing: -1px; }
+      #url b { color: var(--rouge); }
+      #logo { position: absolute; left: 0; top: 0; width: 260px; height: 260px; border-radius: 50%; border: 10px solid var(--choco-2); background: var(--creme); }
+      #logo img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+      #tag { position: absolute; left: 330px; top: -78px; padding: 6px 30px; background: linear-gradient(90deg, var(--orange), var(--rouge)); color: var(--creme);
+             font-size: 62px; line-height: 1.1; letter-spacing: 3px; border: 8px solid var(--choco-2); border-radius: 16px; transform: rotate(-4deg); white-space: nowrap; }
+      #cur { position: absolute; left: 770px; top: 1050px; width: 120px; height: 160px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+
+      <div id="site">
+        <div id="pill"><div id="url" class="zs">galzin<b>.</b>fr</div></div>
+        <div id="logo"><img src="assets/img/galzin-logo.png" alt="Galzin" /></div>
+        <div id="tag" class="an">RENDEZ-VOUS SUR</div>
+      </div>
+      <div id="cur"><svg viewBox="0 0 60 80" style="width: 100%; height: 100%"><path d="M6 4 L6 64 L20 51 L30 74 L41 69 L31 47 L50 47 Z" fill="#fdf0e2" stroke="#3b1f0e" stroke-width="5" stroke-linejoin="round" /></svg></div>
+    </div>
+    <script>
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+      const COLORS = ["#f1c680", "#fdf0e2", "#e8721d", "#c58243", "#e30f20", "#fdf0e2"];
+      // Burst at (x, y): two rings + n star sparks flying out (seek-safe, deterministic).
+      function burst(x, y, t, n, r, size) {
+        size = size || 1;
+        ["#e8721d", "#fdf0e2"].forEach((c, k) => {
+          const d = document.createElement("div");
+          d.className = "ring";
+          Object.assign(d.style, { left: x + "px", top: y + "px", border: (k ? 8 : 14) + "px solid " + c });
+          root.appendChild(d);
+          gsap.set(d, { autoAlpha: 0 });
+          tl.fromTo(d, { autoAlpha: 1, scale: 0.2 }, { autoAlpha: 0, scale: (k ? 4.2 : 5.5) * size, duration: 0.55, ease: "power2.out", immediateRender: false }, t + 0.05 + k * 0.08);
+        });
+        for (let i = 0; i < n; i++) {
+          const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          s.setAttribute("viewBox", "0 0 34 34");
+          s.setAttribute("class", "sp");
+          s.style.left = x + "px"; s.style.top = y + "px";
+          s.innerHTML = '<path d="M17 0 L21 13 L34 17 L21 21 L17 34 L13 21 L0 17 L13 13 Z" fill="' + COLORS[i % COLORS.length] + '" stroke="#3b1f0e" stroke-width="1.5"/>';
+          root.appendChild(s);
+          gsap.set(s, { autoAlpha: 0 });
+          const a = (i / n) * Math.PI * 2 + 0.2, rr = r + (i % 3) * r * 0.2;
+          tl.fromTo(s, { autoAlpha: 1, x: 0, y: 0, scale: 0.4 * size, rotation: 0 },
+            { x: Math.cos(a) * rr, y: Math.sin(a) * rr * 0.9, scale: (1.3 - (i % 3) * 0.25) * size, rotation: 200, duration: 0.7, ease: "power3.out", immediateRender: false }, t + 0.07);
+          tl.to(s, { autoAlpha: 0, scale: 0.2, duration: 0.3 }, t + 0.55 + (i % 4) * 0.06);
+        }
+      }
+      // Pop out of the hand (from below), overshoot, settle.
+      function popIn(sel, t, o) {
+        o = o || {};
+        gsap.set(sel, { autoAlpha: 0, scale: 0, y: o.y === undefined ? 380 : o.y, rotation: o.rot === undefined ? -18 : o.rot });
+        tl.to(sel, { autoAlpha: 1, duration: 0.05 }, t);
+        tl.to(sel, { scale: 1.12, y: -20, rotation: 4, duration: 0.38, ease: "back.out(2.2)" }, t);
+        tl.to(sel, { scale: 1, y: 0, rotation: 0, duration: 0.25, ease: "power2.out" }, t + 0.38);
+      }
+      // Anticipation, then spins back down into the hand.
+      function popOut(sel, t, o) {
+        o = o || {};
+        tl.to(sel, { scale: 1.08, y: -40, duration: 0.15, ease: "power2.out" }, t);
+        tl.to(sel, { scale: 0, y: o.y === undefined ? 380 : o.y, rotation: o.rot === undefined ? 200 : o.rot, duration: 0.45, ease: "back.in(1.6)" }, t + 0.15);
+        tl.to(sel, { autoAlpha: 0, duration: 0.05 }, t + 0.58);
+      }
+
+      popIn("#site", 0.05);
+      burst(540, 970, 0.05, 16, 470);
+      gsap.set("#tag", { autoAlpha: 0, scale: 0 });
+      tl.to("#tag", { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0.5);
+      tl.fromTo("#logo", { rotation: -200 }, { rotation: 0, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, 0.1);
+      // the cursor comes in and clicks the address
+      gsap.set("#cur", { autoAlpha: 0, x: 220, y: 300 });
+      tl.to("#cur", { autoAlpha: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, 0.9);
+      tl.to("#cur", { scale: 0.82, duration: 0.09, yoyo: true, repeat: 1 }, 1.45);
+      tl.to("#pill", { scale: 0.95, duration: 0.09, yoyo: true, repeat: 1 }, 1.45);
+      burst(830, 1060, 1.45, 8, 160, 0.6);
+      tl.to("#cur", { autoAlpha: 0, x: 200, y: 260, duration: 0.4, ease: "power2.in" }, 2.1);
+      // float
+      tl.to("#site", { y: -18, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.7);
+      tl.to("#tag", { rotation: 2, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.7);
+      popOut("#site", 4.15);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
