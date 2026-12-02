@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Crimson Pro"; src: url("assets/fonts/crimson-pro-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+      @font-face { font-family: "Crimson Pro"; src: url("assets/fonts/crimson-pro-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Dancing Script"; src: url("assets/fonts/dancing-script-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      /* THEME — Galzin Christmas leaflet: red sunburst, gold, copper price ovals */
+      :root {
+        --brown: #5c2e15; --brown-2: #3b1f0e; --cream: #fdf0e2; --gold: #c99a4a; --gold-2: #e3a35a; --yellow: #ffcc4d;
+        --cu-1: #8a4a1c; --cu-2: #d89d58; --cu-3: #f1c680; --green: #1f6b3a; --green-2: #124a27;
+        --noel: #c8162f; --noel-2: #8e0d1c; --noel-3: #5a0812; --noel-4: #3d050c;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--noel-4); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Bebas Neue", sans-serif; color: var(--cream);
+        background: radial-gradient(ellipse at 50% 42%, var(--noel) 0%, var(--noel-2) 50%, var(--noel-3) 85%, var(--noel-4) 100%); }
+      #rays { position: absolute; left: 50%; top: 42%; width: 3600px; height: 3600px; margin: -1800px 0 0 -1800px;
+        background: repeating-conic-gradient(rgba(255, 255, 255, 0.07) 0deg 7.5deg, rgba(255, 255, 255, 0) 7.5deg 15deg);
+        -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 55%); mask-image: radial-gradient(circle, #000 12%, transparent 55%); }
+      #snow, #pines { position: absolute; inset: 0; pointer-events: none; }
+      #garland { position: absolute; left: 0; top: 0; width: 1080px; height: 120px; }
+      .flake { position: absolute; top: 0; border-radius: 50%; background: #fff; }
+      #pines svg { position: absolute; left: 0; bottom: -6px; }
+      .scene { position: absolute; inset: 0; visibility: hidden; }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+      .h { font-family: "Bebas Neue", sans-serif; line-height: 0.9; text-shadow: 0 8px 0 var(--noel-4), 0 14px 30px rgba(0, 0, 0, 0.45); }
+      .gold { background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 40%, var(--gold-2) 75%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text;
+        color: transparent; filter: drop-shadow(0 8px 0 var(--noel-4)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45)); text-shadow: none; padding-top: 0.14em; margin-top: -0.14em; }
+      .script { font-family: "Dancing Script", cursive; font-weight: 700; color: var(--yellow); text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+      .serif { font-family: "Crimson Pro", serif; font-weight: 700; }
+      .it { font-family: "Crimson Pro", serif; font-style: italic; font-weight: 600; }
+      .name { font-family: "Crimson Pro", serif; font-weight: 700; color: var(--cream); text-shadow: 0 6px 0 var(--noel-4), 0 12px 26px rgba(0, 0, 0, 0.45); white-space: nowrap; }
+      .pill { display: inline-block; padding: 16px 44px 10px; border-radius: 999px; background: linear-gradient(180deg, var(--green) 0%, var(--green-2) 100%);
+        border: 4px solid var(--gold); font-family: "Bebas Neue", sans-serif; letter-spacing: 3px; color: var(--cream); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+      .pill.red { background: linear-gradient(180deg, var(--noel) 0%, var(--noel-2) 100%); }
+      .pill.goldbg { background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 50%, var(--gold-2) 100%); color: var(--noel-2); border-color: var(--noel-4); }
+      .oval { position: absolute; width: 340px; height: 190px; border-radius: 50%; text-align: center; font-family: "Crimson Pro", serif; font-weight: 700;
+        background: linear-gradient(135deg, var(--cu-1) 0%, var(--cu-2) 38%, var(--cu-3) 55%, var(--cu-2) 72%, var(--cu-1) 100%);
+        border: 7px solid var(--brown-2); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45), inset 0 4px 10px rgba(255, 255, 255, 0.35);
+        color: var(--brown-2); font-size: 96px; line-height: 176px; letter-spacing: -1px; }
+      .oval small { font-size: 60px; }
+      .bimg { position: absolute; object-fit: contain; filter: drop-shadow(0 34px 30px rgba(0, 0, 0, 0.5)); }
+      .codebox { position: absolute; left: 60px; width: 960px; height: 230px; border-radius: 30px; background: var(--cream); border: 6px dashed var(--noel);
+        box-shadow: 0 0 0 8px var(--cream), 0 0 0 14px var(--gold), 0 30px 50px rgba(0, 0, 0, 0.45); text-align: center; color: var(--noel-2); }
+      .codebox .lab { position: absolute; left: 0; right: 0; top: 14px; font-size: 46px; letter-spacing: 8px; color: var(--brown); }
+      .codebox .code { position: absolute; left: 0; right: 0; top: 66px; font-size: 118px; line-height: 1; letter-spacing: 3px; white-space: nowrap; }
+      .codebox .sub { position: absolute; left: 0; right: 0; top: 184px; font-family: "Crimson Pro", serif; font-style: italic; font-weight: 600; font-size: 34px; color: var(--brown); }
+      .badge { position: absolute; border-radius: 50%; text-align: center; background: radial-gradient(circle at 40% 35%, #fff3c4 0%, var(--yellow) 40%, var(--gold-2) 100%);
+        border: 8px solid var(--noel-4); color: var(--noel-2); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); }
+      .arrow { position: absolute; width: 90px; height: 100px; }
+      #fade { position: absolute; inset: 0; background: var(--noel-4); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-fps="30" data-width="1080" data-height="1920">
+      <div id="rays"></div>
+      <div id="snow"></div>
+      <div id="pines"></div>
+
+      <div class="scene" id="s1" style="visibility: visible">
+        <img id="s1-logo" src="assets/img/galzin-logo.png" alt="Galzin" style="position: absolute; left: 420px; top: 150px; width: 240px; height: 240px; filter: drop-shadow(0 14px 24px rgba(0,0,0,.5))" />
+        <div class="center h" id="s1-t1" style="top: 430px; font-size: 150px">NOS BÛCHES</div>
+        <div class="center" style="top: 560px"><span class="h gold" id="s1-t2" style="display: inline-block; font-size: 190px">DE NOËL</span></div>
+        <div class="center script" id="s1-t3" style="top: 760px; font-size: 100px">sont arrivées !</div>
+        <img class="bimg" id="s1-b1" src="assets/img/citron-pistache.png" alt="" style="left: 20px; top: 930px; width: 520px; height: 380px" />
+        <img class="bimg" id="s1-b2" src="assets/img/coeur-hiver.png" alt="" style="left: 540px; top: 930px; width: 520px; height: 380px" />
+        <img class="bimg" id="s1-b3" src="assets/img/creme-des-bois.png" alt="" style="left: 20px; top: 1250px; width: 520px; height: 380px" />
+        <img class="bimg" id="s1-b4" src="assets/img/casse-noisette.png" alt="" style="left: 540px; top: 1250px; width: 520px; height: 380px" />
+        <div class="center" id="s1-gift" style="top: 1050px; font-size: 300px; line-height: 1">🎁</div>
+        <div class="center script" id="s1-cad" style="top: 1390px; font-size: 90px">un cadeau…</div>
+      </div>
+      <div class="scene" id="s2">
+        <div class="center" style="top: 220px"><span class="h gold" id="s2-10" style="display: inline-block; font-size: 420px">-10&nbsp;%</span></div>
+        <div class="center h" id="s2-t" style="top: 640px; font-size: 110px">SUR NOS BÛCHES</div>
+        <div class="center" id="s2-pre" style="top: 770px"><span class="pill" style="font-size: 70px">EN PRÉCOMMANDE SUR GALZIN.FR</span></div>
+        <div class="center serif" id="s2-av" style="top: 960px; font-size: 64px">avec le code :</div>
+        <div class="codebox" id="s2-code" style="top: 1060px"><div class="lab">CODE PROMO</div><div class="code"><span class="ch">G</span><span class="ch">A</span><span class="ch">L</span><span class="ch">Z</span><span class="ch">I</span><span class="ch">N</span><span class="ch">-</span><span class="ch">B</span><span class="ch">U</span><span class="ch">C</span><span class="ch">H</span><span class="ch">E</span><span class="ch">-</span><span class="ch">2</span><span class="ch">0</span><span class="ch">2</span><span class="ch">6</span></div><div class="sub">sur galzin.fr · jusqu'au vendredi 18 décembre inclus</div></div>
+      </div>
+      <div class="scene" id="s3">
+        <div class="center script" id="s3-k" style="top: 190px; font-size: 100px">Alors…</div>
+        <div class="center h" id="s3-t" style="top: 320px; font-size: 130px">LAQUELLE VOUS<br /><span class="gold">FAIT CRAQUER ?</span></div>
+        <div id="s3-1" style="position: absolute; inset: 0; visibility: hidden">
+          <img class="bimg" src="assets/img/citron-pistache.png" alt="" style="left: 80px; top: 640px; width: 920px; height: 640px" />
+          <div class="center name" style="top: 1290px; font-size: 120px">Citron-Pistache</div>
+          <div class="center it" style="top: 1430px; font-size: 60px; color: var(--yellow)">toute fraîche</div>
+        </div>
+        <div id="s3-2" style="position: absolute; inset: 0; visibility: hidden">
+          <img class="bimg" src="assets/img/coeur-hiver.png" alt="" style="left: 80px; top: 640px; width: 920px; height: 640px" />
+          <div class="center name" style="top: 1290px; font-size: 120px">Cœur d'Hiver</div>
+          <div class="center it" style="top: 1430px; font-size: 60px; color: var(--yellow)">aux fruits rouges</div>
+        </div>
+        <div id="s3-3" style="position: absolute; inset: 0; visibility: hidden">
+          <img class="bimg" src="assets/img/creme-des-bois.png" alt="" style="left: 80px; top: 640px; width: 920px; height: 640px" />
+          <div class="center name" style="top: 1290px; font-size: 120px">Crème des bois</div>
+          <div class="center it" style="top: 1430px; font-size: 60px; color: var(--yellow)">au marron · sans gluten</div>
+        </div>
+        <div id="s3-4" style="position: absolute; inset: 0; visibility: hidden">
+          <img class="bimg" src="assets/img/casse-noisette.png" alt="" style="left: 80px; top: 640px; width: 920px; height: 640px" />
+          <div class="center name" style="top: 1290px; font-size: 120px">Casse-Noisette</div>
+          <div class="center it" style="top: 1430px; font-size: 60px; color: var(--yellow)">praliné & chocolat au lait</div>
+        </div>
+      </div>
+      <div class="scene" id="s4">
+        <div class="center h" id="s4-t" style="top: 220px; font-size: 140px">NOS BÛCHES<br /><span class="gold">PRESTIGE</span></div>
+        <img class="bimg" id="s4-b1" src="assets/img/coeur-hiver.png" alt="" style="left: 60px; top: 560px; width: 560px; height: 420px" />
+        <img class="bimg" id="s4-b2" src="assets/img/casse-noisette.png" alt="" style="left: 460px; top: 640px; width: 580px; height: 420px" />
+        <div class="oval" id="s4-o" style="left: 370px; top: 1090px">27,50<small>&nbsp;€</small></div>
+        <div id="s4-strike" style="position: absolute; left: 380px; top: 1178px; width: 320px; height: 12px; border-radius: 6px; background: var(--noel); transform-origin: 0 50%"></div>
+        <div class="center" id="s4-new" style="top: 1310px"><span class="pill goldbg" style="font-size: 88px">24,75&nbsp;€ AVEC LE CODE</span></div>
+        <div class="center it" id="s4-calc" style="top: 1450px; font-size: 40px">soit -10&nbsp;% sur une bûche Prestige à 27,50&nbsp;€</div>
+      </div>
+      <div class="scene" id="s5">
+        <div class="center script" id="s5-k" style="top: 200px; font-size: 96px">Et aussi…</div>
+        <div class="center" id="s5-p1" style="top: 380px"><span class="pill red" style="font-size: 96px">NOS BÛCHES TRADITION</span></div>
+        <div class="center" id="s5-p2" style="top: 550px"><span class="pill" style="font-size: 96px">NOS BÛCHES GLACÉES</span></div>
+        <div class="center" id="s5-p3" style="top: 720px"><span class="pill red" style="font-size: 96px">NOS BÛCHETTES</span></div>
+        <div class="center h" id="s5-site" style="top: 900px; font-size: 90px">SUR <span style="color: var(--yellow)">GALZIN.FR</span></div>
+        <div class="badge" id="s5-m" style="left: 290px; top: 1060px; width: 500px; height: 500px">
+          <div style="font-size: 200px; line-height: 1; margin-top: 110px">100%</div><div style="font-size: 120px; line-height: 1">MAISON</div>
+        </div>
+        <div class="center it" id="s5-chef" style="top: 1580px; font-size: 52px; color: var(--yellow)">fait par nos chefs pâtissiers</div>
+      </div>
+      <div class="scene" id="s6">
+        <div class="center h" id="s6-t" style="top: 200px; font-size: 120px">CODE VALABLE<br />SUR <span class="gold">GALZIN.FR</span></div>
+        <div id="s6-cal" style="position: absolute; left: 330px; top: 500px; width: 420px; height: 440px; border-radius: 34px; background: var(--cream); box-shadow: 0 0 0 6px var(--gold), 0 30px 60px rgba(0,0,0,.5); overflow: hidden; text-align: center">
+          <div style="height: 110px; background: var(--noel); color: var(--cream); font-size: 70px; line-height: 118px; letter-spacing: 4px">DÉCEMBRE</div>
+          <div style="font-size: 250px; line-height: 1; color: var(--noel-2); margin-top: 16px">18</div>
+          <div style="font-size: 60px; color: var(--brown)">VENDREDI</div>
+        </div>
+        <div class="center h" id="s6-j" style="top: 980px; font-size: 90px">JUSQU'AU 18 DÉCEMBRE <span style="color: var(--yellow)">INCLUS</span></div>
+        <div id="s6-fid" style="position: absolute; left: 90px; top: 1150px; width: 900px; height: 320px">
+          <img src="assets/img/card.png" alt="" style="position: absolute; left: 0; top: 0; width: 470px; border-radius: 22px; transform: rotate(-6deg); box-shadow: 0 0 0 4px var(--gold), 0 24px 40px rgba(0,0,0,.5)" />
+          <div class="h" style="position: absolute; left: 520px; top: 10px; font-size: 200px; color: var(--yellow)">+5%</div>
+          <div class="serif" style="position: absolute; left: 520px; top: 200px; width: 400px; font-size: 40px; line-height: 1.1">toujours sur votre carte de fidélité</div>
+        </div>
+      </div>
+      <div class="scene" id="s7">
+        <img id="s7-logo" src="assets/img/galzin-logo.png" alt="Galzin" style="position: absolute; left: 420px; top: 160px; width: 240px; height: 240px; filter: drop-shadow(0 14px 24px rgba(0,0,0,.5))" />
+        <div class="center h" id="s7-t" style="top: 440px; font-size: 140px">À VOS <span class="gold">COMMANDES !</span></div>
+        <div class="codebox" id="s7-code" style="top: 640px"><div class="lab">CODE PROMO</div><div class="code"><span class="ch">G</span><span class="ch">A</span><span class="ch">L</span><span class="ch">Z</span><span class="ch">I</span><span class="ch">N</span><span class="ch">-</span><span class="ch">B</span><span class="ch">U</span><span class="ch">C</span><span class="ch">H</span><span class="ch">E</span><span class="ch">-</span><span class="ch">2</span><span class="ch">0</span><span class="ch">2</span><span class="ch">6</span></div><div class="sub">sur galzin.fr · jusqu'au vendredi 18 décembre inclus</div></div>
+        <div class="center" id="s7-desc" style="top: 940px"><span class="pill goldbg" style="font-size: 76px">CODE EN DESCRIPTION</span></div>
+        <svg class="arrow" id="s7-ar" style="left: 495px; top: 1060px" viewBox="0 0 100 110"><path d="M50 6 V90 M14 58 L50 96 L86 58" fill="none" stroke="#ffcc4d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="center script" id="s7-jf" style="top: 1200px; font-size: 110px">Joyeuses fêtes !</div>
+        <div class="center it" id="s7-legal" style="top: 1390px; left: 90px; right: 90px; font-size: 30px; line-height: 1.25; opacity: 0.85">Code GALZIN-BUCHE-2026 : -10&nbsp;% sur les bûches de Noël commandées sur galzin.fr, jusqu'au vendredi 18 décembre 2026 inclus. Photos non contractuelles.</div>
+      </div>
+      <svg id="garland" viewBox="0 0 1080 120"></svg>
+      <div id="fade"></div>
+    </div>
+    <script>
+      const D = 30.5;
+      let seed = 1811;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+      const snowEl = document.getElementById("snow");
+      const flakes = [];
+      for (let i = 0; i < 90; i++) {
+        const f = document.createElement("div"); f.className = "flake";
+        const s = 5 + rand() * 10; f.style.width = f.style.height = s + "px";
+        f.style.left = Math.round(rand() * 1080) + "px"; f.style.opacity = (0.35 + rand() * 0.5).toFixed(2);
+        snowEl.appendChild(f); flakes.push({ el: f, dur: 9 + rand() * 9, off: rand(), drift: -60 + rand() * 120 });
+      }
+      const pinesSvg = el("svg", { width: 1080, height: 170, viewBox: "0 0 1080 170" }, document.getElementById("pines"));
+      for (let x = -20; x < 1100; x += 60 + Math.round(rand() * 30)) { const h = 80 + rand() * 80, w = h * 0.62;
+        el("path", { d: `M${x} 170 L${x + w / 2} ${170 - h} L${x + w} 170 Z`, fill: rand() > 0.5 ? "#1f6b3a" : "#124a27" }, pinesSvg); }
+      const G = document.getElementById("garland");
+      el("path", { d: "M-20 24 Q135 94 270 34 Q405 94 540 34 Q675 94 810 34 Q945 94 1100 24", fill: "none", stroke: "#2a1d14", "stroke-width": 3 }, G);
+      const gBulbs = []; const cols = ["#ffcc4d", "#e2132b", "#3fae5a", "#fdf0e2"];
+      for (let i = 0; i < 20; i++) { const x = (i + 0.5) * 54; const y = 34 + Math.sin(((x % 270) / 270) * Math.PI) * 30; gBulbs.push(el("circle", { cx: x, cy: y + 10, r: 9, fill: cols[i % 4] }, G)); }
+
+      const tl = gsap.timeline({ paused: true });
+      const show = (id, t0, t1) => { tl.set(id, { visibility: "visible" }, t0); tl.set(id, { visibility: "hidden" }, t1); };
+      const pop = (sel, t, from) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.5 }, from || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, t);
+      const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, t);
+      const slam = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.4, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: rot || -6, duration: 0.32, ease: "power4.in" }, t);
+      const write = (sel, t, d) => tl.fromTo(sel, { autoAlpha: 0, clipPath: "inset(0% 100% 0% 0%)" }, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: d || 0.6, ease: "power1.inOut" }, t);
+      // types the promo code: groups = [[from, to, t0, t1], ...] character index ranges
+      const typeCode = (box, groups) => { const ch = document.querySelectorAll(box + " .ch"); tl.set(ch, { autoAlpha: 0 }, 0);
+        groups.forEach(([a, b, t0, t1]) => { for (let i = a; i < b; i++) tl.fromTo(ch[i], { autoAlpha: 0, y: -30 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "back.out(3)" }, t0 + ((t1 - t0) * (i - a)) / Math.max(1, b - a)); }); };
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 40, duration: D, ease: "none" }, 0);
+      flakes.forEach((f) => { const ft = gsap.timeline({ repeat: Math.ceil(D / f.dur) + 1 }); ft.fromTo(f.el, { y: -20, x: 0 }, { y: 1940, x: f.drift, duration: f.dur, ease: "none" });
+        const t0 = f.off * f.dur; tl.add(ft.tweenFromTo(t0, t0 + D, { ease: "none" }), 0); });
+      gBulbs.forEach((b, i) => tl.to(b, { opacity: 0.35, duration: 0.45, yoyo: true, repeat: Math.floor(D / 0.9) * 2 - 1, ease: "sine.inOut" }, (i % 3) * 0.3));
+      tl.fromTo("#fade", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.35 }, 0);
+
+
+      // S1 0 → 3.45  « Les bûches de Noël Galzin sont arrivées ! Et on vous fait un cadeau… »
+      tl.set("#s1", { visibility: "hidden" }, 3.45);
+      pop("#s1-logo", 0.1, { rotation: -20 });
+      rise("#s1-t1", 0.3); pop("#s1-t2", 0.7); write("#s1-t3", 1.3, 0.5);
+      ["#s1-b1", "#s1-b2", "#s1-b3", "#s1-b4"].forEach((s, i) => tl.fromTo(s, { autoAlpha: 0, y: 500, rotation: i % 2 ? 12 : -12 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.3)" }, 0.35 + i * 0.1));
+      tl.to(["#s1-b1", "#s1-b2", "#s1-b3", "#s1-b4"], { autoAlpha: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }, 2.2);
+      tl.fromTo("#s1-gift", { autoAlpha: 0, scale: 0.2, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 2.4);
+      tl.to("#s1-gift", { rotation: 8, duration: 0.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.8);
+      write("#s1-cad", 2.75, 0.4);
+      tl.to("#s1", { autoAlpha: 0, scale: 1.1, duration: 0.2, ease: "power2.in" }, 3.3);
+
+      // S2 3.45 → 9.65  « -10 % en précommande sur notre site, avec le code : GALZIN-BUCHE-2026 »
+      show("#s2", 3.45, 9.65);
+      slam("#s2-10", 3.5, -4);
+      tl.to("#s2-10", { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1 }, 3.85);
+      rise("#s2-t", 4.1); pop("#s2-pre", 4.45, { y: 40 });
+      rise("#s2-av", 5.9);
+      tl.fromTo("#s2-code", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 6.15);
+      typeCode("#s2-code", [[0, 6, 6.7, 7.05], [6, 7, 7.17, 7.17], [7, 12, 7.61, 7.95], [12, 13, 8.05, 8.05], [13, 17, 8.54, 9.1]]);
+      tl.to("#s2-code", { scale: 1.04, duration: 0.15, yoyo: true, repeat: 1 }, 9.15);
+      tl.to("#s2", { autoAlpha: 0, duration: 0.2 }, 9.45);
+
+      // S3 9.65 → 14.4  « Citron-Pistache, Cœur d'Hiver, Crème des bois ou Casse-Noisette… laquelle vous fait craquer ? »
+      show("#s3", 9.6, 14.4);
+      tl.set("#s3-k", { autoAlpha: 0 }, 0); pop("#s3-t", 9.65);
+      tl.to(["#s3-k", "#s3-t"], { y: -60, scale: 0.85, duration: 0.3, ease: "power2.inOut" }, 9.7);
+      tl.to("#s3-t", { scale: 0.95, duration: 0.15, yoyo: true, repeat: 1 }, 13.6);
+      const S3 = [9.73, 10.55, 11.43, 12.3];
+      S3.forEach((t, i) => {
+        const id = "#s3-" + (i + 1);
+        tl.set(id, { visibility: "visible" }, t - 0.1);
+        tl.fromTo(id + " img", { autoAlpha: 0, x: i % 2 ? 900 : -900, rotation: i % 2 ? 10 : -10 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.3, ease: "power3.out" }, t - 0.1);
+        tl.fromTo(id + " .name", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, t);
+        write(id + " .it", t + 0.2, 0.35);
+        const tEnd = i < 3 ? S3[i + 1] - 0.2 : 14.15;
+        tl.to(id, { autoAlpha: 0, x: i % 2 ? -200 : 200, duration: 0.18, ease: "power2.in" }, tEnd);
+        tl.set(id, { visibility: "hidden" }, tEnd + 0.2);
+      });
+
+      // S4 14.4 → 18.25  « Nos bûches Prestige à 27,50 €… -10 % avec le code ! »
+      show("#s4", 14.35, 18.25);
+      pop("#s4-t", 14.45);
+      tl.fromTo("#s4-b1", { autoAlpha: 0, x: -600 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power3.out" }, 14.55);
+      tl.fromTo("#s4-b2", { autoAlpha: 0, x: 600 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power3.out" }, 14.65);
+      tl.fromTo("#s4-o", { autoAlpha: 0, scale: 0.2, rotation: -60 }, { autoAlpha: 1, scale: 1, rotation: -6, duration: 0.45, ease: "back.out(1.7)" }, 15.3);
+      tl.fromTo("#s4-strike", { autoAlpha: 0, scaleX: 0, rotation: -8 }, { autoAlpha: 1, scaleX: 1, rotation: -8, duration: 0.25, ease: "power2.out" }, 16.6);
+      pop("#s4-new", 16.85, { y: 40 }); rise("#s4-calc", 17.2);
+      tl.to("#s4", { autoAlpha: 0, duration: 0.2 }, 18.05);
+
+      // S5 18.25 → 21.65  « Et aussi nos Tradition, glacées et bûchettes, 100 % maison. »
+      show("#s5", 18.2, 21.65);
+      write("#s5-k", 18.25, 0.4);
+      pop("#s5-p1", 18.75, { y: 40 }); pop("#s5-p2", 19.38, { y: 40 }); pop("#s5-p3", 19.95, { y: 40 });
+      rise("#s5-site", 20.2);
+      tl.fromTo("#s5-m", { autoAlpha: 0, scale: 2.2, rotation: -40 }, { autoAlpha: 1, scale: 1, rotation: -8, duration: 0.3, ease: "power4.in" }, 20.5);
+      tl.to("#s5-m", { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1 }, 21.1);
+      write("#s5-chef", 20.95, 0.4);
+      tl.to("#s5", { autoAlpha: 0, duration: 0.2 }, 21.45);
+
+      // S6 21.65 → 27.25  « C'est sur galzin.fr, jusqu'au vendredi 18 décembre inclus, et toujours 5 % sur votre carte de fidélité. »
+      show("#s6", 21.6, 27.25);
+      pop("#s6-t", 21.7);
+      tl.fromTo("#s6-cal", { autoAlpha: 0, y: 300, rotation: 10 }, { autoAlpha: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(1.5)" }, 23.0);
+      rise("#s6-j", 23.65);
+      tl.fromTo("#s6-fid", { autoAlpha: 0, x: -600 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 25.0);
+      tl.to("#s6", { autoAlpha: 0, duration: 0.2 }, 27.05);
+
+      // S7 27.25 → 30.5  « Le code est en description… à vos commandes ! »
+      show("#s7", 27.2, D + 1);
+      pop("#s7-logo", 27.25, { rotation: -20 });
+      tl.fromTo("#s7-code", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 27.3);
+      pop("#s7-desc", 27.85, { y: 40 });
+      tl.fromTo("#s7-ar", { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 28.05);
+      tl.to("#s7-ar", { y: 22, duration: 0.26, yoyo: true, repeat: 5, ease: "sine.inOut" }, 28.3);
+      pop("#s7-t", 28.8);
+      write("#s7-jf", 29.2, 0.5);
+      tl.fromTo("#s7-legal", { autoAlpha: 0 }, { autoAlpha: 0.85, duration: 0.4 }, 29.3);
+
+      tl.to("#fade", { autoAlpha: 1, duration: 0.5, ease: "power1.in" }, D - 0.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

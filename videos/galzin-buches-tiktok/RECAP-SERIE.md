@@ -5,6 +5,7 @@ Offre (mail du service gestion, 26/11/2026) : **-10 % sur les bûches de Noël**
 | # | Projet | Durée | Contenu | Voix |
 |---|---|---|---|---|
 | 1 | `galzin-buches-tiktok` | 53,5 s | Lancement : « Nos bûches sont arrivées », -10 %, le code tapé à l'écran, les 4 Prestige, 27,50 € → 24,75 €, Tradition / glacées / bûchettes, 100 % maison, valable jusqu'au 18/12, +5 % fidélité, « code en description » | Chloé v4 (prise B) |
+| 1 bis | `galzin-buches-tiktok-30s` | 30,5 s | Version courte du lancement (même contenu, voix condensée, `tools/gen5.py`) | Chloé v4 (×1,1) |
 | 2 | `galzin-buche-citron-pistache-tiktok` | 15 s | Focus Citron-Pistache : composition, prix, code | Chloé v4 |
 | 3 | `galzin-buche-coeur-hiver-tiktok` | 15,3 s | Focus Cœur d'Hiver + « existe aussi en bûchette » | Chloé v4 |
 | 4 | `galzin-buche-creme-des-bois-tiktok` | 15,7 s | Focus Crème des bois, **sans gluten** | Chloé v4 |
