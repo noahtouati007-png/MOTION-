@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "ac112ebd-cd53-4aa0-8f70-4b527b2967bf",
-  "currentRevision": "3f2d883d-e518-44eb-9e49-3b32f43fe91e",
+  "currentRevision": "12418cab-0f2e-4fc1-8eca-6756efcb1cfb",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -61,8 +61,8 @@
       "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "936a916a401d1ef5bbe8bd7a65e3cddcc5cfb50f6b37330a231e90ca0137dda1",
-      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/93/936a916a401d1ef5bbe8bd7a65e3cddcc5cfb50f6b37330a231e90ca0137dda1"
+      "hash": "c08da4332dd9c887b0f5a3e8c6981c7e1967d41236570b28719f6b2386825608",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/c0/c08da4332dd9c887b0f5a3e8c6981c7e1967d41236570b28719f6b2386825608"
     },
     "meta.json": {
       "hash": "b6b3483ae8f5839f4947d98d4fcd91e2fd206781fb809ec7c0f448ddfdf7f072",
@@ -77,8 +77,8 @@
       "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/f0/f072ee95cf9accc6e4fe468a565448cb93b63d1a2d6073f31b64cf2a04750275"
     },
     "tools/gen.py": {
-      "hash": "0c9c8c9f0b62b908e60dc621b42631553d123c752253a3d52ac6f93b96411528",
-      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/0c/0c9c8c9f0b62b908e60dc621b42631553d123c752253a3d52ac6f93b96411528"
+      "hash": "3d15888792dcda1a428a54847e10526f49f11e07aa5164b7a81e5b94335de44a",
+      "content": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/3d/3d15888792dcda1a428a54847e10526f49f11e07aa5164b7a81e5b94335de44a"
     }
   },
   "revisions": {
@@ -157,6 +157,25 @@
           "after": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/0c/0c9c8c9f0b62b908e60dc621b42631553d123c752253a3d52ac6f93b96411528"
         }
       }
+    },
+    "12418cab-0f2e-4fc1-8eca-6756efcb1cfb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796207976968,
+      "endedAt": 1796207976977,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/93/936a916a401d1ef5bbe8bd7a65e3cddcc5cfb50f6b37330a231e90ca0137dda1",
+          "after": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/c0/c08da4332dd9c887b0f5a3e8c6981c7e1967d41236570b28719f6b2386825608"
+        },
+        "tools/gen.py": {
+          "before": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/0c/0c9c8c9f0b62b908e60dc621b42631553d123c752253a3d52ac6f93b96411528",
+          "after": "/root/.cache/hyperframes/history/ac112ebd-cd53-4aa0-8f70-4b527b2967bf/blobs/3d/3d15888792dcda1a428a54847e10526f49f11e07aa5164b7a81e5b94335de44a"
+        }
+      }
     }
   },
   "checks": {
@@ -166,8 +185,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "3f2d883d-e518-44eb-9e49-3b32f43fe91e",
-      "id": "062e6311-ef7b-4747-9bfe-de19f4a73988-0"
+      "revision": "12418cab-0f2e-4fc1-8eca-6756efcb1cfb",
+      "id": "983aa18f-a1ed-47ed-955c-6289a3284190-1"
     },
     "revisions": {
       "58d2d47c-9e8a-4dbe-b6e9-28648ed43ae6": [
@@ -437,6 +456,48 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "12418cab-0f2e-4fc1-8eca-6756efcb1cfb": [
+        {
+          "scope": "full",
+          "id": "983aa18f-a1ed-47ed-955c-6289a3284190-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv8/galzin-buches-precommande-tv/frame-00-at-6s.png",
+          "time": 6,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796207980585,
+          "contentHash": "5c2ce4dc3de4c99dba201614721787b5ba4d435b0faaefb3040c8b2588c32876",
+          "revision": "12418cab-0f2e-4fc1-8eca-6756efcb1cfb",
+          "inputFingerprint": "c641d1da632b601b59c5e541c61919edc2b38ae46cde4a7b68fdb54bf58d02ff",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "983aa18f-a1ed-47ed-955c-6289a3284190-1",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv8/galzin-buches-precommande-tv/frame-01-at-17s.png",
+          "time": 17,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796207980660,
+          "contentHash": "17e15bf628d7b61a97262be925c08b383cb372c585088d741c5562f1a5c375b1",
+          "revision": "12418cab-0f2e-4fc1-8eca-6756efcb1cfb",
+          "inputFingerprint": "c641d1da632b601b59c5e541c61919edc2b38ae46cde4a7b68fdb54bf58d02ff",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -544,15 +605,15 @@
   },
   "renders": {
     "latest": {
-      "id": "417618ef-a4cf-47ba-b477-b0df22da77ea",
-      "completedAt": 1796205881312,
+      "id": "94452062-470f-4137-a316-6d889e30febc",
+      "completedAt": 1796208117120,
       "output": "/home/user/MOTION-/videos/galzin-buches-precommande-tv/renders/galzin-buches-precommande-tv.mp4",
       "status": "completed",
-      "revision": "3f2d883d-e518-44eb-9e49-3b32f43fe91e"
+      "revision": "12418cab-0f2e-4fc1-8eca-6756efcb1cfb"
     },
     "retainedRevisions": [
-      "3f2d883d-e518-44eb-9e49-3b32f43fe91e",
-      "a19ee6ff-75ca-46c7-869a-de234c048fa9"
+      "12418cab-0f2e-4fc1-8eca-6756efcb1cfb",
+      "3f2d883d-e518-44eb-9e49-3b32f43fe91e"
     ]
   },
   "pendingArtifactCleanup": []
