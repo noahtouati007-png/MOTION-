@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Crimson Pro";
+        src: url("assets/fonts/crimson-pro-latin-600-italic.woff2") format("woff2");
+        font-weight: 600;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: "Crimson Pro";
+        src: url("assets/fonts/crimson-pro-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "Dancing Script";
+        src: url("assets/fonts/dancing-script-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+      }
+      /* THEME — palette of the app "La Roue de Noël" */
+      :root {
+        --brown: #572d14;
+        --brown-2: #3c1f0e;
+        --cream: #fdf0e2;
+        --gold: #c99a4a;
+        --gold-2: #e3a35a;
+        --yellow: #ffcc4d;
+        --green: #1f6b3a;
+        --green-2: #124a27;
+        --noel: #c8162f;
+        --noel-2: #8e0d1c;
+        --noel-3: #5a0812;
+        --noel-4: #3d050c;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--noel-4);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Bebas Neue", sans-serif;
+        color: var(--cream);
+        background: radial-gradient(ellipse at 50% 42%, var(--noel) 0%, var(--noel-2) 50%, var(--noel-3) 85%, var(--noel-4) 100%);
+      }
+      #rays {
+        position: absolute;
+        left: 50%;
+        top: 42%;
+        width: 3600px;
+        height: 3600px;
+        margin: -1800px 0 0 -1800px;
+        background: repeating-conic-gradient(rgba(255, 255, 255, 0.07) 0deg 7.5deg, rgba(255, 255, 255, 0) 7.5deg 15deg);
+        -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 55%);
+        mask-image: radial-gradient(circle, #000 12%, transparent 55%);
+      }
+      #snow,
+      #pines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #garland {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 120px;
+      }
+      .flake {
+        position: absolute;
+        top: 0;
+        border-radius: 50%;
+        background: #fff;
+      }
+      #pines svg {
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        visibility: hidden;
+      }
+      .center {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+      .h {
+        font-family: "Bebas Neue", sans-serif;
+        line-height: 0.9;
+        text-shadow: 0 8px 0 var(--noel-4), 0 14px 30px rgba(0, 0, 0, 0.45);
+      }
+      .gold {
+        background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 40%, var(--gold-2) 75%, var(--gold) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 8px 0 var(--noel-4)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+        text-shadow: none;
+        padding-top: 0.14em;
+        margin-top: -0.14em;
+      }
+      .script {
+        font-family: "Dancing Script", cursive;
+        font-weight: 700;
+        color: var(--yellow);
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+      .serif {
+        font-family: "Crimson Pro", serif;
+        font-weight: 700;
+      }
+      .pill {
+        display: inline-block;
+        padding: 16px 44px 10px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--green) 0%, var(--green-2) 100%);
+        border: 4px solid var(--gold);
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 3px;
+        color: var(--cream);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+      .step-badge {
+        display: inline-block;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 45%, var(--gold-2) 100%);
+        border: 7px solid var(--noel-4);
+        color: var(--noel-2);
+        font-size: 120px;
+        line-height: 154px;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+      .step-title {
+        font-size: 104px;
+        margin-top: 18px;
+        letter-spacing: 2px;
+      }
+      .phone {
+        position: absolute;
+        border-radius: 64px;
+        background: #140707;
+        padding: 16px;
+        box-shadow: 0 0 0 5px var(--gold), 0 40px 70px rgba(0, 0, 0, 0.55);
+      }
+      .phone .screen {
+        position: relative;
+        border-radius: 50px;
+        overflow: hidden;
+        background: var(--noel-2);
+      }
+      .phone .screen img {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      .phone .notch {
+        position: absolute;
+        top: 30px;
+        width: 120px;
+        height: 30px;
+        border-radius: 16px;
+        background: #140707;
+      }
+      .card {
+        border-radius: 34px;
+        background: var(--cream);
+        border: 8px solid var(--green);
+        box-shadow: 0 0 0 6px var(--gold), 0 30px 60px rgba(0, 0, 0, 0.5);
+        color: var(--noel-2);
+        text-align: center;
+      }
+      .tag {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #fff3c4 0%, var(--yellow) 40%, var(--gold-2) 100%);
+        border: 8px solid var(--noel-4);
+        color: var(--noel-2);
+        font-size: 120px;
+        line-height: 244px;
+        text-align: center;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      }
+      .prod {
+        position: absolute;
+        width: 420px;
+        height: 380px;
+      }
+      .prod img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 420px;
+        height: 300px;
+        object-fit: contain;
+        filter: drop-shadow(0 24px 20px rgba(0, 0, 0, 0.5));
+      }
+      .prod .nm {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 300px;
+        text-align: center;
+        font-family: "Dancing Script", cursive;
+        font-weight: 700;
+        font-size: 68px;
+      }
+      .rule {
+        position: absolute;
+        left: 90px;
+        width: 900px;
+        height: 230px;
+        border-radius: 34px;
+        background: var(--cream);
+        border: 7px solid var(--green);
+        box-shadow: 0 0 0 5px var(--gold), 0 24px 44px rgba(0, 0, 0, 0.45);
+      }
+      .rule .ic {
+        position: absolute;
+        left: 30px;
+        top: 30px;
+        width: 156px;
+        height: 156px;
+        border-radius: 50%;
+        background: var(--noel);
+        color: var(--yellow);
+        font-size: 96px;
+        line-height: 164px;
+        text-align: center;
+      }
+      .rule .tx {
+        position: absolute;
+        left: 220px;
+        right: 20px;
+        top: 38px;
+        font-size: 80px;
+        line-height: 0.95;
+        color: var(--noel-2);
+        white-space: nowrap;
+      }
+      .rule .tx small {
+        display: block;
+        font-family: "Crimson Pro", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 44px;
+        color: var(--brown);
+        margin-top: 8px;
+      }
+      .hl {
+        position: absolute;
+        border: 6px solid var(--yellow);
+        border-radius: 18px;
+        box-shadow: 0 0 0 6px rgba(255, 204, 77, 0.35), 0 0 30px rgba(255, 204, 77, 0.8);
+      }
+      .chip {
+        position: absolute;
+        padding: 14px 30px 8px;
+        border-radius: 20px;
+        background: var(--yellow);
+        color: var(--noel-2);
+        font-size: 64px;
+        letter-spacing: 2px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        white-space: nowrap;
+      }
+      #fade {
+        position: absolute;
+        inset: 0;
+        background: var(--noel-4);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="28.5"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="rays"></div>
+      <div id="snow"></div>
+      <div id="pines"></div>
+
+      <!-- S1+S2 · Intro + dates -->
+      <div class="scene" id="s1" style="visibility: visible">
+        <div class="center h" id="s1-t1" style="top: 230px; font-size: 180px; letter-spacing: 6px">LA ROUE</div>
+        <div class="center" style="top: 390px"><span class="h gold" id="s1-t2" style="display: inline-block; font-size: 300px; letter-spacing: 4px">DE NOËL</span></div>
+        <div id="wheel1" style="position: absolute; left: 140px; top: 760px; width: 800px; height: 800px"></div>
+        <div class="center" id="s2-date" style="top: 690px"><span class="pill" style="font-size: 68px">JUSQU'AU 24 DÉCEMBRE</span></div>
+        <div class="center h" id="s2-jq" style="top: 820px; font-size: 110px">JUSQU'À</div>
+        <div class="center" style="top: 900px"><span class="h gold" id="s2-30" style="display: inline-block; font-size: 380px">-30&nbsp;%</span></div>
+        <div class="center script" id="s2-gour" style="top: 1270px; font-size: 96px">sur nos gourmandises !</div>
+        <div class="prod" id="s2-p1" style="left: 40px; top: 1360px; width: 460px"><img src="assets/img/croissant.png" alt="" style="width: 460px" /></div>
+        <div class="prod" id="s2-p2" style="left: 580px; top: 1360px; width: 460px"><img src="assets/img/chocolatine.png" alt="" style="width: 460px" /></div>
+      </div>
+
+      <!-- S3 · C'est très simple -->
+      <div class="scene" id="s3">
+        <div class="center h" id="s3-t" style="top: 640px; font-size: 200px">C'EST TRÈS</div>
+        <div class="center" style="top: 820px"><span class="h gold" id="s3-t2" style="display: inline-block; font-size: 280px">SIMPLE !</span></div>
+        <div class="center" id="s3-n" style="top: 1150px">
+          <span class="step-badge" style="margin: 0 20px">1</span><span class="step-badge" style="margin: 0 20px">2</span><span class="step-badge" style="margin: 0 20px">3</span>
+        </div>
+      </div>
+
+      <!-- S4 · ① Scannez le QR code en caisse -->
+      <div class="scene" id="s4">
+        <div class="center" style="top: 170px"><span class="step-badge" id="s4-b">1</span></div>
+        <div id="s4a" style="position: absolute; inset: 0">
+        <div class="center h step-title" id="s4-t" style="top: 340px">SCANNEZ LE QR CODE<br /><span class="gold">EN CAISSE</span></div>
+        <div id="s4-counter" style="position: absolute; left: 90px; top: 1290px; width: 900px; height: 230px; border-radius: 26px; background: var(--brown); border: 8px solid var(--brown-2); box-shadow: 0 24px 44px rgba(0, 0, 0, 0.45); overflow: hidden">
+          <div style="height: 34px; background: var(--gold)"></div>
+          <div class="center" style="top: 60px; font-size: 120px; letter-spacing: 10px">CAISSE</div>
+        </div>
+        <div class="card" id="s4-qr" style="position: absolute; left: 110px; top: 700px; width: 470px; height: 620px; overflow: hidden">
+          <div style="height: 120px; background: var(--noel-2); color: var(--cream); font-size: 70px; line-height: 128px; letter-spacing: 3px">SCANNEZ-MOI</div>
+          <svg class="qrsvg" style="position: absolute; left: 75px; top: 160px; width: 304px; height: 304px" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+          <div style="position: absolute; left: 0; right: 0; bottom: 28px; font-family: 'Crimson Pro', serif; font-style: italic; font-weight: 600; font-size: 44px; color: var(--brown)">La Roue de Noël</div>
+        </div>
+        <div class="phone" id="s4-phone" style="left: 560px; top: 640px; width: 380px; height: 760px">
+          <div class="screen" style="width: 348px; height: 728px; background: #111">
+            <div id="s4-cam" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #3b2a22 0%, #120a08 80%)"></div>
+            <svg class="qrsvg" id="s4-camqr" style="position: absolute; left: 74px; top: 220px; width: 200px; height: 200px; opacity: 0.9" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+            <div id="s4-frame" style="position: absolute; left: 54px; top: 200px; width: 240px; height: 240px; border: 6px solid var(--yellow); border-radius: 26px"></div>
+            <div id="s4-flash" style="position: absolute; inset: 0; background: #fff"></div>
+            <div id="s4-ok" style="position: absolute; left: 24px; right: 24px; top: 500px; padding: 18px 10px 12px; border-radius: 20px; background: var(--green); color: var(--cream); font-size: 50px; text-align: center">LA ROUE DE NOËL ✓</div>
+          </div>
+          <div class="notch" style="left: 146px"></div>
+        </div>
+        </div>
+        <div id="s4o" style="position: absolute; inset: 0; visibility: hidden">
+          <div class="center h" id="s4o-ou" style="top: 360px; font-size: 120px; color: var(--yellow)">OU</div>
+          <div class="center h" id="s4o-t" style="top: 480px; font-size: 120px">JOUEZ <span class="gold">EN LIGNE</span></div>
+          <div class="center script" id="s4o-s" style="top: 610px; font-size: 80px">depuis chez vous !</div>
+          <div class="phone" id="s4o-phone" style="left: 300px; top: 730px; width: 480px; height: 680px">
+            <div class="screen" style="width: 448px; height: 648px"><img src="assets/img/app-accueil.png" alt="" style="width: 448px" /></div>
+            <div class="notch" style="left: 180px"></div>
+          </div>
+          <div class="center" id="s4o-link" style="top: 1440px"><span class="pill" style="font-size: 76px; padding: 20px 56px 12px; background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 50%, var(--gold-2) 100%); color: var(--noel-2); border-color: var(--noel-4)">🔗 LIEN EN DESCRIPTION</span></div>
+          <svg id="s4o-arrow" style="position: absolute; left: 490px; top: 1560px; width: 100px; height: 110px" viewBox="0 0 100 110"><path d="M50 6 V90 M14 58 L50 96 L86 58" fill="none" stroke="#ffcc4d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+
+      <!-- S5 · ② Entrez vos infos -->
+      <div class="scene" id="s5">
+        <div class="center" style="top: 150px"><span class="step-badge" id="s5-b">2</span></div>
+        <div class="center h step-title" id="s5-t" style="top: 320px">ENTREZ <span class="gold">VOS INFOS</span></div>
+        <div class="phone" id="s5-phone" style="left: 290px; top: 460px; width: 500px; height: 900px">
+          <div class="screen" style="width: 468px; height: 868px">
+            <img id="s5-img" src="assets/img/app-form.png" alt="" style="width: 468px" />
+            <div class="hl" id="hl1" style="left: 36px; top: 340px; width: 396px; height: 64px"></div>
+          </div>
+          <div class="notch" style="left: 190px"></div>
+        </div>
+        <div class="chip" id="c1" style="left: 60px; top: 1400px">PRÉNOM</div>
+        <div class="chip" id="c2" style="left: 350px; top: 1400px">NOM</div>
+        <div class="chip" id="c3" style="left: 550px; top: 1400px">E-MAIL</div>
+        <div class="chip" id="c4" style="left: 160px; top: 1500px">N° DE CARTE DE FIDÉLITÉ</div>
+      </div>
+
+      <!-- S6 · ③ Tournez la roue -->
+      <div class="scene" id="s6">
+        <div class="center" style="top: 150px"><span class="step-badge" id="s6-b">3</span></div>
+        <div class="center h step-title" id="s6-t" style="top: 320px">TOURNEZ <span class="gold">LA ROUE !</span></div>
+        <div id="wheel2" style="position: absolute; left: 90px; top: 560px; width: 900px; height: 900px"></div>
+      </div>
+
+      <!-- S7 · 100 % gagnant -->
+      <div class="scene" id="s7">
+        <div class="center h" id="s7-t1" style="top: 200px; font-size: 210px">100&nbsp;%</div>
+        <div class="center" style="top: 370px"><span class="h gold" id="s7-t2" style="display: inline-block; font-size: 230px">GAGNANT</span></div>
+        <div class="tag" id="tg1" style="left: 50px; top: 680px">-10%</div>
+        <div class="tag" id="tg2" style="left: 415px; top: 680px">-20%</div>
+        <div class="tag" id="tg3" style="left: 780px; top: 680px">-30%</div>
+        <div class="center serif" id="s7-sur" style="top: 975px; font-size: 56px">sur 1 produit au choix de la roue :</div>
+        <div class="prod" id="pr1" style="left: 40px; top: 1080px"><img src="assets/img/chocolatine.png" alt="" /><div class="nm">Chocolatine</div></div>
+        <div class="prod" id="pr2" style="left: 560px; top: 1080px"><img src="assets/img/croissant.png" alt="" /><div class="nm">Croissant</div></div>
+        <div class="center" id="pr3" style="top: 1500px"><span class="pill" style="font-size: 62px; background: linear-gradient(180deg, var(--noel) 0%, var(--noel-2) 100%)">+ 8 AUTRES GOURMANDISES</span></div>
+      </div>
+
+      <!-- S8 · Les règles -->
+      <div class="scene" id="s8">
+        <div class="center h" id="s8-t" style="top: 200px; font-size: 170px">LES <span class="gold">RÈGLES</span></div>
+        <div class="rule" id="r1" style="top: 500px"><div class="ic">1</div><div class="tx">1 PARTIE PAR JOUR<small>par carte de fidélité et par e-mail</small></div></div>
+        <div class="rule" id="r2" style="top: 800px"><div class="ic">24</div><div class="tx">VALABLE JUSQU'AU 24/12<small>code-barres téléchargeable</small></div></div>
+        <div class="rule" id="r3" style="top: 1100px"><div class="ic">✓</div><div class="tx">UNE SEULE FOIS<small>coupon à usage unique</small></div></div>
+      </div>
+
+      <!-- S9 · Et surtout : scanner en premier -->
+      <div class="scene" id="s9">
+        <div class="center script" id="s9-k" style="top: 170px; font-size: 110px">Et surtout…</div>
+        <div class="center h" id="s9-t" style="top: 310px; font-size: 150px">SCANNEZ-LE<br /><span class="gold">EN PREMIER</span></div>
+        <div class="center serif" id="s9-s" style="top: 610px; font-size: 64px">avant de commander</div>
+        <div class="phone" id="s9-phone" style="left: 90px; top: 740px; width: 452px; height: 840px">
+          <div class="screen" style="width: 420px; height: 808px">
+            <img src="assets/img/app-ticket.png" id="s9-img" alt="" style="width: 420px" />
+          </div>
+          <div class="notch" style="left: 166px"></div>
+        </div>
+        <div id="s9-pos" style="position: absolute; left: 590px; top: 820px; width: 440px; height: 620px; border-radius: 30px; background: #1d1412; border: 8px solid var(--brown); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); overflow: hidden">
+          <div style="height: 90px; background: var(--brown); color: var(--cream); font-size: 54px; line-height: 98px; text-align: center; letter-spacing: 4px">CAISSE</div>
+          <div id="s9-line" style="position: absolute; left: 22px; right: 22px; top: 130px; padding: 20px 20px 14px; border-radius: 16px; background: var(--cream); color: var(--brown-2)">
+            <div style="font-size: 54px">1 CHOCOLATINE</div>
+            <div style="font-size: 70px; color: var(--noel)">-30&nbsp;% ✓</div>
+          </div>
+          <div id="s9-auto" class="serif" style="position: absolute; left: 22px; right: 22px; top: 380px; font-size: 44px; line-height: 1.1; color: var(--yellow); text-align: center">Produit + remise<br />ajoutés tout seuls !</div>
+        </div>
+      </div>
+
+      <!-- SK · Limite des stocks -->
+      <div class="scene" id="sk">
+        <div class="center script" id="sk-k" style="top: 170px; font-size: 100px">Petite précision…</div>
+        <div class="center h" id="sk-t" style="top: 300px; font-size: 130px">DANS LA LIMITE<br /><span class="gold">DES STOCKS</span></div>
+        <div class="center serif" id="sk-s" style="top: 560px; font-size: 54px">selon les produits disponibles en boutique</div>
+        <div id="sk-shop1" style="position: absolute; left: 70px; top: 700px; width: 400px; height: 347px"><svg viewBox="0 0 300 260" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect x="20" y="96" width="260" height="150" rx="10" fill="#fdf0e2" stroke="#3c1f0e" stroke-width="8" /><path d="M10 96 L40 36 H260 L290 96 Z" fill="#c8162f" stroke="#3c1f0e" stroke-width="8" stroke-linejoin="round" /><path d="M70 36 L60 96 M120 36 L118 96 M180 36 L182 96 M230 36 L240 96" stroke="#fdf0e2" stroke-width="16" /><rect x="40" y="128" width="110" height="76" rx="8" fill="#8ac6d8" stroke="#3c1f0e" stroke-width="6" /><rect x="180" y="128" width="72" height="118" rx="6" fill="#572d14" /></svg>
+          <div id="sk-x" style="position: absolute; left: 250px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: var(--noel); border: 7px solid var(--cream); color: var(--cream); font-size: 120px; line-height: 150px; text-align: center; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4)">✕</div>
+        </div>
+        <div id="sk-no" style="position: absolute; left: 520px; top: 720px; width: 500px">
+          <div class="h" style="font-size: 76px; line-height: 0.95">PRODUIT ABSENT ?</div>
+          <div class="serif" id="sk-no2" style="font-size: 50px; line-height: 1.1; margin-top: 16px; color: var(--yellow)">ni échange,<br />ni compensation</div>
+        </div>
+        <div class="center h" id="sk-mais" style="top: 1110px; font-size: 110px">MAIS…</div>
+        <div id="sk-shop2" style="position: absolute; left: 610px; top: 1220px; width: 400px; height: 347px"><svg viewBox="0 0 300 260" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect x="20" y="96" width="260" height="150" rx="10" fill="#fdf0e2" stroke="#3c1f0e" stroke-width="8" /><path d="M10 96 L40 36 H260 L290 96 Z" fill="#c8162f" stroke="#3c1f0e" stroke-width="8" stroke-linejoin="round" /><path d="M70 36 L60 96 M120 36 L118 96 M180 36 L182 96 M230 36 L240 96" stroke="#fdf0e2" stroke-width="16" /><rect x="40" y="128" width="110" height="76" rx="8" fill="#8ac6d8" stroke="#3c1f0e" stroke-width="6" /><rect x="180" y="128" width="72" height="118" rx="6" fill="#572d14" /></svg>
+          <div style="position: absolute; left: 250px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: var(--green); border: 7px solid var(--cream); color: var(--cream); font-size: 110px; line-height: 156px; text-align: center; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4)">✓</div>
+        </div>
+        <div id="sk-ok" style="position: absolute; left: 60px; top: 1250px; width: 540px">
+          <div class="h" style="font-size: 74px; line-height: 0.95">LE JOUR MÊME,</div>
+          <div class="serif" style="font-size: 48px; line-height: 1.12; margin-top: 12px">dans une autre<br />boulangerie Galzin<br /><span style="color: var(--yellow)">qui a votre produit !</span></div>
+        </div>
+      </div>
+
+      <!-- S10 · Pas encore de carte -->
+      <div class="scene" id="s10">
+        <div class="center h" id="s10-t" style="top: 260px; font-size: 150px">PAS ENCORE<br /><span class="gold">DE CARTE ?</span></div>
+        <img id="s10-card" src="assets/img/card.png" alt="Carte de fidélité Galzin" style="position: absolute; left: 140px; top: 690px; width: 800px; border-radius: 34px; box-shadow: 0 0 0 6px var(--gold), 0 40px 70px rgba(0, 0, 0, 0.55)" />
+        <div class="center h" id="s10-a" style="top: 1300px; font-size: 100px">ACTIVEZ-LA <span style="color: var(--yellow)">GRATUITEMENT</span></div>
+        <div class="center" id="s10-u" style="top: 1440px"><span class="pill" style="font-size: 96px; padding: 20px 70px 12px">GALZIN.FR</span></div>
+      </div>
+
+      <!-- S11 · End card -->
+      <div class="scene" id="s11">
+        <img id="s11-logo" src="assets/img/galzin-logo.png" alt="Galzin" style="position: absolute; left: 400px; top: 160px; width: 280px; height: 280px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5))" />
+        <div class="center h" id="s11-l1" style="top: 480px; font-size: 140px">LE QR CODE</div>
+        <div class="center h" id="s11-l2" style="top: 610px; font-size: 140px">VOUS ATTEND</div>
+        <div class="center" style="top: 740px"><span class="h gold" id="s11-l3" style="display: inline-block; font-size: 250px">EN CAISSE</span></div>
+        <div class="card" id="s11-qr" style="position: absolute; left: 90px; top: 1000px; width: 400px; height: 400px; overflow: hidden">
+          <svg class="qrsvg" style="position: absolute; left: 42px; top: 42px; width: 300px; height: 300px" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+          <div id="s11-scan" style="position: absolute; left: 22px; top: 42px; width: 340px; height: 8px; border-radius: 4px; background: var(--noel); box-shadow: 0 0 18px 4px rgba(226, 19, 43, 0.6)"></div>
+        </div>
+        <div class="h" id="s11-ou" style="position: absolute; left: 495px; top: 1150px; width: 100px; text-align: center; font-size: 90px; color: var(--yellow)">OU</div>
+        <div id="s11-link" style="position: absolute; left: 600px; top: 1000px; width: 390px; height: 400px; border-radius: 34px; background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 55%, var(--gold-2) 100%); border: 8px solid var(--noel-4); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); text-align: center; color: var(--noel-2)">
+          <div style="font-size: 96px; line-height: 1; margin-top: 34px">🔗</div>
+          <div class="h" style="font-size: 76px; text-shadow: none; line-height: 0.95">LIEN EN<br />DESCRIPTION</div>
+          <svg id="s11-arrow" style="display: block; margin: 14px auto 0; width: 60px; height: 64px" viewBox="0 0 100 110"><path d="M50 6 V90 M14 58 L50 96 L86 58" fill="none" stroke="#8e0d1c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <div class="center script" id="s11-jf" style="top: 1420px; font-size: 100px">Joyeuses fêtes !</div>
+        <div class="center serif" id="s11-legal" style="top: 1560px; left: 80px; right: 80px; font-size: 28px; font-weight: 600; font-style: italic; line-height: 1.25; opacity: 0.85">Jeu du 30 novembre au 24 décembre 2026, coupon valable jusqu'au 24/12. Jeu gratuit sans obligation d'achat, réservé aux majeurs titulaires de la carte de fidélité Galzin. Dans la limite des stocks, selon l'assortiment de chaque boutique. Règlement complet sur <span style="white-space: nowrap">galzin-roue-noel.vercel.app</span></div>
+      </div>
+
+      <svg id="garland" viewBox="0 0 1080 120"></svg>
+      <div id="fade"></div>
+    </div>
+
+    <script>
+      const D = 28.5;
+      let seed = 2512;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => {
+        const n = document.createElementNS(SVGNS, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      };
+
+      // ── Wheel builder (same 10 products & colours as the app)
+      const LOTS = [
+        ["CHOCOLATINE", "", "#c8162f"],
+        ["CROISSANT", "", "#fdf0e2"],
+        ["PAIN", "aux raisins", "#1f6b3a"],
+        ["MUFFIN", "chocolat", "#c8162f"],
+        ["BEIGNET", "au chocolat", "#fdf0e2"],
+        ["PALMIER", "feuille de", "#c99a4a"],
+        ["COOKIE", "au chocolat", "#c8162f"],
+        ["BUGNE", "", "#fdf0e2"],
+        ["SUISSE", "chocolat", "#1f6b3a"],
+        ["COOKIE", "noisettes", "#c99a4a"],
+      ];
+      function buildWheel(host, id) {
+        const W = el("svg", { viewBox: "-440 -460 880 900", width: "100%", height: "100%" }, host);
+        el("circle", { r: 418, fill: "#3d050c" }, W);
+        el("circle", { r: 404, fill: "#c99a4a" }, W);
+        el("circle", { r: 386, fill: "#8a5a22" }, W);
+        const rotor = el("g", { id }, W);
+        const R = 376, seg = 36;
+        LOTS.forEach((l, i) => {
+          const a0 = ((i * seg - seg / 2 - 90) * Math.PI) / 180;
+          const a1 = ((i * seg + seg / 2 - 90) * Math.PI) / 180;
+          el("path", { d: `M0 0 L${R * Math.cos(a0)} ${R * Math.sin(a0)} A${R} ${R} 0 0 1 ${R * Math.cos(a1)} ${R * Math.sin(a1)} Z`, fill: l[2], stroke: "#3d050c", "stroke-width": 3 }, rotor);
+          const g = el("g", { transform: `rotate(${i * seg})` }, rotor);
+          const light = l[2] === "#fdf0e2";
+          const t = el("text", { transform: "translate(0,-245) rotate(-90)", "text-anchor": "middle", "dominant-baseline": "middle", "font-family": "Bebas Neue", "font-size": l[0].length > 8 ? 52 : 60, fill: light ? "#8e0d1c" : "#fdf0e2" }, g);
+          t.textContent = l[0];
+          if (l[1]) {
+            const s = el("text", { transform: "translate(40,-245) rotate(-90)", "text-anchor": "middle", "dominant-baseline": "middle", "font-family": "Crimson Pro", "font-style": "italic", "font-weight": 600, "font-size": 28, fill: light ? "#8e0d1c" : "#ffcc4d" }, g);
+            s.textContent = l[1];
+          }
+        });
+        const bulbs = [];
+        for (let i = 0; i < 30; i++) {
+          const a = ((i * 12 - 90) * Math.PI) / 180;
+          bulbs.push(el("circle", { cx: 395 * Math.cos(a), cy: 395 * Math.sin(a), r: 7, fill: "#fff6d6" }, W));
+        }
+        // hub
+        el("circle", { r: 96, fill: "#3c1f0e", stroke: "#c99a4a", "stroke-width": 8 }, W);
+        el("image", { href: "assets/img/galzin-logo.png", x: -86, y: -86, width: 172, height: 172 }, W);
+        // pointer
+        const p = el("g", { id: id + "-ptr", transform: "translate(0,-418)" }, W);
+        const pi = el("g", {}, p);
+        el("path", { d: "M0 70 L-34 -10 A40 40 0 1 1 34 -10 Z", fill: "#ffcc4d", stroke: "#3d050c", "stroke-width": 6 }, pi);
+        el("circle", { cx: 0, cy: -16, r: 15, fill: "#c8162f" }, pi);
+        return { rotor, bulbs, ptr: pi };
+      }
+      const w1 = buildWheel(document.getElementById("wheel1"), "rot1");
+      const w2 = buildWheel(document.getElementById("wheel2"), "rot2");
+
+      // ── Decorative QR (not a real code — the real one is at the till)
+      document.querySelectorAll(".qrsvg").forEach((Q) => {
+        let s = 77;
+        const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+        el("rect", { x: 0, y: 0, width: 25, height: 25, fill: "#fdf0e2" }, Q);
+        for (let y = 0; y < 25; y++)
+          for (let x = 0; x < 25; x++) {
+            const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+            const inLogo = x > 8 && x < 16 && y > 8 && y < 16;
+            if (!inF && !inLogo && r() > 0.52) el("rect", { x, y, width: 1, height: 1, fill: "#2a1d14" }, Q);
+          }
+        [[0, 0], [18, 0], [0, 18]].forEach(([x, y]) => {
+          el("rect", { x, y, width: 7, height: 7, fill: "#2a1d14" }, Q);
+          el("rect", { x: x + 1, y: y + 1, width: 5, height: 5, fill: "#fdf0e2" }, Q);
+          el("rect", { x: x + 2, y: y + 2, width: 3, height: 3, fill: "#2a1d14" }, Q);
+        });
+        el("rect", { x: 9, y: 9, width: 7, height: 7, rx: 3.5, fill: "#c8162f" }, Q);
+        const st = el("text", { x: 12.5, y: 13.4, "text-anchor": "middle", "dominant-baseline": "middle", "font-size": 5, fill: "#ffcc4d" }, Q);
+        st.textContent = "★";
+      });
+
+      // ── Snow
+      const snowEl = document.getElementById("snow");
+      const flakes = [];
+      for (let i = 0; i < 90; i++) {
+        const f = document.createElement("div");
+        f.className = "flake";
+        const s = 5 + rand() * 10;
+        f.style.width = f.style.height = s + "px";
+        f.style.left = Math.round(rand() * 1080) + "px";
+        f.style.opacity = (0.35 + rand() * 0.5).toFixed(2);
+        snowEl.appendChild(f);
+        flakes.push({ el: f, dur: 9 + rand() * 9, off: rand(), drift: -60 + rand() * 120 });
+      }
+      // ── Pines
+      const pinesSvg = el("svg", { width: 1080, height: 170, viewBox: "0 0 1080 170" }, document.getElementById("pines"));
+      for (let x = -20; x < 1100; x += 60 + Math.round(rand() * 30)) {
+        const h = 80 + rand() * 80, w = h * 0.62;
+        el("path", { d: `M${x} 170 L${x + w / 2} ${170 - h} L${x + w} 170 Z`, fill: rand() > 0.5 ? "#1f6b3a" : "#124a27" }, pinesSvg);
+      }
+      // ── Garland
+      const G = document.getElementById("garland");
+      el("path", { d: "M-20 24 Q135 94 270 34 Q405 94 540 34 Q675 94 810 34 Q945 94 1100 24", fill: "none", stroke: "#2a1d14", "stroke-width": 3 }, G);
+      const gBulbs = [];
+      const cols = ["#ffcc4d", "#e2132b", "#3fae5a", "#fdf0e2"];
+      for (let i = 0; i < 20; i++) {
+        const x = (i + 0.5) * 54;
+        const y = 34 + Math.sin((((x + 0) % 270) / 270) * Math.PI) * 30;
+        gBulbs.push(el("circle", { cx: x, cy: y + 10, r: 9, fill: cols[i % 4] }, G));
+      }
+
+      // ════════ TIMELINE (voice-over starts at 0.40 s) ════════
+      const tl = gsap.timeline({ paused: true });
+      const show = (id, t0, t1) => {
+        tl.set(id, { visibility: "visible" }, t0);
+        tl.set(id, { visibility: "hidden" }, t1);
+      };
+      const pop = (sel, t, from) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.5 }, from || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, t);
+      const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, t);
+      const out = (sel, t) => tl.to(sel, { autoAlpha: 0, scale: 0.92, duration: 0.3, ease: "power2.in" }, t);
+
+      // ambient
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 45, duration: D, ease: "none" }, 0);
+      flakes.forEach((f) => {
+        const ft = gsap.timeline({ repeat: Math.ceil(D / f.dur) + 1 });
+        ft.fromTo(f.el, { y: -20, x: 0 }, { y: 1940, x: f.drift, duration: f.dur, ease: "none" });
+        const t0 = f.off * f.dur;
+        tl.add(ft.tweenFromTo(t0, t0 + D, { ease: "none" }), 0);
+      });
+      gBulbs.forEach((b, i) => tl.to(b, { opacity: 0.35, duration: 0.45, yoyo: true, repeat: Math.floor(D / 0.9) * 2 - 1, ease: "sine.inOut" }, (i % 3) * 0.3));
+      tl.fromTo("#fade", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4 }, 0);
+
+      // Voice-over (version 30 s, prise B) placed at +0.30 s — all times below are video times.
+      // S1 0 → 6.85  « La Roue de Noël Galzin est de retour ! Jusqu'au 24 décembre… jusqu'à -30 % ! »
+      tl.set("#s1", { visibility: "hidden" }, 6.85);
+      rise("#s1-t1", 0.15); pop("#s1-t2", 0.6);
+      tl.fromTo("#wheel1", { autoAlpha: 0, scale: 0.4, rotation: -120 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 0.2);
+      tl.fromTo("#rot1", { rotation: 0 }, { rotation: 360 * 2.6, svgOrigin: "0 0", duration: 6.6, ease: "none" }, 0.2);
+      tl.to(["#s1-t1", "#s1-t2"], { y: -60, scale: 0.8, duration: 0.4, ease: "power2.inOut" }, 2.5);
+      tl.to("#wheel1", { y: 260, scale: 0.85, duration: 0.5, ease: "power2.inOut" }, 2.5);
+      tl.fromTo("#s2-date", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.65);
+      tl.to("#wheel1", { scale: 0.92, duration: 0.15, yoyo: true, repeat: 1 }, 4.14);
+      tl.to(["#s1-t1", "#s1-t2", "#s2-date"], { autoAlpha: 0, y: -160, duration: 0.3, ease: "power2.in" }, 4.7);
+      tl.to("#wheel1", { autoAlpha: 0, y: 700, duration: 0.4, ease: "power2.in" }, 4.7);
+      tl.fromTo("#s2-jq", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 5.0);
+      tl.fromTo("#s2-30", { autoAlpha: 0, scale: 2.4, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: -4, duration: 0.35, ease: "power4.in" }, 5.45);
+      tl.to("#s2-30", { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1 }, 5.82);
+      tl.fromTo("#s2-gour", { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0);
+      tl.fromTo("#s2-p1", { autoAlpha: 0, x: -500, rotation: -20 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.4)" }, 5.7);
+      tl.fromTo("#s2-p2", { autoAlpha: 0, x: 500, rotation: 20 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.4)" }, 5.8);
+      tl.to("#s1", { autoAlpha: 0, duration: 0.2 }, 6.65);
+
+      // S4 6.85 → 10.65  « Scannez le QR code en caisse, ou jouez en ligne : lien en description. »
+      show("#s4", 6.85, 10.65);
+      pop("#s4-b", 6.85, { rotation: -90 });
+      rise("#s4-t", 6.9);
+      tl.fromTo("#s4-counter", { autoAlpha: 0, y: 300 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 6.9);
+      tl.fromTo("#s4-qr", { autoAlpha: 0, y: 300, rotation: -6 }, { autoAlpha: 1, y: 0, rotation: -3, duration: 0.4, ease: "back.out(1.5)" }, 6.95);
+      tl.fromTo("#s4-phone", { autoAlpha: 0, x: 500, rotation: 18 }, { autoAlpha: 1, x: 0, rotation: 6, duration: 0.4, ease: "power3.out" }, 7.05);
+      tl.set("#s4-flash", { autoAlpha: 0 }, 0);
+      tl.set("#s4-ok", { autoAlpha: 0 }, 0);
+      tl.fromTo("#s4-frame", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 7.3);
+      tl.to("#s4-frame", { borderColor: "#3fae5a", duration: 0.05 }, 7.7);
+      tl.fromTo("#s4-flash", { autoAlpha: 0.9 }, { autoAlpha: 0, duration: 0.25 }, 7.75);
+      pop("#s4-ok", 7.85);
+      tl.to("#s4a", { autoAlpha: 0, x: -250, duration: 0.25, ease: "power2.in" }, 8.3);
+      tl.set("#s4o", { visibility: "visible" }, 8.4);
+      pop("#s4o-ou", 8.42); rise("#s4o-t", 8.55);
+      tl.fromTo("#s4o-phone", { autoAlpha: 0, y: 500, rotation: 8 }, { autoAlpha: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(1.3)" }, 8.7);
+      tl.fromTo("#s4o-s", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 8.9);
+      pop("#s4o-link", 9.45, { y: 60 });
+      tl.fromTo("#s4o-arrow", { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 9.75);
+      tl.to("#s4o-arrow", { y: 22, duration: 0.22, yoyo: true, repeat: 1, ease: "sine.inOut" }, 9.95);
+      tl.to("#s4", { autoAlpha: 0, duration: 0.18 }, 10.45);
+
+      // S5 10.65 → 13.2  « Entrez vos infos et votre carte de fidélité… »
+      show("#s5", 10.65, 13.2);
+      pop("#s5-b", 10.65, { rotation: -90 }); rise("#s5-t", 10.7);
+      tl.fromTo("#s5-phone", { autoAlpha: 0, y: 500 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 10.68);
+      const k = 468 / 390;
+      const F = [[288, 11.05, "#c1"], [380, 11.25, "#c2"], [472, 11.45, "#c3"], [564, 11.9, "#c4"]];
+      tl.set("#hl1", { autoAlpha: 0, y: 0 }, 0);
+      F.forEach(([y, t, chip], i) => {
+        if (i === 0) tl.to("#hl1", { autoAlpha: 1, duration: 0.15 }, t - 0.05);
+        else tl.to("#hl1", { y: (y - F[0][0]) * k, duration: 0.18, ease: "power2.inOut" }, t - 0.08);
+        pop(chip, t, { y: 40 });
+      });
+      tl.to("#s5", { autoAlpha: 0, duration: 0.18 }, 13.0);
+
+      // S7 13.2 → 14.6  « c'est 100 % gagnant, »
+      show("#s7", 13.2, 14.6);
+      rise("#s7-t1", 13.22); pop("#s7-t2", 13.4);
+      [["#tg1", 13.6], ["#tg2", 13.8], ["#tg3", 14.0]].forEach(([s, t]) => tl.fromTo(s, { autoAlpha: 0, scale: 2.4, rotation: -40 }, { autoAlpha: 1, scale: 1, rotation: -8, duration: 0.22, ease: "power4.in" }, t));
+      tl.set(["#s7-sur", "#pr1 img", "#pr1 .nm", "#pr2 img", "#pr2 .nm", "#pr3"], { autoAlpha: 0 }, 0);
+      tl.to("#s7", { autoAlpha: 0, duration: 0.15 }, 14.45);
+
+      // S8 14.6 → 19.1  « une partie par jour ! Coupon valable jusqu'au 24 décembre, une seule fois »
+      show("#s8", 14.6, 19.1);
+      rise("#s8-t", 14.6);
+      tl.fromTo("#r1", { autoAlpha: 0, x: -600 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: "back.out(1.3)" }, 14.62);
+      tl.fromTo("#r2", { autoAlpha: 0, x: 600 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: "back.out(1.3)" }, 16.05);
+      tl.fromTo("#r3", { autoAlpha: 0, x: -600 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: "back.out(1.3)" }, 18.35);
+      tl.to("#s8", { autoAlpha: 0, duration: 0.18 }, 18.92);
+
+      // S9 19.1 → 20.55  « faites-le scanner en premier »
+      show("#s9", 19.1, 20.55);
+      tl.set("#s9-k", { autoAlpha: 0 }, 0); tl.set("#s9-pos", { autoAlpha: 0 }, 0);
+      pop("#s9-t", 19.15); rise("#s9-s", 19.5);
+      tl.fromTo("#s9-phone", { autoAlpha: 0, x: -500, rotation: -10 }, { autoAlpha: 1, x: 0, rotation: -4, duration: 0.4, ease: "power3.out" }, 19.2);
+      tl.fromTo("#s9-img", { y: 0 }, { y: -600, duration: 0.9, ease: "power2.inOut" }, 19.45);
+      tl.to("#s9", { autoAlpha: 0, duration: 0.15 }, 20.4);
+
+      // SK 20.55 → 22.75  « Dans la limite des stocks, selon la boutique. »
+      show("#sk", 20.55, 22.75);
+      tl.set(["#sk-k", "#sk-no", "#sk-mais", "#sk-ok", "#sk-shop2", "#sk-x"], { autoAlpha: 0 }, 0);
+      pop("#sk-t", 20.6); rise("#sk-s", 21.7);
+      tl.fromTo("#sk-shop1", { autoAlpha: 0, y: 200 }, { autoAlpha: 1, y: 0, x: 270, duration: 0.4, ease: "back.out(1.4)" }, 21.0);
+      tl.to("#sk", { autoAlpha: 0, duration: 0.15 }, 22.6);
+
+      // S10 22.75 → 25.8  « Pas de carte ? Activez-la sur galzin.fr. »
+      show("#s10", 22.75, 25.8);
+      pop("#s10-t", 22.78);
+      tl.fromTo("#s10-card", { autoAlpha: 0, y: 300, rotation: 12 }, { autoAlpha: 1, y: 0, rotation: -4, duration: 0.45, ease: "back.out(1.4)" }, 23.0);
+      rise("#s10-a", 23.75); pop("#s10-u", 24.4);
+      tl.to("#s10", { autoAlpha: 0, duration: 0.15 }, 25.65);
+
+      // S11 25.8 → 28.5  « Joyeuses fêtes ! » — end card
+      show("#s11", 25.8, D + 1);
+      pop("#s11-logo", 25.8, { rotation: -20 });
+      tl.fromTo(["#s11-l1", "#s11-l2"], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.1 }, 25.85);
+      pop("#s11-l3", 26.1);
+      tl.fromTo("#s11-qr", { autoAlpha: 0, y: 200, rotation: -10 }, { autoAlpha: 1, y: 0, rotation: -3, duration: 0.4, ease: "back.out(1.5)" }, 26.2);
+      tl.fromTo("#s11-scan", { y: 0 }, { y: 296, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 26.5);
+      pop("#s11-ou", 26.35);
+      tl.fromTo("#s11-link", { autoAlpha: 0, y: 200, rotation: 10 }, { autoAlpha: 1, y: 0, rotation: 3, duration: 0.4, ease: "back.out(1.5)" }, 26.4);
+      tl.fromTo("#s11-jf", { autoAlpha: 0, clipPath: "inset(0% 100% 0% 0%)" }, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power1.inOut" }, 26.1);
+      tl.fromTo("#s11-legal", { autoAlpha: 0 }, { autoAlpha: 0.85, duration: 0.4 }, 26.5);
+      tl.to("#fade", { autoAlpha: 1, duration: 0.6, ease: "power1.in" }, D - 0.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
