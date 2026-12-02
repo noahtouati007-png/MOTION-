@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "472ba57d-1510-448b-8fcc-69e6c82da319",
-  "currentRevision": "65b13641-718c-4b79-b00f-ab1c5fabb9f6",
+  "currentRevision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -61,8 +61,8 @@
       "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3",
-      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e0/e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3"
+      "hash": "579a7fc7bbd848d72f543423ef2f36ff42b4c17163e1b806fdfa5bc03c489983",
+      "content": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/57/579a7fc7bbd848d72f543423ef2f36ff42b4c17163e1b806fdfa5bc03c489983"
     },
     "meta.json": {
       "hash": "21eb120b5f833808b618b55419ee59d6cd114084419511c79f9b54ae5479b659",
@@ -92,6 +92,21 @@
           "after": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e0/e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3"
         }
       }
+    },
+    "6604cdef-8d5b-4a7e-b476-b240a5397971": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796204682593,
+      "endedAt": 1796204682594,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/e0/e0ae386b32a2b52ddc737310d68a3c3d875a1e544c36a885d390cd1be1437bd3",
+          "after": "/root/.cache/hyperframes/history/472ba57d-1510-448b-8fcc-69e6c82da319/blobs/57/579a7fc7bbd848d72f543423ef2f36ff42b4c17163e1b806fdfa5bc03c489983"
+        }
+      }
     }
   },
   "checks": {
@@ -101,10 +116,133 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "bab07fff-9f20-4eb9-81e9-91aabcc800ad-0"
+      "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+      "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-5"
     },
-    "revisions": {},
+    "revisions": {
+      "6604cdef-8d5b-4a7e-b476-b240a5397971": [
+        {
+          "scope": "full",
+          "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv5/galzin-roue-noel-v2/frame-00-at-6s.png",
+          "time": 6,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796204688869,
+          "contentHash": "320c9bdc2dddcee185576592f789bad7a8eaaae5132ba65288c8c01c9fc23a06",
+          "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+          "inputFingerprint": "0fb4ce17a5ab32b04e7978f44618e16dc4c07fc432edd83cfeca773f95db8bc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-1",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv5/galzin-roue-noel-v2/frame-01-at-12s.png",
+          "time": 12,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796204688870,
+          "contentHash": "206545496f96d225411bf9197948c8d151e183ed55d80b9e0cf8e4f36d49b58b",
+          "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+          "inputFingerprint": "0fb4ce17a5ab32b04e7978f44618e16dc4c07fc432edd83cfeca773f95db8bc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-2",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv5/galzin-roue-noel-v2/frame-02-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796204688870,
+          "contentHash": "d779b90a72fc28051dceaeb71157ae9ab5b77ee7b0b67469d368c2445d9b58f1",
+          "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+          "inputFingerprint": "0fb4ce17a5ab32b04e7978f44618e16dc4c07fc432edd83cfeca773f95db8bc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-3",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv5/galzin-roue-noel-v2/frame-03-at-22s.png",
+          "time": 22,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796204688870,
+          "contentHash": "fd8759e0bb63a2225e68d603506587d95e514fa945d674270c3b5ce24b2a171f",
+          "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+          "inputFingerprint": "0fb4ce17a5ab32b04e7978f44618e16dc4c07fc432edd83cfeca773f95db8bc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-4",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv5/galzin-roue-noel-v2/frame-04-at-34s.png",
+          "time": 34,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796204688870,
+          "contentHash": "0be2a06d4c559b59c1aa60777c1516274780e0a8aa93c5c8da364b67995bf9bf",
+          "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+          "inputFingerprint": "0fb4ce17a5ab32b04e7978f44618e16dc4c07fc432edd83cfeca773f95db8bc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7bef8d14-af1c-4c69-be80-d7b90fd49916-5",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/tv5/galzin-roue-noel-v2/frame-05-at-42s.png",
+          "time": 42,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796204688870,
+          "contentHash": "44f610605bade2c482e9675cc8e67372df839a3b9b2aa736fe6065c105ef8444",
+          "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971",
+          "inputFingerprint": "0fb4ce17a5ab32b04e7978f44618e16dc4c07fc432edd83cfeca773f95db8bc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": [
       {
         "scope": "full",
@@ -170,13 +308,14 @@
   },
   "renders": {
     "latest": {
-      "id": "c2f26980-5b94-4876-9b3d-23221ed41892",
-      "completedAt": 1796047003560,
+      "id": "0cc95ce4-4552-4db7-9b38-b3c8a9751b7d",
+      "completedAt": 1796205336549,
       "output": "/home/user/MOTION-/videos/galzin-roue-noel-v2/renders/galzin-roue-noel-v2.mp4",
       "status": "completed",
-      "revision": "65b13641-718c-4b79-b00f-ab1c5fabb9f6"
+      "revision": "6604cdef-8d5b-4a7e-b476-b240a5397971"
     },
     "retainedRevisions": [
+      "6604cdef-8d5b-4a7e-b476-b240a5397971",
       "65b13641-718c-4b79-b00f-ab1c5fabb9f6"
     ]
   },
