@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Zilla"; font-weight: 700; src: url("assets/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Zilla"; font-weight: 700; font-style: italic; src: url("assets/fonts/zilla-slab-latin-700-italic.woff2") format("woff2"); }
+      :root { --choco: #5c2e15; --choco-2: #3b1f0e; --creme: #fdf0e2; --sable: #eeddc5; --caramel: #c58243;
+              --orange: #e8721d; --rouge: #e30f20; --cu-1: #8a4a1c; --cu-2: #d89d58; --cu-3: #f1c680; --turq: #51a3a3; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--choco-2); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--choco-2); color: var(--creme); }
+      .an { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; }
+      .zs { font-family: "Zilla", serif; font-weight: 700; }
+      .it { font-style: italic; }
+      .bg { position: absolute; inset: 0; }
+      .bg-choco { background: radial-gradient(circle at 50% 45%, #7a3d1c 0%, #5c2e15 45%, #3b1f0e 100%); }
+      .bg-rouge { background: radial-gradient(circle at 50% 45%, #f08a2a 0%, #e8721d 30%, #e30f20 100%); }
+      .bg-creme { background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #fdf0e2 50%, #eeddc5 100%); }
+      .bg-turq { background: radial-gradient(circle at 50% 45%, #7cc7bb 0%, #51a3a3 55%, #2f6f70 100%); }
+      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.16;
+              background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
+      .bg-creme .rays { opacity: 0.35; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
+      .scene { position: absolute; inset: 0; visibility: hidden; }
+      .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+      .sh { text-shadow: 0 10px 0 rgba(59, 31, 14, 0.9); }
+      .pill { display: inline-block; padding: 14px 46px; border-radius: 999px; background: var(--creme); color: var(--choco); border: 8px solid var(--choco-2); box-shadow: 0 12px 0 var(--choco-2); }
+      .pill.red { background: linear-gradient(90deg, var(--orange), var(--rouge)); color: var(--creme); }
+      .pill.choco { background: var(--choco); color: var(--creme); }
+      .pill.turq { background: var(--turq); color: var(--creme); }
+      .oval { position: absolute; width: 400px; height: 250px; border-radius: 50%; border: 10px solid var(--choco-2);
+              background: linear-gradient(160deg, var(--cu-3) 0%, var(--cu-2) 45%, var(--cu-1) 100%); color: var(--choco-2);
+              text-align: center; font-family: "Zilla", serif; font-weight: 700; font-size: 120px; line-height: 228px; white-space: nowrap; box-shadow: 0 14px 0 var(--choco-2); }
+      .oval small { font-size: 0.55em; }
+      .codebox { display: inline-block; padding: 18px 60px; border-radius: 28px; background: var(--creme); border: 10px dashed var(--caramel); color: var(--choco); box-shadow: 0 0 0 10px var(--choco-2), 0 22px 0 10px var(--choco-2); }
+      .codebox .ch { display: inline-block; }
+      .photo { position: absolute; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.45)); }
+      #logo { position: absolute; left: 44px; top: 36px; width: 150px; height: 150px; border-radius: 50%; z-index: 20; box-shadow: 0 0 0 6px var(--creme), 0 10px 20px rgba(0,0,0,.35); }
+      #wave { position: absolute; left: 0; bottom: 0; width: 1920px; height: 90px; z-index: 19; }
+      #flash { position: absolute; inset: 0; background: #fff; z-index: 30; opacity: 0; pointer-events: none; }
+      #legal { position: absolute; right: 40px; bottom: 16px; z-index: 21; font-size: 22px; color: var(--creme); opacity: 0.85; }
+      .sp { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; z-index: 15; }
+
+      .fb { position: absolute; width: 300px; height: 310px; text-align: center; }
+      .fb img { width: 230px; height: 250px; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(0,0,0,.4)); }
+      .fb div { font-size: 34px; color: var(--creme); margin-top: -6px; text-shadow: 0 4px 0 var(--choco-2); }
+      #hero { position: absolute; left: 1400px; top: 260px; width: 460px; height: 580px; object-fit: contain; filter: drop-shadow(0 30px 24px rgba(0,0,0,.45)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="1920" data-height="1080">
+
+      <div class="scene" id="s1" style="visibility: visible"><div class="bg bg-rouge" id="b1"><div class="rays"></div></div>
+        <div class="an sh" id="a1" style="position: absolute; left: 140px; top: 210px; font-size: 100px; color: var(--cu-3)">GALZIN × LES MINIONS</div>
+        <div class="an sh" id="a2" style="position: absolute; left: 140px; top: 340px; font-size: 190px; line-height: 0.95">10 FÈVES<br />À COLLECTIONNER</div>
+        <img id="hero" src="assets/img/feve-10.png" alt="Fève Minion champion" />
+      </div>
+      <div class="scene" id="s2"><div class="bg bg-choco" id="b2"><div class="rays"></div></div>
+        <div class="c an sh" id="g1" style="top: 140px; font-size: 110px">TOUTE <span style="color: var(--cu-3)">L'ÉQUIPE</span></div>
+        <div class="fb" id="f0" style="left: 150px; top: 300px"><img src="assets/img/feve-01.png" alt="" /><div class="an">L'ARBITRE</div></div><div class="fb" id="f1" style="left: 480px; top: 300px"><img src="assets/img/feve-02.png" alt="" /><div class="an">LE RUGBYMAN</div></div><div class="fb" id="f2" style="left: 810px; top: 300px"><img src="assets/img/feve-03.png" alt="" /><div class="an">LE VOLLEYEUR</div></div><div class="fb" id="f3" style="left: 1140px; top: 300px"><img src="assets/img/feve-04.png" alt="" /><div class="an">LE BOXEUR</div></div><div class="fb" id="f4" style="left: 1470px; top: 300px"><img src="assets/img/feve-05.png" alt="" /><div class="an">LE BASKETTEUR</div></div><div class="fb" id="f5" style="left: 150px; top: 630px"><img src="assets/img/feve-06.png" alt="" /><div class="an">LE FOOTBALLEUR</div></div><div class="fb" id="f6" style="left: 480px; top: 630px"><img src="assets/img/feve-07.png" alt="" /><div class="an">LE SPRINTEUR</div></div><div class="fb" id="f7" style="left: 810px; top: 630px"><img src="assets/img/feve-08.png" alt="" /><div class="an">LE TENNISMAN</div></div><div class="fb" id="f8" style="left: 1140px; top: 630px"><img src="assets/img/feve-09.png" alt="" /><div class="an">LE SUPPORTER</div></div><div class="fb" id="f9" style="left: 1470px; top: 630px"><img src="assets/img/feve-10.png" alt="" /><div class="an">LE CHAMPION</div></div>
+      </div>
+      <div class="scene" id="s3"><div class="bg bg-creme" id="b3"><div class="rays"></div></div>
+        <div id="gal" style="position: absolute; left: 610px; top: 160px; width: 700px; height: 700px"><svg viewBox="0 0 1000 1000" style="width: 100%; height: 100%"><defs><radialGradient id="gg" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f6c46a" /><stop offset="0.7" stop-color="#c9822f" /><stop offset="1" stop-color="#8a4a1c" /></radialGradient></defs><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="#3b1f0e" transform="translate(0 24)" /><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="url(#gg)" stroke="#3b1f0e" stroke-width="14" stroke-linejoin="round" /><path d="M500 500 Q728 625 920 500" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q663 702 888 661" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q573 749 797 797" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q472 759 661 888" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q375 728 500 920" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q298 663 339 888" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q251 573 203 797" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q241 472 112 661" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q272 375 80 500" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q337 298 112 339" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q427 251 203 203" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q528 241 339 112" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q625 272 500 80" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q702 337 661 112" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q749 427 797 203" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q759 528 888 339" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><circle cx="500" cy="500" r="34" fill="#a8621f" opacity="0.8" /></svg></div>
+        <div class="c an" id="q1" style="top: 230px; font-size: 150px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">QUEL CHAMPION</div>
+        <div class="c an" id="q2" style="top: 410px; font-size: 150px; color: var(--rouge); text-shadow: 0 10px 0 var(--choco-2)">SE CACHE DANS</div>
+        <div class="c an" id="q3" style="top: 590px; font-size: 150px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">VOTRE GALETTE ?</div>
+      </div>
+      <svg id="wave" viewBox="0 0 1920 90" preserveAspectRatio="none"><path d="M0 40 Q240 0 480 40 T960 40 T1440 40 T1920 40 V90 H0 Z" fill="#c58243" /><path d="M0 56 Q240 16 480 56 T960 56 T1440 56 T1920 56 V90 H0 Z" fill="#3b1f0e" /></svg>
+      <img id="logo" src="assets/img/galzin-logo.png" alt="Galzin" />
+      <div id="legal" class="zs it">Fèves selon arrivage · visuels non contractuels</div>
+      <div id="flash"></div>
+    </div>
+    <script>
+      const D = 10;
+      const root = document.getElementById("root");
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll(".rays").forEach((r, i) => tl.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? -50 : 50, duration: D, ease: "none" }, 0));
+      // Scene on/off with a punchy white flash on the cut.
+      const scene = (sel, t0, t1) => { tl.set(sel, { visibility: "visible" }, t0); if (t1 < D) tl.set(sel, { visibility: "hidden" }, t1); };
+      const flash = (t, a) => tl.fromTo("#flash", { opacity: a || 0.75 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+      const slam = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.6, rotation: rot || -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in" }, t);
+      const pop = (sel, t, o) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.3 }, o || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, t);
+      const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, t);
+      const slide = (sel, t, dx) => tl.fromTo(sel, { autoAlpha: 0, x: dx }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, t);
+      const pulse = (sel, t, n, s) => tl.to(sel, { scale: s || 1.06, duration: 0.25, yoyo: true, repeat: (n || 2) * 2 - 1, ease: "sine.inOut" }, t);
+      const wobble = (sel, t, n) => tl.to(sel, { rotation: 3, duration: 0.2, yoyo: true, repeat: (n || 3) * 2 - 1, ease: "sine.inOut" }, t);
+      const typeCode = (box, t0, t1) => { const ch = document.querySelectorAll(box + " .ch"); tl.set(ch, { autoAlpha: 0 }, 0);
+        ch.forEach((c, i) => tl.fromTo(c, { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "back.out(3)" }, t0 + ((t1 - t0) * i) / Math.max(1, ch.length - 1))); };
+      const COLORS = ["#f1c680", "#fdf0e2", "#e8721d", "#c58243", "#e30f20"];
+      function burst(x, y, t, n, r) {
+        for (let i = 0; i < n; i++) {
+          const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          s.setAttribute("viewBox", "0 0 34 34"); s.setAttribute("class", "sp");
+          s.style.left = x + "px"; s.style.top = y + "px";
+          s.innerHTML = '<path d="M17 0 L21 13 L34 17 L21 21 L17 34 L13 21 L0 17 L13 13 Z" fill="' + COLORS[i % COLORS.length] + '" stroke="#3b1f0e" stroke-width="1.5"/>';
+          root.appendChild(s); gsap.set(s, { autoAlpha: 0 });
+          const a = (i / n) * Math.PI * 2 + 0.3, rr = r * (0.8 + (i % 3) * 0.2);
+          tl.fromTo(s, { autoAlpha: 1, x: 0, y: 0, scale: 0.4, rotation: 0 }, { x: Math.cos(a) * rr, y: Math.sin(a) * rr, scale: 1.2 - (i % 3) * 0.25, rotation: 220, duration: 0.7, ease: "power3.out", immediateRender: false }, t);
+          tl.to(s, { autoAlpha: 0, duration: 0.25 }, t + 0.5 + (i % 4) * 0.05);
+        }
+      }
+      tl.fromTo("#logo", { autoAlpha: 0, scale: 0.3, rotation: -120 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 0.05);
+
+      scene("#s1", 0, 3.2);
+      rise("#a1", 0.2); slam("#a2", 0.5, -5); flash(0.8, 0.4);
+      tl.fromTo("#hero", { autoAlpha: 0, y: 600, rotation: 20 }, { autoAlpha: 1, y: 0, rotation: -4, duration: 0.55, ease: "back.out(1.6)" }, 0.9);
+      burst(1630, 550, 1.3, 16, 420);
+      wobble("#hero", 1.6, 4);
+      scene("#s2", 3.2, 6.8); flash(3.2);
+      rise("#g1", 3.25);
+      tl.fromTo("#s2 .fb", { autoAlpha: 0, scale: 0, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.35, stagger: 0.12, ease: "back.out(2.2)" }, 3.45);
+      tl.to("#s2 .fb", { y: -20, duration: 0.3, yoyo: true, repeat: 3, stagger: 0.05, ease: "sine.inOut" }, 5.0);
+      scene("#s3", 6.8, D + 1); flash(6.8);
+      tl.fromTo("#gal", { autoAlpha: 0, scale: 0.2, rotation: -180 }, { autoAlpha: 0.4, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 6.85);
+      tl.to("#gal", { rotation: 20, duration: 2.4, ease: "none" }, 7.55);
+      slam("#q1", 7.0, -4); slam("#q2", 7.35, 4); slam("#q3", 7.7, -4); burst(960, 520, 8.0, 18, 640);
+      pulse("#q3", 8.4, 2, 1.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
