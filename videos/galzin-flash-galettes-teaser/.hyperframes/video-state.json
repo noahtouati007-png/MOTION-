@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9",
-  "currentRevision": null,
+  "currentRevision": "3c735954-388a-48ef-8bb0-7d1342177438",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -77,8 +77,8 @@
       "content": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "db9667d0a884e0cd8a9efc67b9fff8a0a92ee5e082f07ce34fd7b21db39880b5",
-      "content": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/db/db9667d0a884e0cd8a9efc67b9fff8a0a92ee5e082f07ce34fd7b21db39880b5"
+      "hash": "f29daf60f4022a0ad3dfe8c99e028c72e90cb1c752b7d97e224c641fd282a17f",
+      "content": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/f2/f29daf60f4022a0ad3dfe8c99e028c72e90cb1c752b7d97e224c641fd282a17f"
     },
     "meta.json": {
       "hash": "fc7e229a754e2ed3369cded25533f26def04454d29540a774786b48f1814672e",
@@ -87,9 +87,33 @@
     "package.json": {
       "hash": "69295f3411a611954ed35d6d384be21379eb82fbfb70a320b8a2c60b1353538b",
       "content": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/69/69295f3411a611954ed35d6d384be21379eb82fbfb70a320b8a2c60b1353538b"
+    },
+    "assets/img/galette.png": {
+      "hash": "297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0",
+      "content": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/29/297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "3c735954-388a-48ef-8bb0-7d1342177438": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797411955365,
+      "endedAt": 1797411955405,
+      "files": {
+        "assets/img/galette.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/29/297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/db/db9667d0a884e0cd8a9efc67b9fff8a0a92ee5e082f07ce34fd7b21db39880b5",
+          "after": "/root/.cache/hyperframes/history/ff48dff7-22d5-48d6-ba7c-97a9cd4fd5d9/blobs/f2/f29daf60f4022a0ad3dfe8c99e028c72e90cb1c752b7d97e224c641fd282a17f"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -97,10 +121,33 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "0e7ab62b-5469-4ca6-92c4-b28dda115764-0"
+      "revision": "3c735954-388a-48ef-8bb0-7d1342177438",
+      "id": "cb578603-961b-498d-af53-2bdc2d64186b-0"
     },
-    "revisions": {},
+    "revisions": {
+      "3c735954-388a-48ef-8bb0-7d1342177438": [
+        {
+          "scope": "full",
+          "id": "cb578603-961b-498d-af53-2bdc2d64186b-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/flash3/galzin-flash-galettes-teaser/frame-00-at-8s.png",
+          "time": 8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797411957415,
+          "contentHash": "9f23cc535530b5782f09614ab0cdbe8311b71888ced1db117cc073902a8d4dbe",
+          "revision": "3c735954-388a-48ef-8bb0-7d1342177438",
+          "inputFingerprint": "18bc140895745a21966ee7b02697b2daa8ca286ef0c25a2233d06ea098d1dd24",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": [
       {
         "scope": "full",
@@ -126,13 +173,15 @@
   },
   "renders": {
     "latest": {
-      "id": "d25ccf58-a69b-437d-b100-e607d803c932",
-      "completedAt": 1797411259542,
+      "id": "ef8f3466-9b1e-4d27-9699-fb5b9a9c265f",
+      "completedAt": 1797412451495,
       "output": "/home/user/MOTION-/videos/galzin-flash-galettes-teaser/renders/galzin-flash-galettes-teaser.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "3c735954-388a-48ef-8bb0-7d1342177438"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "3c735954-388a-48ef-8bb0-7d1342177438"
+    ]
   },
   "pendingArtifactCleanup": []
 }

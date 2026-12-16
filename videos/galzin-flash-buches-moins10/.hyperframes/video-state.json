@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f54c8334-c4e0-4411-a343-19892b0a2f70",
-  "currentRevision": "30be0b56-8d3b-4f8d-860d-1ab8be14a70b",
+  "currentRevision": "06fde9ec-07bf-440b-a401-c31c47cadba0",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -49,8 +49,8 @@
       "content": "/root/.cache/hyperframes/history/f54c8334-c4e0-4411-a343-19892b0a2f70/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "b998c92b5e01aea464871e22d0bce35656ef067b3b3471f38adaa58cb9f525e6",
-      "content": "/root/.cache/hyperframes/history/f54c8334-c4e0-4411-a343-19892b0a2f70/blobs/b9/b998c92b5e01aea464871e22d0bce35656ef067b3b3471f38adaa58cb9f525e6"
+      "hash": "5345ec0e38cbe8435bfb737f30a81081c0c28bd59f7855147f241f5d9f80d36e",
+      "content": "/root/.cache/hyperframes/history/f54c8334-c4e0-4411-a343-19892b0a2f70/blobs/53/5345ec0e38cbe8435bfb737f30a81081c0c28bd59f7855147f241f5d9f80d36e"
     },
     "meta.json": {
       "hash": "4130d9860e3b7b9422eb5dd7c018f63db513277b05cc603ddc38be738fb99dbc",
@@ -76,6 +76,21 @@
           "after": "/root/.cache/hyperframes/history/f54c8334-c4e0-4411-a343-19892b0a2f70/blobs/b9/b998c92b5e01aea464871e22d0bce35656ef067b3b3471f38adaa58cb9f525e6"
         }
       }
+    },
+    "06fde9ec-07bf-440b-a401-c31c47cadba0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797411967835,
+      "endedAt": 1797411967836,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f54c8334-c4e0-4411-a343-19892b0a2f70/blobs/b9/b998c92b5e01aea464871e22d0bce35656ef067b3b3471f38adaa58cb9f525e6",
+          "after": "/root/.cache/hyperframes/history/f54c8334-c4e0-4411-a343-19892b0a2f70/blobs/53/5345ec0e38cbe8435bfb737f30a81081c0c28bd59f7855147f241f5d9f80d36e"
+        }
+      }
     }
   },
   "checks": {
@@ -85,8 +100,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "30be0b56-8d3b-4f8d-860d-1ab8be14a70b",
-      "id": "8be44972-c155-46b9-a800-12822fd67290-0"
+      "revision": "06fde9ec-07bf-440b-a401-c31c47cadba0",
+      "id": "318a9368-1d00-4b9d-9a83-0ac8e8a3ed1c-0"
     },
     "revisions": {
       "30be0b56-8d3b-4f8d-860d-1ab8be14a70b": [
@@ -107,6 +122,28 @@
           "contentHash": "485ade4a7f3790fab50c90b4a69553fdd354621961106a81f05c0573be2a202a",
           "revision": "30be0b56-8d3b-4f8d-860d-1ab8be14a70b",
           "inputFingerprint": "e86a11c8afd4f0371819a18bfcdfa0211a460892f2063826d21ad44bcb136f1f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "06fde9ec-07bf-440b-a401-c31c47cadba0": [
+        {
+          "scope": "full",
+          "id": "318a9368-1d00-4b9d-9a83-0ac8e8a3ed1c-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/flash3/galzin-flash-buches-moins10/frame-00-at-1.5s.png",
+          "time": 1.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797411969433,
+          "contentHash": "0d33cd334240881137d4c1dbf3b705bb40cfd10becf112346b4cfca53a9f3869",
+          "revision": "06fde9ec-07bf-440b-a401-c31c47cadba0",
+          "inputFingerprint": "e94f550f9cda26b61d6b8e4a934a1d8561bd3ee2a364dc1f1bb850a8454965f6",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -177,13 +214,14 @@
   },
   "renders": {
     "latest": {
-      "id": "bea8ef75-ec92-4b9c-b6fc-f54ff9460fdc",
-      "completedAt": 1797411163677,
+      "id": "05c33078-0519-4442-9c3c-645b514ee68e",
+      "completedAt": 1797412211782,
       "output": "/home/user/MOTION-/videos/galzin-flash-buches-moins10/renders/galzin-flash-buches-moins10.mp4",
       "status": "completed",
-      "revision": "30be0b56-8d3b-4f8d-860d-1ab8be14a70b"
+      "revision": "06fde9ec-07bf-440b-a401-c31c47cadba0"
     },
     "retainedRevisions": [
+      "06fde9ec-07bf-440b-a401-c31c47cadba0",
       "30be0b56-8d3b-4f8d-860d-1ab8be14a70b"
     ]
   },

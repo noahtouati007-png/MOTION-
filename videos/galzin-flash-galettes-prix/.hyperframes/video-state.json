@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "8736e35d-6f16-4f5b-8649-9bfe2e9e6f94",
-  "currentRevision": "7f56aa83-ae63-4cc3-8681-0a0a84a39e7b",
+  "currentRevision": "d4d099ed-e0f7-4c97-aec1-275424dc4f69",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -41,8 +41,8 @@
       "content": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "4804d263763bc71117b8e9103df225b7d74cf23ac2c286596eebb917d00363af",
-      "content": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/48/4804d263763bc71117b8e9103df225b7d74cf23ac2c286596eebb917d00363af"
+      "hash": "8867a206c4b7e5e617fa5019dba37fba9fa8b2b519ed73922b22826edf220019",
+      "content": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/88/8867a206c4b7e5e617fa5019dba37fba9fa8b2b519ed73922b22826edf220019"
     },
     "meta.json": {
       "hash": "64952545ef51fe416295276c07509bc5dc78967959a8782701bf3d93fb304a32",
@@ -51,6 +51,10 @@
     "package.json": {
       "hash": "3a04eca490369863a490b494a19a1f69695d278a9daf688fd21e0ce1762aff8d",
       "content": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/3a/3a04eca490369863a490b494a19a1f69695d278a9daf688fd21e0ce1762aff8d"
+    },
+    "assets/img/galette.png": {
+      "hash": "297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0",
+      "content": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/29/297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0"
     }
   },
   "revisions": {
@@ -68,6 +72,25 @@
           "after": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/48/4804d263763bc71117b8e9103df225b7d74cf23ac2c286596eebb917d00363af"
         }
       }
+    },
+    "d4d099ed-e0f7-4c97-aec1-275424dc4f69": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797411961934,
+      "endedAt": 1797411961955,
+      "files": {
+        "assets/img/galette.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/29/297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/48/4804d263763bc71117b8e9103df225b7d74cf23ac2c286596eebb917d00363af",
+          "after": "/root/.cache/hyperframes/history/8736e35d-6f16-4f5b-8649-9bfe2e9e6f94/blobs/88/8867a206c4b7e5e617fa5019dba37fba9fa8b2b519ed73922b22826edf220019"
+        }
+      }
     }
   },
   "checks": {
@@ -77,8 +100,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "7f56aa83-ae63-4cc3-8681-0a0a84a39e7b",
-      "id": "dcf06ec8-3797-4624-8e29-79d9601656d1-0"
+      "revision": "d4d099ed-e0f7-4c97-aec1-275424dc4f69",
+      "id": "b1755f85-a703-449a-8dcf-c3973e405013-0"
     },
     "revisions": {
       "7f56aa83-ae63-4cc3-8681-0a0a84a39e7b": [
@@ -99,6 +122,28 @@
           "contentHash": "930ce2fdea1e5797545274e0380f10339516759ab40a93d56047e6457ca9813f",
           "revision": "7f56aa83-ae63-4cc3-8681-0a0a84a39e7b",
           "inputFingerprint": "304ab5f577f288189465dcf2f0c94bbf91872977dbcffd9f7df061238f0ab0d0",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "d4d099ed-e0f7-4c97-aec1-275424dc4f69": [
+        {
+          "scope": "full",
+          "id": "b1755f85-a703-449a-8dcf-c3973e405013-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/flash3/galzin-flash-galettes-prix/frame-00-at-9s.png",
+          "time": 9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797411963662,
+          "contentHash": "fb5505ea35c64e6656861ad374a28321864b85baf04993aac75efdfbdaf41eea",
+          "revision": "d4d099ed-e0f7-4c97-aec1-275424dc4f69",
+          "inputFingerprint": "d23cb18057fd3c199995df821a6abeb141cf6b622c343adb63f0d5bbb6c161bf",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -129,13 +174,14 @@
   },
   "renders": {
     "latest": {
-      "id": "30729194-422b-4373-b107-1b040cc9fbcc",
-      "completedAt": 1797411236748,
+      "id": "236445a1-d3cb-4c45-a566-94439a0d2909",
+      "completedAt": 1797412386840,
       "output": "/home/user/MOTION-/videos/galzin-flash-galettes-prix/renders/galzin-flash-galettes-prix.mp4",
       "status": "completed",
-      "revision": "7f56aa83-ae63-4cc3-8681-0a0a84a39e7b"
+      "revision": "d4d099ed-e0f7-4c97-aec1-275424dc4f69"
     },
     "retainedRevisions": [
+      "d4d099ed-e0f7-4c97-aec1-275424dc4f69",
       "7f56aa83-ae63-4cc3-8681-0a0a84a39e7b"
     ]
   },

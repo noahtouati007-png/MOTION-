@@ -14,10 +14,11 @@ FONTS = ["anton-latin-400-normal.woff2", "zilla-slab-latin-700-normal.woff2", "z
 IMG = {
     "galzin-logo.png": os.path.join(V, "galzin-buches-tiktok/assets/img/galzin-logo.png"),
     "qr-galzin.png": os.path.join(V, "galzin-buches-precommande-tv/assets/img/qr-galzin.png"),
-    "pain-figues.jpg": os.path.join(REPO, "references/pains/pain-figues-cadre.jpg"),
+    "pain-figues.png": os.path.join(REPO, "references/pains/pain-figues-trio-detoure.png"),
 }
 for f in ["citron-pistache", "trois-chocolats", "coeur-hiver", "creme-des-bois", "casse-noisette", "omelette-norvegienne", "pavlova"]:
     IMG[f + ".png"] = os.path.join(V, "galzin-buches-tiktok/assets/img", f + ".png")
+IMG["galette.png"] = os.path.join(REPO, "references/galettes/galette-detouree.png")
 for i in range(1, 11):
     IMG[f"feve-{i:02d}.png"] = os.path.join(V, "galzin-minions-tv/assets/img", f"feve-{i:02d}.png")
 
@@ -56,9 +57,9 @@ HEAD = """<!doctype html>
       .bg-rouge { background: radial-gradient(circle at 50% 45%, #f08a2a 0%, #e8721d 30%, #e30f20 100%); }
       .bg-creme { background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #fdf0e2 50%, #eeddc5 100%); }
       .bg-turq { background: radial-gradient(circle at 50% 45%, #7cc7bb 0%, #51a3a3 55%, #2f6f70 100%); }
-      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.16;
+      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.09;
               background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
-      .bg-creme .rays { opacity: 0.35; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
+      .bg-creme .rays { opacity: 0.25; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
       .scene { position: absolute; inset: 0; visibility: hidden; }
       .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
       .sh { text-shadow: 0 10px 0 rgba(59, 31, 14, 0.9); }
@@ -93,10 +94,22 @@ HEAD = """<!doctype html>
       const D = {{D}};
       const root = document.getElementById("root");
       const tl = gsap.timeline({ paused: true });
-      document.querySelectorAll(".rays").forEach((r, i) => tl.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? -50 : 50, duration: D, ease: "none" }, 0));
+      // Calm mode (retour client : « trop rapide, trop dynamique ») : every cue is stretched by K,
+      // entrances last ≥ 0.9 s with soft easing, and the jittery loops (pulse / wobble / hop) are dropped.
+      const K = {{K}};
+      const soft = (v) => { v = Object.assign({}, v); if (typeof v.duration === "number") v.duration = Math.max(v.duration * K * 1.6, 0.9);
+        if (typeof v.ease === "string" && /back|power4|elastic/.test(v.ease)) v.ease = "power2.out"; if (typeof v.stagger === "number") v.stagger *= K * 1.6; return v; };
+      const tame = (v) => { v = Object.assign({}, v); if (typeof v.scale === "number" && v.scale !== 1) v.scale = 1 + (v.scale - 1) * 0.35;
+        ["x", "y"].forEach((k) => { if (typeof v[k] === "number") v[k] *= 0.4; }); if (typeof v.rotation === "number") v.rotation *= 0.3; return v; };
+      const P = (p) => (typeof p === "number" ? p * K : p);
+      const _ft = tl.fromTo.bind(tl), _to = tl.to.bind(tl), _set = tl.set.bind(tl);
+      tl.fromTo = (t, a, b, p) => (b.ease === "none" ? _ft(t, a, b, P(p)) : _ft(t, tame(a), soft(b), P(p)));
+      tl.to = (t, b, p) => (b.repeat ? tl : _to(t, b.ease === "none" ? b : soft(b), P(p)));
+      tl.set = (t, b, p) => _set(t, b, P(p));
+      document.querySelectorAll(".rays").forEach((r, i) => _ft(r, { rotation: 0 }, { rotation: i % 2 ? -8 : 8, duration: D, ease: "none" }, 0));
       // Scene on/off with a punchy white flash on the cut.
       const scene = (sel, t0, t1) => { tl.set(sel, { visibility: "visible" }, t0); if (t1 < D) tl.set(sel, { visibility: "hidden" }, t1); };
-      const flash = (t, a) => tl.fromTo("#flash", { opacity: a || 0.75 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+      const flash = () => {};
       const slam = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.6, rotation: rot || -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in" }, t);
       const pop = (sel, t, o) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.3 }, o || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, t);
       const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, t);
@@ -106,7 +119,8 @@ HEAD = """<!doctype html>
       const typeCode = (box, t0, t1) => { const ch = document.querySelectorAll(box + " .ch"); tl.set(ch, { autoAlpha: 0 }, 0);
         ch.forEach((c, i) => tl.fromTo(c, { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "back.out(3)" }, t0 + ((t1 - t0) * i) / Math.max(1, ch.length - 1))); };
       const COLORS = ["#f1c680", "#fdf0e2", "#e8721d", "#c58243", "#e30f20"];
-      function burst(x, y, t, n, r) {
+      function burst() {}
+      function burstOld(x, y, t, n, r) {
         for (let i = 0; i < n; i++) {
           const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           s.setAttribute("viewBox", "0 0 34 34"); s.setAttribute("class", "sp");
@@ -137,7 +151,11 @@ def codebox(id_, size=110):
     return f'<div class="codebox an" id="{id_}" style="font-size: {size}px">' + "".join(f'<span class="ch">{c}</span>' for c in CODE) + "</div>"
 
 
-def galette_svg(fill1="#f6c46a", fill2="#c9822f", stroke="#8a4a1c", score="#a8621f"):
+def galette_svg(*_):
+    return '<img src="assets/img/galette.png" alt="Galette des rois Galzin" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45))" />'
+
+
+def galette_svg_old(fill1="#f6c46a", fill2="#c9822f", stroke="#8a4a1c", score="#a8621f"):
     # Illustrated galette (no photo yet): golden disc, scalloped edge, rosace scoring.
     pts = []
     for k in range(48):
@@ -209,51 +227,56 @@ def moins10(dernier=False):
 
 # ───────────────────────────── 2. Nos bûches (carrousel) ─────────────────────────────
 def buches():
-    per = 1.35
-    D = round(0.3 + per * len(BUCHES) + 2.8, 2)
+    # Retour client : un écran fixe par bûche (photo + description + prix), 30 s, fondus doux, rien d'autre.
+    DESC = {
+        "Citron-Pistache": "Biscuit joconde pistache, crémeux pistache, mousse citron, chantilly pistache.",
+        "3 Chocolats": "Biscuit brownies, croustillant caramel beurre salé, mousse chocolat noir, mousse chocolat lait, mousse chocolat blanc, glaçage.",
+        "Cœur d'Hiver": "Biscuit chou, croustillant popcorn, mousse fruits rouges, roulé aux fruits rouges, ganache montée chocolat blanc vanille.",
+        "Crème des bois": "Biscuit sans gluten à la pure pâte de marron, streusel, cœur de crème brûlée vanille, mousse légère au marron, compotée de myrtille.",
+        "Casse-Noisette": "Biscuit succès avec éclat de noisette, croustillant praliné, insert praliné, mousse vanille, glaçage chocolat lait.",
+        "Omelette Norvégienne": "Génoise vanille, glace vanille, sorbet framboise, meringue italienne, glaçage chocolat blanc rocher.",
+        "Pavlova": "Meringue suisse, sorbet mangue, sorbet passion, sorbet framboise, sorbet cassis, décors chantilly vanillé.",
+    }
+    KICK = {"Crème des bois": "BÛCHE PRESTIGE · SANS GLUTEN"}
+    TAG = {"3 Chocolats": "EXISTE AUSSI EN BÛCHETTE", "Cœur d'Hiver": "EXISTE AUSSI EN BÛCHETTE"}
+    D = 30
+    per = D / len(BUCHES)
     css = """
-      .bu-name { position: absolute; left: 1010px; top: 300px; width: 860px; font-size: 104px; line-height: 1.05; white-space: normal; }
-      .bu-kick { position: absolute; left: 1010px; top: 190px; }
-      .bu-ov { left: 1060px; top: 610px; transform: rotate(-6deg); }"""
-    scenes = []
+      .fl { position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, #7a3d1c 0%, #5c2e15 50%, #3b1f0e 100%); }
+      .fl.gl { background: radial-gradient(circle at 30% 50%, #7cc7bb 0%, #51a3a3 50%, #2f6f70 100%); }
+      .bu-img { position: absolute; left: 60px; top: 170px; width: 900px; height: 740px; object-fit: contain; filter: drop-shadow(0 30px 26px rgba(0,0,0,.45)); }
+      .bu-kick { position: absolute; left: 1020px; top: 170px; }
+      .bu-name { position: absolute; left: 1020px; top: 270px; width: 860px; font-size: 100px; line-height: 1.05; white-space: normal; }
+      .bu-desc { position: absolute; left: 1020px; width: 820px; font-size: 44px; line-height: 1.3; color: var(--sable); }
+      .bu-ov { left: 1040px; transform: rotate(-5deg); }
+      .bu-tag { position: absolute; left: 1470px; }"""
+    scenes, js = [], ""
     for i, (n, f, p, gl) in enumerate(BUCHES):
-        cls = "bg-turq" if gl else ("bg-choco" if i % 2 == 0 else "bg-rouge")
-        kick = '<span class="pill turq an" style="font-size: 54px">BÛCHE GLACÉE</span>' if gl else '<span class="pill an" style="font-size: 54px">BÛCHE PRESTIGE</span>'
+        kick = KICK.get(n, "BÛCHE GLACÉE" if gl else "BÛCHE PRESTIGE")
+        two = len(n) > 15
+        y_desc = 500 if two else 410
+        y_ov = y_desc + 230
+        tag = f'<div class="bu-tag" style="top: {y_ov + 60}px"><span class="pill red an" style="font-size: 38px; padding: 10px 30px">{TAG[n]}</span></div>' if n in TAG else ""
         scenes.append(f"""
-      <div class="scene" id="k{i}"{' style="visibility: visible"' if i == 0 else ''}>{bg(cls, f"kb{i}")}
-        <img class="photo bu-img" src="assets/img/{f}" alt="Bûche {n}" style="left: 60px; top: 170px; width: 920px; height: 760px" />
-        <div class="bu-kick">{kick}</div>
+      <div class="scene" id="k{i}" style="visibility: visible">
+        <div class="fl{' gl' if gl else ''}"></div>
+        <img class="bu-img" src="assets/img/{f}" alt="Bûche {n}" />
+        <div class="bu-kick"><span class="pill {'turq ' if gl else ''}an" style="font-size: 46px">{kick}</span></div>
         <div class="bu-name zs sh">{n}</div>
-        <div class="oval bu-ov">{p}<small>&nbsp;€</small></div>
-        <div class="an" style="position: absolute; right: 60px; top: 60px; font-size: 56px; opacity: 0.8">{i + 1}/{len(BUCHES)}</div>
+        <div class="bu-desc zs it" style="top: {y_desc}px">{DESC[n]}</div>
+        <div class="oval bu-ov" style="top: {y_ov}px">{p}<small>&nbsp;€</small></div>
+        {tag}
       </div>""")
-    thumbs = "".join(f'<img class="photo th" src="assets/img/{f}" alt="" style="left: {70 + i * 255}px; top: {600 + (i % 2) * 70}px; width: 300px; height: 230px" />' for i, (n, f, p, gl) in enumerate(BUCHES))
-    scenes.append(f"""
-      <div class="scene" id="kend">{bg("bg-rouge", "kbe")}
-        <div class="c an sh" id="e1" style="top: 120px; font-size: 150px">NOS BÛCHES DE NOËL</div>
-        <div class="c zs it" id="e2" style="top: 320px; font-size: 76px">faites par nos chefs pâtissiers</div>
-        {thumbs}
-      </div>""")
-    js = ""
-    for i in range(len(BUCHES)):
-        t0 = 0.3 + i * per if i else 0
-        t1 = 0.3 + (i + 1) * per
+        t0 = i * per
         k = f"#k{i}"
-        js += f"""
-      scene("{k}", {t0:.2f}, {t1:.2f}); {f'flash({t0:.2f}, 0.55);' if i else ''}
-      tl.fromTo("{k} .bu-img", {{ autoAlpha: 0, x: -500, rotation: -12, scale: 0.8 }}, {{ autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.35, ease: "back.out(1.5)" }}, {t0 + 0.02:.2f});
-      tl.to("{k} .bu-img", {{ scale: 1.05, duration: {per:.2f}, ease: "none" }}, {t0 + 0.37:.2f});
-      pop("{k} .bu-kick", {t0 + 0.12:.2f}, {{ y: -40 }}); rise("{k} .bu-name", {t0 + 0.18:.2f});
-      tl.fromTo("{k} .bu-ov", {{ autoAlpha: 0, scale: 2.4, rotation: -40 }}, {{ autoAlpha: 1, scale: 1, rotation: -6, duration: 0.28, ease: "power4.in" }}, {t0 + 0.4:.2f});
-      burst(1260, 735, {t0 + 0.68:.2f}, 8, 260);"""
-    te = 0.3 + len(BUCHES) * per
-    js += f"""
-      scene("#kend", {te:.2f}, D + 1); flash({te:.2f});
-      slam("#e1", {te + 0.05:.2f}, -4); rise("#e2", {te + 0.4:.2f});
-      tl.fromTo("#kend .th", {{ autoAlpha: 0, y: 400, rotation: -15 }}, {{ autoAlpha: 1, y: 0, rotation: 0, duration: 0.4, stagger: 0.07, ease: "back.out(1.6)" }}, {te + 0.3:.2f});
-      tl.to("#kend .th", {{ y: -16, duration: 0.45, yoyo: true, repeat: 3, stagger: 0.06, ease: "sine.inOut" }}, {te + 1.0:.2f});
-"""
-    return D, css, "".join(scenes), js, '<div id="legal" class="zs it">Photos non contractuelles</div>'
+        if i:  # crossfade in over the previous screen
+            js += f'\n      tl.fromTo("{k}", {{ autoAlpha: 0 }}, {{ autoAlpha: 1, duration: 0.8, ease: "sine.inOut" }}, {t0 - 0.4:.2f});'
+            js += f'\n      tl.set("#k{i - 1}", {{ autoAlpha: 0 }}, {t0 + 0.45:.2f});'
+        js += f'\n      tl.fromTo("{k} .bu-img", {{ scale: 1 }}, {{ scale: 1.04, duration: {per + 0.4:.2f}, ease: "none" }}, {max(0, t0 - 0.4):.2f});'
+    # the last screen fades out to the first so the loop is seamless
+    js += f'\n      tl.set("#k0", {{ autoAlpha: 1 }}, {D - 0.85:.2f});'
+    js += f'\n      tl.fromTo("#k{len(BUCHES) - 1}", {{ autoAlpha: 1 }}, {{ autoAlpha: 0, duration: 0.8, ease: "sine.inOut", immediateRender: false }}, {D - 0.8:.2f});'
+    return D, css, "".join(scenes), js + "\n", '<div id="legal" class="zs it">Photos non contractuelles</div>'
 
 
 # ───────────────────────────── 3. Pain aux figues (+ version noix) ─────────────────────────────
@@ -261,8 +284,8 @@ def figues():
     D = 9
     body = f"""
       <div class="scene" id="s1" style="visibility: visible">{bg("bg-choco", "b1")}
-        <div id="ph" style="position: absolute; left: 120px; top: 150px; width: 820px; height: 713px; border-radius: 30px; overflow: hidden; border: 12px solid var(--creme); box-shadow: 0 0 0 8px var(--choco-2), 0 30px 40px rgba(0,0,0,.45); transform: rotate(-3deg)">
-          <img src="assets/img/pain-figues.jpg" alt="Pains aux figues Galzin" style="width: 100%; height: 100%; object-fit: cover; display: block" />
+        <div id="ph" style="position: absolute; left: 60px; top: 150px; width: 940px; height: 780px">
+          <img class="photo" src="assets/img/pain-figues.png" alt="Pains aux figues Galzin" style="left: 0; top: 0; width: 100%; height: 100%" />
         </div>
         <div class="an" id="t0" style="position: absolute; left: 1030px; top: 120px; font-size: 80px; color: var(--cu-3)">POUR VOS TABLES DE FÊTES</div>
         <div class="an sh" id="t1" style="position: absolute; left: 1030px; top: 220px; font-size: 170px; line-height: 0.95">LE PAIN<br />AUX <span style="color: var(--cu-3)">FIGUES</span></div>
@@ -274,8 +297,8 @@ def figues():
       </div>"""
     js = """
       scene("#s1", 0, D + 1);
-      tl.fromTo("#ph", { autoAlpha: 0, x: -900, rotation: -20 }, { autoAlpha: 1, x: 0, rotation: -3, duration: 0.55, ease: "back.out(1.3)" }, 0.15);
-      tl.fromTo("#ph img", { scale: 1.15 }, { scale: 1.0, duration: 8.5, ease: "none" }, 0.15);
+      tl.fromTo("#ph", { autoAlpha: 0, x: -300 }, { autoAlpha: 1, x: 0, duration: 0.55, ease: "power2.out" }, 0.15);
+      tl.fromTo("#ph img", { scale: 1.0 }, { scale: 1.05, duration: 13, ease: "none" }, 0.15);
       rise("#t0", 0.4); slam("#t1", 0.6, -5);
       tl.fromTo("#ov", { autoAlpha: 0, scale: 2.6, rotation: -50 }, { autoAlpha: 1, scale: 1, rotation: -6, duration: 0.3, ease: "power4.in" }, 1.5);
       burst(1280, 815, 1.8, 14, 330); flash(1.8, 0.4);
@@ -294,16 +317,16 @@ def teaser():
     fev = "".join(f'<img class="photo fv" src="assets/img/feve-{i + 1:02d}.png" alt="" style="left: {110 + i * 172}px; top: {720 + (i % 2) * 60}px; width: 170px; height: 220px" />' for i in range(10))
     body = f"""
       <div class="scene" id="s1" style="visibility: visible">{bg("bg-creme", "b1")}
-        <div id="gal" style="position: absolute; left: 610px; top: 120px; width: 700px; height: 700px">{galette_svg()}</div>
-        <div class="c an" id="t1" style="top: 150px; font-size: 200px; color: var(--choco); text-shadow: 0 10px 0 var(--cu-3)">LES GALETTES</div>
-        <div class="c an" id="t2" style="top: 360px; font-size: 230px; color: var(--rouge); text-shadow: 0 12px 0 var(--choco-2)">ARRIVENT !</div>
-        <div class="c" id="t3" style="top: 600px"><span class="pill choco an" style="font-size: 70px">BIENTÔT CHEZ GALZIN · AVEC LES MINIONS</span></div>
+        <div id="gal" style="position: absolute; left: 60px; top: 150px; width: 820px; height: 560px">{galette_svg()}</div>
+        <div class="an" id="t1" style="position: absolute; left: 930px; top: 150px; font-size: 160px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">LES GALETTES</div>
+        <div class="an" id="t2" style="position: absolute; left: 930px; top: 330px; font-size: 200px; color: var(--rouge); text-shadow: 0 10px 0 var(--choco-2)">ARRIVENT !</div>
+        <div id="t3" style="position: absolute; left: 930px; top: 580px"><span class="pill choco an" style="font-size: 50px">BIENTÔT CHEZ GALZIN · AVEC LES MINIONS</span></div>
         {fev}
       </div>"""
     js = """
       scene("#s1", 0, D + 1);
-      tl.fromTo("#gal", { autoAlpha: 0, scale: 0.2, rotation: -180 }, { autoAlpha: 0.35, scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.4)" }, 0.1);
-      tl.to("#gal", { rotation: 30, duration: 7, ease: "none" }, 0.9);
+      tl.fromTo("#gal", { autoAlpha: 0, x: -200 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: "power2.out" }, 0.1);
+      tl.fromTo("#gal img", { scale: 1 }, { scale: 1.05, duration: 7, ease: "none" }, 0.9);
       slam("#t1", 0.4, -6); slam("#t2", 0.9, 6); burst(960, 470, 1.15, 20, 640); flash(1.15, 0.5);
       pop("#t3", 1.7, { y: 60 });
       tl.fromTo(".fv", { autoAlpha: 0, y: 500, rotation: -25 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.45, stagger: 0.08, ease: "back.out(1.7)" }, 2.2);
@@ -333,10 +356,10 @@ def minions():
         {grid}
       </div>
       <div class="scene" id="s3">{bg("bg-creme", "b3")}
-        <div id="gal" style="position: absolute; left: 610px; top: 160px; width: 700px; height: 700px">{galette_svg()}</div>
-        <div class="c an" id="q1" style="top: 230px; font-size: 150px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">QUEL CHAMPION</div>
-        <div class="c an" id="q2" style="top: 410px; font-size: 150px; color: var(--rouge); text-shadow: 0 10px 0 var(--choco-2)">SE CACHE DANS</div>
-        <div class="c an" id="q3" style="top: 590px; font-size: 150px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">VOTRE GALETTE ?</div>
+        <div id="gal" style="position: absolute; left: 60px; top: 230px; width: 760px; height: 560px">{galette_svg()}</div>
+        <div class="an" id="q1" style="position: absolute; left: 860px; top: 230px; font-size: 140px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">QUEL CHAMPION</div>
+        <div class="an" id="q2" style="position: absolute; left: 860px; top: 410px; font-size: 140px; color: var(--rouge); text-shadow: 0 10px 0 var(--choco-2)">SE CACHE DANS</div>
+        <div class="an" id="q3" style="position: absolute; left: 860px; top: 590px; font-size: 140px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">VOTRE GALETTE ?</div>
       </div>"""
     js = """
       scene("#s1", 0, 3.2);
@@ -349,8 +372,7 @@ def minions():
       tl.fromTo("#s2 .fb", { autoAlpha: 0, scale: 0, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.35, stagger: 0.12, ease: "back.out(2.2)" }, 3.45);
       tl.to("#s2 .fb", { y: -20, duration: 0.3, yoyo: true, repeat: 3, stagger: 0.05, ease: "sine.inOut" }, 5.0);
       scene("#s3", 6.8, D + 1); flash(6.8);
-      tl.fromTo("#gal", { autoAlpha: 0, scale: 0.2, rotation: -180 }, { autoAlpha: 0.4, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 6.85);
-      tl.to("#gal", { rotation: 20, duration: 2.4, ease: "none" }, 7.55);
+      tl.fromTo("#gal", { autoAlpha: 0, x: -200 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "power2.out" }, 6.85);
       slam("#q1", 7.0, -4); slam("#q2", 7.35, 4); slam("#q3", 7.7, -4); burst(960, 520, 8.0, 18, 640);
       pulse("#q3", 8.4, 2, 1.05);
 """
@@ -363,8 +385,8 @@ def prix():
     rows = [("4", "12,90"), ("6", "17,90"), ("8", "22,90")]
     body = f"""
       <div class="scene" id="s1" style="visibility: visible">{bg("bg-choco", "b1")}
-        <div id="gal" style="position: absolute; left: 90px; top: 200px; width: 760px; height: 760px">{galette_svg()}</div>
-        <img class="photo" id="fv" src="assets/img/feve-06.png" alt="" style="left: 600px; top: 520px; width: 260px; height: 320px" />
+        <div id="gal" style="position: absolute; left: 60px; top: 300px; width: 820px; height: 570px">{galette_svg()}</div>
+        <img class="photo" id="fv" src="assets/img/feve-06.png" alt="" style="left: 640px; top: 600px; width: 240px; height: 300px" />
         <div class="an sh" id="t1" style="position: absolute; left: 950px; top: 120px; font-size: 150px">LA GALETTE</div>
         <div class="an sh" id="t2" style="position: absolute; left: 950px; top: 270px; font-size: 150px; color: var(--cu-3)">DES ROIS</div>
 """ + "".join(f"""        <div class="row" id="r{i}" style="position: absolute; left: 950px; top: {460 + i * 175}px; width: 880px; height: 150px">
@@ -374,8 +396,7 @@ def prix():
 """ for i, (p, e) in enumerate(rows)) + "      </div>"
     js = """
       scene("#s1", 0, D + 1);
-      tl.fromTo("#gal", { autoAlpha: 0, x: -900, rotation: -200 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.1);
-      tl.to("#gal", { rotation: 25, duration: 7, ease: "none" }, 0.9);
+      tl.fromTo("#gal", { autoAlpha: 0, x: -300 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: "power2.out" }, 0.1);
       tl.fromTo("#fv", { autoAlpha: 0, y: 400, rotation: 30 }, { autoAlpha: 1, y: 0, rotation: -8, duration: 0.5, ease: "back.out(1.8)" }, 0.9);
       wobble("#fv", 1.5, 6);
       slam("#t1", 0.3, -5); slam("#t2", 0.6, 5); flash(0.9, 0.4);
@@ -400,7 +421,7 @@ def parfums():
         </div>""" for i, (n, s, c, _) in enumerate(P))
     css = """
       .card { position: absolute; top: 300px; width: 520px; height: 650px; border-radius: 40px; background: var(--creme); border: 10px solid var(--choco-2); box-shadow: 0 18px 0 var(--choco-2); text-align: center; color: var(--choco); }
-      .card .gw { width: 380px; height: 380px; margin: 30px auto 0; }
+      .card .gw { width: 440px; height: 330px; margin: 50px auto 30px; }
       .card .nm { font-size: 100px; margin-top: 10px; }
       .card .sb { font-size: 46px; color: var(--rouge); }"""
     body = f"""
@@ -413,11 +434,9 @@ def parfums():
       slam("#t1", 0.2, -4); flash(0.5, 0.4);
       [0, 1, 2].forEach((i) => {
         tl.fromTo("#p" + i, { autoAlpha: 0, y: 700, rotation: i === 1 ? 0 : (i ? 14 : -14) }, { autoAlpha: 1, y: 0, rotation: i === 1 ? 0 : (i ? 3 : -3), duration: 0.5, ease: "back.out(1.5)" }, 0.8 + i * 0.6);
-        tl.fromTo("#p" + i + " .gw", { rotation: -160 }, { rotation: 0, duration: 0.9, ease: "back.out(1.3)", immediateRender: false }, 0.8 + i * 0.6);
         burst(380 + i * 580, 520, 1.1 + i * 0.6, 10, 300);
         pulse("#p" + i, 3.6 + i * 1.3, 1, 1.07);
       });
-      tl.to(".card .gw", { rotation: 20, duration: 5, ease: "none" }, 3.0);
 """
     return D, css, body, js, '<div id="legal" class="zs it">Visuels non contractuels</div>'
 
@@ -433,17 +452,24 @@ PROJECTS = [
     ("galzin-flash-galettes-parfums", parfums),
 ]
 TPL = os.path.join(V, "galzin-buches-tiktok")
+KCALM = 1.5
 
 
 def write(name, fn):
     D, css, body, js, legal = fn()
+    K = 1.0 if name == "galzin-flash-buches" else KCALM
+    D = round(D * K, 2)
     P = os.path.join(V, name)
     for d in ["assets/img", "assets/fonts", "assets/vendor", "renders"]:
         os.makedirs(os.path.join(P, d), exist_ok=True)
     shutil.copy(os.path.join(TPL, "assets/vendor/gsap.min.js"), os.path.join(P, "assets/vendor"))
     for f in FONTS:
         shutil.copy(os.path.join(FONT_SRC, f), os.path.join(P, "assets/fonts"))
-    html = HEAD.replace("{{CSS}}", css).replace("{{BODY}}", body).replace("{{JS}}", js).replace("{{D}}", str(D)).replace("{{LEGAL}}", legal)
+    if name == "galzin-flash-buches":  # seamless loop: logo already in place on frame 0
+        HEAD_ = HEAD.replace('tl.fromTo("#logo", { autoAlpha: 0, scale: 0.3, rotation: -120 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 0.05);', "")
+    else:
+        HEAD_ = HEAD
+    html = HEAD_.replace("{{CSS}}", css).replace("{{BODY}}", body).replace("{{JS}}", js).replace("{{D}}", str(D)).replace("{{K}}", str(K)).replace("{{LEGAL}}", legal)
     for f, src in IMG.items():
         if "assets/img/" + f in html:
             shutil.copy(src, os.path.join(P, "assets/img", f))

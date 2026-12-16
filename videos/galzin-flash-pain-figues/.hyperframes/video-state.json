@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "db0ddf86-4438-4490-99a3-d21cb07a6357",
-  "currentRevision": "a1b161e2-a5ce-4bb8-898f-09b2b768fe91",
+  "currentRevision": "a0e07e1c-3b85-40d4-9664-82feb83a5c80",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -41,8 +41,8 @@
       "content": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "7e81df8b1435e58529e7c5b786531632e84c13019a9679c39c5d18d87f5298f2",
-      "content": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/7e/7e81df8b1435e58529e7c5b786531632e84c13019a9679c39c5d18d87f5298f2"
+      "hash": "1d180097341ba54514394e2e849417241e23262caf563f49752053aa3237fe0c",
+      "content": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/1d/1d180097341ba54514394e2e849417241e23262caf563f49752053aa3237fe0c"
     },
     "meta.json": {
       "hash": "561d99a0d97bfd812d3d21ef1018e1f4f833e5554bbd802b87ddb89c00680f87",
@@ -51,6 +51,10 @@
     "package.json": {
       "hash": "b059e1fbb5f1f743cabd55fe079693550397623f87f8bb6916a877f238a29696",
       "content": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/b0/b059e1fbb5f1f743cabd55fe079693550397623f87f8bb6916a877f238a29696"
+    },
+    "assets/img/pain-figues.png": {
+      "hash": "5a0988e07f9a838c432b4431fd7dbe3592d052d816e60a0fc802359650fc550d",
+      "content": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/5a/5a0988e07f9a838c432b4431fd7dbe3592d052d816e60a0fc802359650fc550d"
     }
   },
   "revisions": {
@@ -68,6 +72,25 @@
           "after": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/7e/7e81df8b1435e58529e7c5b786531632e84c13019a9679c39c5d18d87f5298f2"
         }
       }
+    },
+    "a0e07e1c-3b85-40d4-9664-82feb83a5c80": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797411952408,
+      "endedAt": 1797411952428,
+      "files": {
+        "assets/img/pain-figues.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/5a/5a0988e07f9a838c432b4431fd7dbe3592d052d816e60a0fc802359650fc550d"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/7e/7e81df8b1435e58529e7c5b786531632e84c13019a9679c39c5d18d87f5298f2",
+          "after": "/root/.cache/hyperframes/history/db0ddf86-4438-4490-99a3-d21cb07a6357/blobs/1d/1d180097341ba54514394e2e849417241e23262caf563f49752053aa3237fe0c"
+        }
+      }
     }
   },
   "checks": {
@@ -77,8 +100,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "a1b161e2-a5ce-4bb8-898f-09b2b768fe91",
-      "id": "978a5806-b74d-4251-8112-214f4311fe81-0"
+      "revision": "a0e07e1c-3b85-40d4-9664-82feb83a5c80",
+      "id": "7401b6d1-046e-4b9b-a827-206d904529f6-0"
     },
     "revisions": {
       "a1b161e2-a5ce-4bb8-898f-09b2b768fe91": [
@@ -99,6 +122,28 @@
           "contentHash": "aa3168eb1b51356cca7b5347a38b5c6977df8dce8367a96a5518213027d7dbce",
           "revision": "a1b161e2-a5ce-4bb8-898f-09b2b768fe91",
           "inputFingerprint": "a87447beaee178100ab022180e8e8fdec58de40f701f1b4615b1b78775df1ca8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "a0e07e1c-3b85-40d4-9664-82feb83a5c80": [
+        {
+          "scope": "full",
+          "id": "7401b6d1-046e-4b9b-a827-206d904529f6-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/flash3/galzin-flash-pain-figues/frame-00-at-9s.png",
+          "time": 9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797411954068,
+          "contentHash": "3d98bfe2fb3fcc3b58cfd7ee03353a2913252d9851cb1d20a6fd8f8c18039ee8",
+          "revision": "a0e07e1c-3b85-40d4-9664-82feb83a5c80",
+          "inputFingerprint": "c920c03be05dd0148dbd0c3534a960689711a789296ddd3851ee1493e05f9a68",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -129,13 +174,14 @@
   },
   "renders": {
     "latest": {
-      "id": "3e042410-a0af-485b-8091-45ad02346cb3",
-      "completedAt": 1797411284766,
+      "id": "a1ee05c7-a290-41ce-9776-77a2e25cf528",
+      "completedAt": 1797412514862,
       "output": "/home/user/MOTION-/videos/galzin-flash-pain-figues/renders/galzin-flash-pain-figues.mp4",
       "status": "completed",
-      "revision": "a1b161e2-a5ce-4bb8-898f-09b2b768fe91"
+      "revision": "a0e07e1c-3b85-40d4-9664-82feb83a5c80"
     },
     "retainedRevisions": [
+      "a0e07e1c-3b85-40d4-9664-82feb83a5c80",
       "a1b161e2-a5ce-4bb8-898f-09b2b768fe91"
     ]
   },

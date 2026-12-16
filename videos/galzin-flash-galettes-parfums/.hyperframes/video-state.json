@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "7ef6fab4-eb1f-439a-8c87-5a78559f0120",
-  "currentRevision": null,
+  "currentRevision": "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -37,8 +37,8 @@
       "content": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "fdd01e0c1fcbfcfd387a890a03a0798bbbe1d6b3e59e4f588f129fdcecbf8e8b",
-      "content": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/fd/fdd01e0c1fcbfcfd387a890a03a0798bbbe1d6b3e59e4f588f129fdcecbf8e8b"
+      "hash": "f47db4a52db476153b84420971b4bf10ac36ba638a7d2b38f526b756c5786b46",
+      "content": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/f4/f47db4a52db476153b84420971b4bf10ac36ba638a7d2b38f526b756c5786b46"
     },
     "meta.json": {
       "hash": "a1605ff705209e2c8847451a483463fd0ca19cb0d940b78d61409f9b0b8e8820",
@@ -47,9 +47,33 @@
     "package.json": {
       "hash": "a0a9012182e9ba96f55317093fb660c5ebd0808271bbf4fe1ddee41ebf46f68d",
       "content": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/a0/a0a9012182e9ba96f55317093fb660c5ebd0808271bbf4fe1ddee41ebf46f68d"
+    },
+    "assets/img/galette.png": {
+      "hash": "297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0",
+      "content": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/29/297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797411964841,
+      "endedAt": 1797411964861,
+      "files": {
+        "assets/img/galette.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/29/297f80b5d3d75418c45992132f43b76703ed02c2707af9ef61c5774665aac6a0"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/fd/fdd01e0c1fcbfcfd387a890a03a0798bbbe1d6b3e59e4f588f129fdcecbf8e8b",
+          "after": "/root/.cache/hyperframes/history/7ef6fab4-eb1f-439a-8c87-5a78559f0120/blobs/f4/f47db4a52db476153b84420971b4bf10ac36ba638a7d2b38f526b756c5786b46"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -57,10 +81,33 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "ba358ff2-b94e-4e3c-9722-c8e762d123b3-0"
+      "revision": "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804",
+      "id": "db7858db-69b6-468d-84ff-9fd0220b5f88-0"
     },
-    "revisions": {},
+    "revisions": {
+      "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804": [
+        {
+          "scope": "full",
+          "id": "db7858db-69b6-468d-84ff-9fd0220b5f88-0",
+          "image": "/tmp/claude-0/-home-user/c7c5b143-91a0-5933-a110-975b1d026440/scratchpad/flash3/galzin-flash-galettes-parfums/frame-00-at-12s.png",
+          "time": 12,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797411966616,
+          "contentHash": "66aa11d1c1d76d77cbdd3f539d4e71289bc2fd1be005605c32c8fd2673d86abc",
+          "revision": "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804",
+          "inputFingerprint": "aa8e2c83cc8b938b581e0e36bb5e72ab7a692ed24206a44d169542eca26796c9",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": [
       {
         "scope": "full",
@@ -86,13 +133,15 @@
   },
   "renders": {
     "latest": {
-      "id": "ee68ce4c-ebca-4062-992a-9deb1f6a6e49",
-      "completedAt": 1797411214440,
+      "id": "63cf87cc-61d6-4b3b-b14a-8c08391fe751",
+      "completedAt": 1797412329804,
       "output": "/home/user/MOTION-/videos/galzin-flash-galettes-parfums/renders/galzin-flash-galettes-parfums.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "5fc8ad01-a18f-459d-8b1c-f7cca0d7e804"
+    ]
   },
   "pendingArtifactCleanup": []
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "0f7be39d-a8d7-45b7-8876-f13039dcb97e",
-  "currentRevision": "8633be50-69da-400b-85ab-6b92cad81b26",
+  "currentRevision": "5126e34c-d288-4186-91b0-6eb52ac68c6f",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -49,8 +49,8 @@
       "content": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "62b8c13d80fa685116b5d59fb96416774bc7e14c9ea6098870e834199eb72f4f",
-      "content": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/62/62b8c13d80fa685116b5d59fb96416774bc7e14c9ea6098870e834199eb72f4f"
+      "hash": "e54264e4a52c173cffcd5e1a53d25a7f4968b0dc6117182ba59fe1c376d511dd",
+      "content": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/e5/e54264e4a52c173cffcd5e1a53d25a7f4968b0dc6117182ba59fe1c376d511dd"
     },
     "meta.json": {
       "hash": "125d17d9fc4036f29a4f516eaf59609ef94802472c84599e7f16c75c33752bec",
@@ -74,6 +74,21 @@
         "index.html": {
           "before": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/7f/7f9e4a317ae083607fc0accbe9460ad9446579b34ca64b0a04329f565403f0b6",
           "after": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/62/62b8c13d80fa685116b5d59fb96416774bc7e14c9ea6098870e834199eb72f4f"
+        }
+      }
+    },
+    "5126e34c-d288-4186-91b0-6eb52ac68c6f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797412105759,
+      "endedAt": 1797412105760,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/62/62b8c13d80fa685116b5d59fb96416774bc7e14c9ea6098870e834199eb72f4f",
+          "after": "/root/.cache/hyperframes/history/0f7be39d-a8d7-45b7-8876-f13039dcb97e/blobs/e5/e54264e4a52c173cffcd5e1a53d25a7f4968b0dc6117182ba59fe1c376d511dd"
         }
       }
     }
@@ -137,13 +152,14 @@
   },
   "renders": {
     "latest": {
-      "id": "8aec08ee-4379-45e1-aaba-9986b0568cf6",
-      "completedAt": 1797411137139,
+      "id": "e001e933-153c-4f13-9568-65164194702f",
+      "completedAt": 1797412157457,
       "output": "/home/user/MOTION-/videos/galzin-flash-buches-dernier-jour/renders/galzin-flash-buches-dernier-jour.mp4",
       "status": "completed",
-      "revision": "8633be50-69da-400b-85ab-6b92cad81b26"
+      "revision": "5126e34c-d288-4186-91b0-6eb52ac68c6f"
     },
     "retainedRevisions": [
+      "5126e34c-d288-4186-91b0-6eb52ac68c6f",
       "8633be50-69da-400b-85ab-6b92cad81b26"
     ]
   },

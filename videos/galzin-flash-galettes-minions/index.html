@@ -21,9 +21,9 @@
       .bg-rouge { background: radial-gradient(circle at 50% 45%, #f08a2a 0%, #e8721d 30%, #e30f20 100%); }
       .bg-creme { background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #fdf0e2 50%, #eeddc5 100%); }
       .bg-turq { background: radial-gradient(circle at 50% 45%, #7cc7bb 0%, #51a3a3 55%, #2f6f70 100%); }
-      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.16;
+      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.09;
               background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
-      .bg-creme .rays { opacity: 0.35; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
+      .bg-creme .rays { opacity: 0.25; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
       .scene { position: absolute; inset: 0; visibility: hidden; }
       .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
       .sh { text-shadow: 0 10px 0 rgba(59, 31, 14, 0.9); }
@@ -51,7 +51,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.0" data-fps="30" data-width="1920" data-height="1080">
 
       <div class="scene" id="s1" style="visibility: visible"><div class="bg bg-rouge" id="b1"><div class="rays"></div></div>
         <div class="an sh" id="a1" style="position: absolute; left: 140px; top: 210px; font-size: 100px; color: var(--cu-3)">GALZIN × LES MINIONS</div>
@@ -63,10 +63,10 @@
         <div class="fb" id="f0" style="left: 150px; top: 300px"><img src="assets/img/feve-01.png" alt="" /><div class="an">L'ARBITRE</div></div><div class="fb" id="f1" style="left: 480px; top: 300px"><img src="assets/img/feve-02.png" alt="" /><div class="an">LE RUGBYMAN</div></div><div class="fb" id="f2" style="left: 810px; top: 300px"><img src="assets/img/feve-03.png" alt="" /><div class="an">LE VOLLEYEUR</div></div><div class="fb" id="f3" style="left: 1140px; top: 300px"><img src="assets/img/feve-04.png" alt="" /><div class="an">LE BOXEUR</div></div><div class="fb" id="f4" style="left: 1470px; top: 300px"><img src="assets/img/feve-05.png" alt="" /><div class="an">LE BASKETTEUR</div></div><div class="fb" id="f5" style="left: 150px; top: 630px"><img src="assets/img/feve-06.png" alt="" /><div class="an">LE FOOTBALLEUR</div></div><div class="fb" id="f6" style="left: 480px; top: 630px"><img src="assets/img/feve-07.png" alt="" /><div class="an">LE SPRINTEUR</div></div><div class="fb" id="f7" style="left: 810px; top: 630px"><img src="assets/img/feve-08.png" alt="" /><div class="an">LE TENNISMAN</div></div><div class="fb" id="f8" style="left: 1140px; top: 630px"><img src="assets/img/feve-09.png" alt="" /><div class="an">LE SUPPORTER</div></div><div class="fb" id="f9" style="left: 1470px; top: 630px"><img src="assets/img/feve-10.png" alt="" /><div class="an">LE CHAMPION</div></div>
       </div>
       <div class="scene" id="s3"><div class="bg bg-creme" id="b3"><div class="rays"></div></div>
-        <div id="gal" style="position: absolute; left: 610px; top: 160px; width: 700px; height: 700px"><svg viewBox="0 0 1000 1000" style="width: 100%; height: 100%"><defs><radialGradient id="gg" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f6c46a" /><stop offset="0.7" stop-color="#c9822f" /><stop offset="1" stop-color="#8a4a1c" /></radialGradient></defs><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="#3b1f0e" transform="translate(0 24)" /><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="url(#gg)" stroke="#3b1f0e" stroke-width="14" stroke-linejoin="round" /><path d="M500 500 Q728 625 920 500" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q663 702 888 661" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q573 749 797 797" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q472 759 661 888" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q375 728 500 920" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q298 663 339 888" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q251 573 203 797" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q241 472 112 661" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q272 375 80 500" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q337 298 112 339" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q427 251 203 203" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q528 241 339 112" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q625 272 500 80" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q702 337 661 112" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q749 427 797 203" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q759 528 888 339" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><circle cx="500" cy="500" r="34" fill="#a8621f" opacity="0.8" /></svg></div>
-        <div class="c an" id="q1" style="top: 230px; font-size: 150px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">QUEL CHAMPION</div>
-        <div class="c an" id="q2" style="top: 410px; font-size: 150px; color: var(--rouge); text-shadow: 0 10px 0 var(--choco-2)">SE CACHE DANS</div>
-        <div class="c an" id="q3" style="top: 590px; font-size: 150px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">VOTRE GALETTE ?</div>
+        <div id="gal" style="position: absolute; left: 60px; top: 230px; width: 760px; height: 560px"><img src="assets/img/galette.png" alt="Galette des rois Galzin" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45))" /></div>
+        <div class="an" id="q1" style="position: absolute; left: 860px; top: 230px; font-size: 140px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">QUEL CHAMPION</div>
+        <div class="an" id="q2" style="position: absolute; left: 860px; top: 410px; font-size: 140px; color: var(--rouge); text-shadow: 0 10px 0 var(--choco-2)">SE CACHE DANS</div>
+        <div class="an" id="q3" style="position: absolute; left: 860px; top: 590px; font-size: 140px; color: var(--choco); text-shadow: 0 8px 0 var(--cu-3)">VOTRE GALETTE ?</div>
       </div>
       <svg id="wave" viewBox="0 0 1920 90" preserveAspectRatio="none"><path d="M0 40 Q240 0 480 40 T960 40 T1440 40 T1920 40 V90 H0 Z" fill="#c58243" /><path d="M0 56 Q240 16 480 56 T960 56 T1440 56 T1920 56 V90 H0 Z" fill="#3b1f0e" /></svg>
       <img id="logo" src="assets/img/galzin-logo.png" alt="Galzin" />
@@ -74,13 +74,25 @@
       <div id="flash"></div>
     </div>
     <script>
-      const D = 10;
+      const D = 15.0;
       const root = document.getElementById("root");
       const tl = gsap.timeline({ paused: true });
-      document.querySelectorAll(".rays").forEach((r, i) => tl.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? -50 : 50, duration: D, ease: "none" }, 0));
+      // Calm mode (retour client : « trop rapide, trop dynamique ») : every cue is stretched by K,
+      // entrances last ≥ 0.9 s with soft easing, and the jittery loops (pulse / wobble / hop) are dropped.
+      const K = 1.5;
+      const soft = (v) => { v = Object.assign({}, v); if (typeof v.duration === "number") v.duration = Math.max(v.duration * K * 1.6, 0.9);
+        if (typeof v.ease === "string" && /back|power4|elastic/.test(v.ease)) v.ease = "power2.out"; if (typeof v.stagger === "number") v.stagger *= K * 1.6; return v; };
+      const tame = (v) => { v = Object.assign({}, v); if (typeof v.scale === "number" && v.scale !== 1) v.scale = 1 + (v.scale - 1) * 0.35;
+        ["x", "y"].forEach((k) => { if (typeof v[k] === "number") v[k] *= 0.4; }); if (typeof v.rotation === "number") v.rotation *= 0.3; return v; };
+      const P = (p) => (typeof p === "number" ? p * K : p);
+      const _ft = tl.fromTo.bind(tl), _to = tl.to.bind(tl), _set = tl.set.bind(tl);
+      tl.fromTo = (t, a, b, p) => (b.ease === "none" ? _ft(t, a, b, P(p)) : _ft(t, tame(a), soft(b), P(p)));
+      tl.to = (t, b, p) => (b.repeat ? tl : _to(t, b.ease === "none" ? b : soft(b), P(p)));
+      tl.set = (t, b, p) => _set(t, b, P(p));
+      document.querySelectorAll(".rays").forEach((r, i) => _ft(r, { rotation: 0 }, { rotation: i % 2 ? -8 : 8, duration: D, ease: "none" }, 0));
       // Scene on/off with a punchy white flash on the cut.
       const scene = (sel, t0, t1) => { tl.set(sel, { visibility: "visible" }, t0); if (t1 < D) tl.set(sel, { visibility: "hidden" }, t1); };
-      const flash = (t, a) => tl.fromTo("#flash", { opacity: a || 0.75 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+      const flash = () => {};
       const slam = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.6, rotation: rot || -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in" }, t);
       const pop = (sel, t, o) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.3 }, o || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, t);
       const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, t);
@@ -90,7 +102,8 @@
       const typeCode = (box, t0, t1) => { const ch = document.querySelectorAll(box + " .ch"); tl.set(ch, { autoAlpha: 0 }, 0);
         ch.forEach((c, i) => tl.fromTo(c, { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "back.out(3)" }, t0 + ((t1 - t0) * i) / Math.max(1, ch.length - 1))); };
       const COLORS = ["#f1c680", "#fdf0e2", "#e8721d", "#c58243", "#e30f20"];
-      function burst(x, y, t, n, r) {
+      function burst() {}
+      function burstOld(x, y, t, n, r) {
         for (let i = 0; i < n; i++) {
           const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           s.setAttribute("viewBox", "0 0 34 34"); s.setAttribute("class", "sp");
@@ -114,8 +127,7 @@
       tl.fromTo("#s2 .fb", { autoAlpha: 0, scale: 0, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.35, stagger: 0.12, ease: "back.out(2.2)" }, 3.45);
       tl.to("#s2 .fb", { y: -20, duration: 0.3, yoyo: true, repeat: 3, stagger: 0.05, ease: "sine.inOut" }, 5.0);
       scene("#s3", 6.8, D + 1); flash(6.8);
-      tl.fromTo("#gal", { autoAlpha: 0, scale: 0.2, rotation: -180 }, { autoAlpha: 0.4, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 6.85);
-      tl.to("#gal", { rotation: 20, duration: 2.4, ease: "none" }, 7.55);
+      tl.fromTo("#gal", { autoAlpha: 0, x: -200 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "power2.out" }, 6.85);
       slam("#q1", 7.0, -4); slam("#q2", 7.35, 4); slam("#q3", 7.7, -4); burst(960, 520, 8.0, 18, 640);
       pulse("#q3", 8.4, 2, 1.05);
 

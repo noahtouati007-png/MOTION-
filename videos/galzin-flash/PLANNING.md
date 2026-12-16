@@ -1,18 +1,18 @@
 # Flashs écrans Galzin — décembre 2026 / janvier 2027
 
 Demande de Philippe Desroches (16/12) : des « flashs » qui accrochent le regard sur les écrans boutique.
-Tous en 1920×1080, muets, 8 à 12,5 s. Générés par `tools/gen.py` (`python3 tools/gen.py [projet…]`).
+Tous en 1920×1080, muets. Version calme (retour du 16/12 : « trop rapide, trop dynamique ») : rythme ×1,5, entrées en fondu, plus de flashs blancs ni d'étincelles. Générés par `tools/gen.py` (`python3 tools/gen.py [projet…]`).
 
 | Flash | Durée | Contenu |
 |---|---|---|
-| `galzin-flash-buches-moins10` | 10 s | -10 % sur les bûches · code GALZIN-BUCHE-2026 · jusqu'au ven. 18/12 + QR galzin.fr |
-| `galzin-flash-buches-dernier-jour` | 10 s | idem, « DERNIER JOUR ! » (à passer le 18/12) |
-| `galzin-flash-buches` | 12,5 s | les 7 bûches (5 Prestige 27,50 €, 2 glacées) + « Nos bûches de Noël » |
-| `galzin-flash-pain-figues` | 9 s | Pain aux figues 2,60 € · « existe aussi aux noix » |
-| `galzin-flash-galettes-teaser` | 8 s | « Les galettes arrivent ! » + 10 fèves Minions |
-| `galzin-flash-galettes-minions` | 10 s | Galzin × Les Minions, 10 fèves à collectionner, « Quel champion… » |
-| `galzin-flash-galettes-prix` | 8 s | 4 / 6 / 8 parts : 12,90 / 17,90 / 22,90 € |
-| `galzin-flash-galettes-parfums` | 9 s | Frangipane · Nutella · Pomme |
+| `galzin-flash-buches-moins10` | 15 s | -10 % sur les bûches · code GALZIN-BUCHE-2026 · jusqu'au ven. 18/12 + QR galzin.fr |
+| `galzin-flash-buches-dernier-jour` | 15 s | idem, « DERNIER JOUR ! » (à passer le 18/12) |
+| `galzin-flash-buches` | 30 s | un écran fixe par bûche : photo, description, prix (fondus enchaînés, boucle sans coupure) |
+| `galzin-flash-pain-figues` | 13,5 s | Pain aux figues détouré, 2,60 € · « existe aussi aux noix » |
+| `galzin-flash-galettes-teaser` | 12 s | « Les galettes arrivent ! » + 10 fèves Minions |
+| `galzin-flash-galettes-minions` | 15 s | Galzin × Les Minions, 10 fèves à collectionner, « Quel champion… » |
+| `galzin-flash-galettes-prix` | 12 s | 4 / 6 / 8 parts : 12,90 / 17,90 / 22,90 € |
+| `galzin-flash-galettes-parfums` | 13,5 s | Frangipane · Nutella · Pomme |
 
 ## Boucles prêtes à passer (`renders/`)
 
@@ -27,5 +27,5 @@ Tous en 1920×1080, muets, 8 à 12,5 s. Générés par `tools/gen.py` (`python3 
 ## Hypothèses à valider
 - Pas de date d'arrivée des galettes affichée (la vidéo Minions dit « dès le 2 janvier ») → « Bientôt ».
 - Prix 4/6/8 parts repris de la vidéo Minions, affichés sans préciser le parfum.
-- Galettes dessinées (pas de photo) — à remplacer dès qu'on a les photos.
+- Une seule photo de galette (détourée, `references/galettes/`) utilisée pour les 3 parfums.
 - Pas de photo du pain aux noix, pas de vidéos des chefs.

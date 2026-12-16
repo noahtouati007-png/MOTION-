@@ -21,9 +21,9 @@
       .bg-rouge { background: radial-gradient(circle at 50% 45%, #f08a2a 0%, #e8721d 30%, #e30f20 100%); }
       .bg-creme { background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #fdf0e2 50%, #eeddc5 100%); }
       .bg-turq { background: radial-gradient(circle at 50% 45%, #7cc7bb 0%, #51a3a3 55%, #2f6f70 100%); }
-      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.16;
+      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.09;
               background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
-      .bg-creme .rays { opacity: 0.35; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
+      .bg-creme .rays { opacity: 0.25; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
       .scene { position: absolute; inset: 0; visibility: hidden; }
       .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
       .sh { text-shadow: 0 10px 0 rgba(59, 31, 14, 0.9); }
@@ -47,7 +47,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-fps="30" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.0" data-fps="30" data-width="1920" data-height="1080">
 
       <div class="scene" id="s1" style="visibility: visible"><div class="bg bg-rouge" id="b1"><div class="rays"></div></div>
         <img class="photo" id="bl" src="assets/img/coeur-hiver.png" alt="" style="left: 40px; top: 560px; width: 560px; height: 420px" />
@@ -81,13 +81,25 @@
       <div id="flash"></div>
     </div>
     <script>
-      const D = 10;
+      const D = 15.0;
       const root = document.getElementById("root");
       const tl = gsap.timeline({ paused: true });
-      document.querySelectorAll(".rays").forEach((r, i) => tl.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? -50 : 50, duration: D, ease: "none" }, 0));
+      // Calm mode (retour client : « trop rapide, trop dynamique ») : every cue is stretched by K,
+      // entrances last ≥ 0.9 s with soft easing, and the jittery loops (pulse / wobble / hop) are dropped.
+      const K = 1.5;
+      const soft = (v) => { v = Object.assign({}, v); if (typeof v.duration === "number") v.duration = Math.max(v.duration * K * 1.6, 0.9);
+        if (typeof v.ease === "string" && /back|power4|elastic/.test(v.ease)) v.ease = "power2.out"; if (typeof v.stagger === "number") v.stagger *= K * 1.6; return v; };
+      const tame = (v) => { v = Object.assign({}, v); if (typeof v.scale === "number" && v.scale !== 1) v.scale = 1 + (v.scale - 1) * 0.35;
+        ["x", "y"].forEach((k) => { if (typeof v[k] === "number") v[k] *= 0.4; }); if (typeof v.rotation === "number") v.rotation *= 0.3; return v; };
+      const P = (p) => (typeof p === "number" ? p * K : p);
+      const _ft = tl.fromTo.bind(tl), _to = tl.to.bind(tl), _set = tl.set.bind(tl);
+      tl.fromTo = (t, a, b, p) => (b.ease === "none" ? _ft(t, a, b, P(p)) : _ft(t, tame(a), soft(b), P(p)));
+      tl.to = (t, b, p) => (b.repeat ? tl : _to(t, b.ease === "none" ? b : soft(b), P(p)));
+      tl.set = (t, b, p) => _set(t, b, P(p));
+      document.querySelectorAll(".rays").forEach((r, i) => _ft(r, { rotation: 0 }, { rotation: i % 2 ? -8 : 8, duration: D, ease: "none" }, 0));
       // Scene on/off with a punchy white flash on the cut.
       const scene = (sel, t0, t1) => { tl.set(sel, { visibility: "visible" }, t0); if (t1 < D) tl.set(sel, { visibility: "hidden" }, t1); };
-      const flash = (t, a) => tl.fromTo("#flash", { opacity: a || 0.75 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+      const flash = () => {};
       const slam = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.6, rotation: rot || -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in" }, t);
       const pop = (sel, t, o) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.3 }, o || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, t);
       const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, t);
@@ -97,7 +109,8 @@
       const typeCode = (box, t0, t1) => { const ch = document.querySelectorAll(box + " .ch"); tl.set(ch, { autoAlpha: 0 }, 0);
         ch.forEach((c, i) => tl.fromTo(c, { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "back.out(3)" }, t0 + ((t1 - t0) * i) / Math.max(1, ch.length - 1))); };
       const COLORS = ["#f1c680", "#fdf0e2", "#e8721d", "#c58243", "#e30f20"];
-      function burst(x, y, t, n, r) {
+      function burst() {}
+      function burstOld(x, y, t, n, r) {
         for (let i = 0; i < n; i++) {
           const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           s.setAttribute("viewBox", "0 0 34 34"); s.setAttribute("class", "sp");

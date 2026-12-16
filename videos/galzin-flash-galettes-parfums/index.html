@@ -21,9 +21,9 @@
       .bg-rouge { background: radial-gradient(circle at 50% 45%, #f08a2a 0%, #e8721d 30%, #e30f20 100%); }
       .bg-creme { background: radial-gradient(circle at 50% 45%, #fffaf2 0%, #fdf0e2 50%, #eeddc5 100%); }
       .bg-turq { background: radial-gradient(circle at 50% 45%, #7cc7bb 0%, #51a3a3 55%, #2f6f70 100%); }
-      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.16;
+      .rays { position: absolute; left: 50%; top: 50%; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; opacity: 0.09;
               background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
-      .bg-creme .rays { opacity: 0.35; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
+      .bg-creme .rays { opacity: 0.25; background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); }
       .scene { position: absolute; inset: 0; visibility: hidden; }
       .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
       .sh { text-shadow: 0 10px 0 rgba(59, 31, 14, 0.9); }
@@ -45,29 +45,29 @@
       .sp { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; z-index: 15; }
 
       .card { position: absolute; top: 300px; width: 520px; height: 650px; border-radius: 40px; background: var(--creme); border: 10px solid var(--choco-2); box-shadow: 0 18px 0 var(--choco-2); text-align: center; color: var(--choco); }
-      .card .gw { width: 380px; height: 380px; margin: 30px auto 0; }
+      .card .gw { width: 440px; height: 330px; margin: 50px auto 30px; }
       .card .nm { font-size: 100px; margin-top: 10px; }
       .card .sb { font-size: 46px; color: var(--rouge); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-fps="30" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.5" data-fps="30" data-width="1920" data-height="1080">
 
       <div class="scene" id="s1" style="visibility: visible"><div class="bg bg-rouge" id="b1"><div class="rays"></div></div>
         <div class="c an sh" id="t1" style="top: 100px; font-size: 150px">3 GALETTES, <span style="color: var(--cu-3)">3 ENVIES</span></div>
         
         <div class="card" id="p0" style="left: 120px">
-          <div class="gw"><svg viewBox="0 0 1000 1000" style="width: 100%; height: 100%"><defs><radialGradient id="gg" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f6c46a" /><stop offset="0.7" stop-color="#c9822f" /><stop offset="1" stop-color="#8a4a1c" /></radialGradient></defs><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="#3b1f0e" transform="translate(0 24)" /><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="url(#gg)" stroke="#3b1f0e" stroke-width="14" stroke-linejoin="round" /><path d="M500 500 Q728 625 920 500" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q663 702 888 661" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q573 749 797 797" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q472 759 661 888" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q375 728 500 920" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q298 663 339 888" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q251 573 203 797" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q241 472 112 661" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q272 375 80 500" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q337 298 112 339" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q427 251 203 203" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q528 241 339 112" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q625 272 500 80" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q702 337 661 112" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q749 427 797 203" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q759 528 888 339" stroke="#a8621f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><circle cx="500" cy="500" r="34" fill="#a8621f" opacity="0.8" /></svg></div>
+          <div class="gw"><img src="assets/img/galette.png" alt="Galette des rois Galzin" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45))" /></div>
           <div class="an nm">FRANGIPANE</div>
           <div class="zs it sb">l'incontournable</div>
         </div>
         <div class="card" id="p1" style="left: 700px">
-          <div class="gw"><svg viewBox="0 0 1000 1000" style="width: 100%; height: 100%"><defs><radialGradient id="gg" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#c98a4a" /><stop offset="0.7" stop-color="#6b3a1c" /><stop offset="1" stop-color="#3b1f0e" /></radialGradient></defs><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="#3b1f0e" transform="translate(0 24)" /><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="url(#gg)" stroke="#3b1f0e" stroke-width="14" stroke-linejoin="round" /><path d="M500 500 Q728 625 920 500" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q663 702 888 661" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q573 749 797 797" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q472 759 661 888" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q375 728 500 920" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q298 663 339 888" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q251 573 203 797" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q241 472 112 661" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q272 375 80 500" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q337 298 112 339" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q427 251 203 203" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q528 241 339 112" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q625 272 500 80" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q702 337 661 112" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q749 427 797 203" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q759 528 888 339" stroke="#3b1f0e" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><circle cx="500" cy="500" r="34" fill="#3b1f0e" opacity="0.8" /></svg></div>
+          <div class="gw"><img src="assets/img/galette.png" alt="Galette des rois Galzin" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45))" /></div>
           <div class="an nm">NUTELLA</div>
           <div class="zs it sb">pour les gourmands</div>
         </div>
         <div class="card" id="p2" style="left: 1280px">
-          <div class="gw"><svg viewBox="0 0 1000 1000" style="width: 100%; height: 100%"><defs><radialGradient id="gg" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f8d77a" /><stop offset="0.7" stop-color="#d79a3a" /><stop offset="1" stop-color="#8a4a1c" /></radialGradient></defs><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="#3b1f0e" transform="translate(0 24)" /><polygon points="970.0,500.0 944.2,558.5 954.0,621.6 913.9,671.4 907.0,735.0 855.4,772.7 832.3,832.3 772.7,855.4 735.0,907.0 671.4,913.9 621.6,954.0 558.5,944.2 500.0,970.0 441.5,944.2 378.4,954.0 328.6,913.9 265.0,907.0 227.3,855.4 167.7,832.3 144.6,772.7 93.0,735.0 86.1,671.4 46.0,621.6 55.8,558.5 30.0,500.0 55.8,441.5 46.0,378.4 86.1,328.6 93.0,265.0 144.6,227.3 167.7,167.7 227.3,144.6 265.0,93.0 328.6,86.1 378.4,46.0 441.5,55.8 500.0,30.0 558.5,55.8 621.6,46.0 671.4,86.1 735.0,93.0 772.7,144.6 832.3,167.7 855.4,227.3 907.0,265.0 913.9,328.6 954.0,378.4 944.2,441.5" fill="url(#gg)" stroke="#3b1f0e" stroke-width="14" stroke-linejoin="round" /><path d="M500 500 Q728 625 920 500" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q663 702 888 661" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q573 749 797 797" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q472 759 661 888" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q375 728 500 920" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q298 663 339 888" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q251 573 203 797" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q241 472 112 661" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q272 375 80 500" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q337 298 112 339" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q427 251 203 203" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q528 241 339 112" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q625 272 500 80" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q702 337 661 112" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q749 427 797 203" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><path d="M500 500 Q759 528 888 339" stroke="#b06a22" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75" /><circle cx="500" cy="500" r="34" fill="#b06a22" opacity="0.8" /></svg></div>
+          <div class="gw"><img src="assets/img/galette.png" alt="Galette des rois Galzin" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45))" /></div>
           <div class="an nm">POMME</div>
           <div class="zs it sb">fruitée et fondante</div>
         </div>
@@ -78,13 +78,25 @@
       <div id="flash"></div>
     </div>
     <script>
-      const D = 9;
+      const D = 13.5;
       const root = document.getElementById("root");
       const tl = gsap.timeline({ paused: true });
-      document.querySelectorAll(".rays").forEach((r, i) => tl.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? -50 : 50, duration: D, ease: "none" }, 0));
+      // Calm mode (retour client : « trop rapide, trop dynamique ») : every cue is stretched by K,
+      // entrances last ≥ 0.9 s with soft easing, and the jittery loops (pulse / wobble / hop) are dropped.
+      const K = 1.5;
+      const soft = (v) => { v = Object.assign({}, v); if (typeof v.duration === "number") v.duration = Math.max(v.duration * K * 1.6, 0.9);
+        if (typeof v.ease === "string" && /back|power4|elastic/.test(v.ease)) v.ease = "power2.out"; if (typeof v.stagger === "number") v.stagger *= K * 1.6; return v; };
+      const tame = (v) => { v = Object.assign({}, v); if (typeof v.scale === "number" && v.scale !== 1) v.scale = 1 + (v.scale - 1) * 0.35;
+        ["x", "y"].forEach((k) => { if (typeof v[k] === "number") v[k] *= 0.4; }); if (typeof v.rotation === "number") v.rotation *= 0.3; return v; };
+      const P = (p) => (typeof p === "number" ? p * K : p);
+      const _ft = tl.fromTo.bind(tl), _to = tl.to.bind(tl), _set = tl.set.bind(tl);
+      tl.fromTo = (t, a, b, p) => (b.ease === "none" ? _ft(t, a, b, P(p)) : _ft(t, tame(a), soft(b), P(p)));
+      tl.to = (t, b, p) => (b.repeat ? tl : _to(t, b.ease === "none" ? b : soft(b), P(p)));
+      tl.set = (t, b, p) => _set(t, b, P(p));
+      document.querySelectorAll(".rays").forEach((r, i) => _ft(r, { rotation: 0 }, { rotation: i % 2 ? -8 : 8, duration: D, ease: "none" }, 0));
       // Scene on/off with a punchy white flash on the cut.
       const scene = (sel, t0, t1) => { tl.set(sel, { visibility: "visible" }, t0); if (t1 < D) tl.set(sel, { visibility: "hidden" }, t1); };
-      const flash = (t, a) => tl.fromTo("#flash", { opacity: a || 0.75 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+      const flash = () => {};
       const slam = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.6, rotation: rot || -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.32, ease: "power4.in" }, t);
       const pop = (sel, t, o) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.3 }, o || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.42, ease: "back.out(2)" }, t);
       const rise = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, t);
@@ -94,7 +106,8 @@
       const typeCode = (box, t0, t1) => { const ch = document.querySelectorAll(box + " .ch"); tl.set(ch, { autoAlpha: 0 }, 0);
         ch.forEach((c, i) => tl.fromTo(c, { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "back.out(3)" }, t0 + ((t1 - t0) * i) / Math.max(1, ch.length - 1))); };
       const COLORS = ["#f1c680", "#fdf0e2", "#e8721d", "#c58243", "#e30f20"];
-      function burst(x, y, t, n, r) {
+      function burst() {}
+      function burstOld(x, y, t, n, r) {
         for (let i = 0; i < n; i++) {
           const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           s.setAttribute("viewBox", "0 0 34 34"); s.setAttribute("class", "sp");
@@ -112,11 +125,9 @@
       slam("#t1", 0.2, -4); flash(0.5, 0.4);
       [0, 1, 2].forEach((i) => {
         tl.fromTo("#p" + i, { autoAlpha: 0, y: 700, rotation: i === 1 ? 0 : (i ? 14 : -14) }, { autoAlpha: 1, y: 0, rotation: i === 1 ? 0 : (i ? 3 : -3), duration: 0.5, ease: "back.out(1.5)" }, 0.8 + i * 0.6);
-        tl.fromTo("#p" + i + " .gw", { rotation: -160 }, { rotation: 0, duration: 0.9, ease: "back.out(1.3)", immediateRender: false }, 0.8 + i * 0.6);
         burst(380 + i * 580, 520, 1.1 + i * 0.6, 10, 300);
         pulse("#p" + i, 3.6 + i * 1.3, 1, 1.07);
       });
-      tl.to(".card .gw", { rotation: 20, duration: 5, ease: "none" }, 3.0);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
