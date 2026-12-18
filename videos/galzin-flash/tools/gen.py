@@ -225,6 +225,58 @@ def moins10(dernier=False):
     return D, "", body, js, ""
 
 
+def boutique():
+    # Note interne du 18/12 : -10 % sur toutes les commandes de bûches EN BOUTIQUE, jusqu'au 24/12 inclus,
+    # remise appliquée sur chaque bûche (ligne par ligne). Version client pour les écrans.
+    D = 10
+    trio = [("citron-pistache.png", 170), ("coeur-hiver.png", 720), ("casse-noisette.png", 1270)]
+    row = "".join(f"""
+        <div class="tb" id="tb{i}" style="left: {x}px">
+          <img class="photo" src="assets/img/{f}" alt="" style="left: 0; top: 0; width: 480px; height: 360px" />
+          <div class="an tg">-10 %</div>
+        </div>""" for i, (f, x) in enumerate(trio))
+    css = """
+      .tb { position: absolute; top: 400px; width: 480px; height: 380px; }
+      .tg { position: absolute; right: 10px; top: -10px; width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--rouge));
+            border: 7px solid var(--choco-2); box-shadow: 0 8px 0 var(--choco-2); color: var(--creme); font-size: 50px; line-height: 136px; text-align: center; transform: rotate(10deg); }"""
+    body = f"""
+      <div class="scene" id="s1" style="visibility: visible">{bg("bg-rouge", "b1")}
+        <img class="photo" id="bl" src="assets/img/trois-chocolats.png" alt="" style="left: 40px; top: 560px; width: 560px; height: 420px" />
+        <img class="photo" id="br" src="assets/img/creme-des-bois.png" alt="" style="left: 1320px; top: 560px; width: 560px; height: 420px" />
+        <div class="c an sh" id="m10" style="top: 110px; font-size: 470px; color: var(--creme)">-10<span style="font-size: 0.6em">%</span></div>
+        <div class="c" id="m10t" style="top: 650px"><span class="pill choco an" style="font-size: 96px">SUR VOS BÛCHES DE NOËL</span></div>
+        <div class="c" id="m10p" style="top: 860px"><span class="zs it sh" style="font-size: 64px">commandées en boutique</span></div>
+      </div>
+      <div class="scene" id="s2">{bg("bg-choco", "b2")}
+        <div class="c an sh" id="c1" style="top: 120px; font-size: 108px">COMMANDEZ VOTRE BÛCHE <span style="color: var(--cu-3)">EN BOUTIQUE</span></div>
+        <div class="c zs it" id="c2" style="top: 270px; font-size: 64px">auprès de nos vendeuses et vendeurs</div>
+        {row}
+        <div class="c" id="c4" style="top: 820px"><span class="pill red an" style="font-size: 80px">-10 % SUR CHAQUE BÛCHE COMMANDÉE</span></div>
+      </div>
+      <div class="scene" id="s3">{bg("bg-rouge", "b3")}
+        <div class="an sh" id="u1" style="position: absolute; left: 160px; top: 200px; font-size: 170px">JUSQU'AU</div>
+        <div id="cal" style="position: absolute; left: 160px; top: 440px; width: 360px; height: 380px; border-radius: 30px; background: var(--creme); border: 10px solid var(--choco-2); box-shadow: 0 16px 0 var(--choco-2); overflow: hidden; text-align: center; transform: rotate(-4deg)">
+          <div class="an" style="height: 96px; background: var(--choco); color: var(--creme); font-size: 62px; line-height: 100px">DÉCEMBRE</div>
+          <div class="an" style="font-size: 220px; color: var(--rouge); margin-top: 14px">24</div>
+        </div>
+        <div class="zs" id="u2" style="position: absolute; left: 620px; top: 470px; width: 1200px; font-size: 92px; line-height: 1.1">Jeudi 24 décembre<br />inclus</div>
+        <div id="u3" style="position: absolute; left: 620px; top: 720px"><span class="pill choco an" style="font-size: 64px">RENDEZ-VOUS EN BOUTIQUE !</span></div>
+        <img class="photo" id="u4" src="assets/img/pavlova.png" alt="" style="left: 1380px; top: 80px; width: 460px; height: 380px" />
+      </div>"""
+    js = """
+      scene("#s1", 0, 3.4);
+      slam("#m10", 0.15, -10); pop("#m10t", 0.6, { y: 60 }); rise("#m10p", 1.0);
+      slide("#bl", 0.4, -700); slide("#br", 0.5, 700);
+      scene("#s2", 3.4, 6.8);
+      rise("#c1", 3.45); rise("#c2", 3.7);
+      [0, 1, 2].forEach((i) => { rise("#tb" + i, 3.9 + i * 0.25); pop("#tb" + i + " .tg", 4.3 + i * 0.25, { rotation: -30 }); });
+      pop("#c4", 5.0, { y: 60 });
+      scene("#s3", 6.8, D + 1);
+      slam("#u1", 6.85, -4); pop("#cal", 7.15, { rotation: -20 }); rise("#u2", 7.4); pop("#u3", 7.8, { y: 40 }); slide("#u4", 7.2, 500);
+"""
+    return D, css, body, js, '<div id="legal" class="zs it">Remise de 10 % appliquée sur chaque bûche commandée en boutique, jusqu\'au 24/12/2026 inclus · Photos non contractuelles</div>'
+
+
 # ───────────────────────────── 2. Nos bûches (carrousel) ─────────────────────────────
 def buches():
     # Retour client : un écran fixe par bûche (photo + description + prix), 30 s, fondus doux, rien d'autre.
@@ -444,6 +496,7 @@ def parfums():
 PROJECTS = [
     ("galzin-flash-buches-moins10", lambda: moins10(False)),
     ("galzin-flash-buches-dernier-jour", lambda: moins10(True)),
+    ("galzin-flash-buches-boutique", boutique),
     ("galzin-flash-buches", buches),
     ("galzin-flash-pain-figues", figues),
     ("galzin-flash-galettes-teaser", teaser),

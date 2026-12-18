@@ -7,6 +7,7 @@ Tous en 1920×1080, muets. Version calme (retour du 16/12 : « trop rapide, trop
 |---|---|---|
 | `galzin-flash-buches-moins10` | 15 s | -10 % sur les bûches · code GALZIN-BUCHE-2026 · jusqu'au ven. 18/12 + QR galzin.fr |
 | `galzin-flash-buches-dernier-jour` | 15 s | idem, « DERNIER JOUR ! » (à passer le 18/12) |
+| `galzin-flash-buches-boutique` | 15 s | -10 % sur chaque bûche commandée en boutique, jusqu'au jeu. 24/12 inclus (note interne du 18/12) |
 | `galzin-flash-buches` | 30 s | un écran fixe par bûche : photo, description, prix (fondus enchaînés, boucle sans coupure) |
 | `galzin-flash-pain-figues` | 13,5 s | Pain aux figues détouré, 2,60 € · « existe aussi aux noix » |
 | `galzin-flash-galettes-teaser` | 12 s | « Les galettes arrivent ! » + 10 fèves Minions |
@@ -19,8 +20,8 @@ Tous en 1920×1080, muets. Version calme (retour du 16/12 : « trop rapide, trop
 | Période | Fichier | Ordre |
 |---|---|---|
 | 16 → 17/12 | `boucle-1-16-17dec.mp4` | -10 %, bûches, -10 %, pain figues |
-| 18/12 | `boucle-2-18dec.mp4` | dernier jour, bûches, dernier jour, pain figues |
-| 19 → 24/12 | `boucle-3-19-24dec.mp4` | bûches, pain figues |
+| 18/12 | `boucle-2-18dec.mp4` | dernier jour (web), bûches, -10 % boutique, pain figues |
+| 19 → 24/12 | `boucle-3-19-24dec.mp4` | -10 % boutique, bûches, -10 % boutique, pain figues |
 | 25 → 29/12 (alternance) | `boucle-4-25-29dec.mp4` | bûches, teaser galettes, pain figues, Minions |
 | à partir du 30/12 | `boucle-5-epiphanie.mp4` | Minions, prix, parfums, pain figues |
 
